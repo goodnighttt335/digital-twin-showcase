@@ -1,0 +1,1 @@
+import{i as t}from"./index--an-UmO_.js";import{c as e}from"./react-cFDes7np.js";const a={...t,station:"tr10",wip:8,delivered:0,accepted:8,evStage:"涂装车身入线 · 拆门解耦中",torqueReadings:[],robotCount:12,touring:!1,scenario:"normal",faultActive:!1,assetState:"轻量场景"},i=e(()=>a);export{a as assyInitial,i as useAssyStore};

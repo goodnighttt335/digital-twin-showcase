@@ -1,0 +1,101 @@
+{
+  "version": "stamping-reference-01",
+  "assets": [
+    {
+      "id": "comau-low",
+      "source": "assets/procedural/robot-low/comau-low-v1.glb",
+      "target": "models/comau-low.glb",
+      "author": "Comau (geometry) / project simplification",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Comau/N220-27",
+      "original": "assets/procedural/robot-low/manifest.json",
+      "conversion": "Lowest LOD for both shops and the park map: Comau middle LOD simplified to ~6.2k triangles, real silhouette, source link nodes; tools/prepare-robot-low.mjs",
+      "bytes": 40292,
+      "sha256": "519ce768fd3a3244e65a0635e4aa982e50e15f4a8b760bb03cdb6fa33da314af"
+    },
+    {
+      "id": "comau-weld-proxy",
+      "source": "assets/procedural/welding-robot-proxy/comau-weld-envelope-v2.glb",
+      "target": "models/comau-weld-proxy.glb",
+      "author": "Project / Comau source proportions",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Comau/N220-27",
+      "original": "assets/procedural/welding-robot-proxy/manifest.json",
+      "conversion": "Welding-only controlled coarse LOD: tapered upper arm and elliptical forearm; original joint chain/materials. tools/prepare-welding-robot-proxy.mjs",
+      "bytes": 86960,
+      "sha256": "26fab485634680df3471ceb3c1c9ed84ca2e3506281f6f11c42f352f0df14e9d"
+    },
+    {
+      "id": "comau-mid",
+      "source": "assets/welding/robot/comau-mid-v1.glb",
+      "target": "models/comau-mid.glb",
+      "author": "Comau",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Comau/N220-27/tree/23af882268334b945e36955107603f904b83d554",
+      "original": "assets/welding/robot/manifest.json",
+      "conversion": "Middle LOD: Meshopt simplify, locked borders, error cap .001, original 59 rigid nodes; tools/prepare-welding-robot-mid.mjs",
+      "bytes": 1477232,
+      "sha256": "225a54e92b804e45e434e3e7e6b774981c9c7dfe13af27bc35dcba1e62b95f81"
+    },
+    {
+      "id": "biw-welding",
+      "source": "assets/welding/body/biw-original-meshopt-v1.glb",
+      "target": "models/biw-welding.glb",
+      "author": "NVIDIA",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/9d4556bfe80868c1d27a7a7ba1c2774e63e8cedd/carFrame_car_frame_assembled_a01",
+      "original": "assets/simready/raw/carFrame_car_frame_assembled_a01",
+      "conversion": "Original triangle count, Meshopt+16-bit position/normal, tiled UV retained, 1k WebP; assets/welding/body/manifest.json",
+      "bytes": 23770296,
+      "sha256": "d9e5a19ee97e0cbb1217bf5539e9c1e959ed7f59c9985bc52b94334f7bc259fb"
+    },
+    {
+      "id": "comau-proxy",
+      "source": "assets/procedural/robot-proxy/comau-envelope-v1.glb",
+      "target": "models/comau-proxy.glb",
+      "author": "Project / Comau source proportions",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Comau/N220-27",
+      "original": "assets/procedural/robot-proxy/manifest.json",
+      "conversion": "Self-built per-link envelopes; tools/build-robot-proxy.mjs",
+      "bytes": 82452,
+      "sha256": "372b6ebe6eb5ec8efb472e8011322ee30e007dcaaf6aaa73aeaeb9e03c4333f0"
+    },
+    {
+      "id": "comau",
+      "source": "assets/simready/glb/comau_n220_27_source_web_v1.glb",
+      "target": "models/comau-source.glb",
+      "author": "Comau",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/Comau/N220-27/tree/23af882268334b945e36955107603f904b83d554",
+      "original": "assets/comau/raw/N-220-27",
+      "conversion": "Blender5.1 USD toGLB, source materials, no decimation, active root only",
+      "bytes": 13223932,
+      "sha256": "9db42db69234664a5467edb0edb278b11aea3e36be4e40a83541e02c4c18e7a6"
+    },
+    {
+      "id": "tire-lod",
+      "source": "assets/simready/glb/wheelAssembly_tire_a01_lod_clean.glb",
+      "target": "models/tire-lod.glb",
+      "author": "NVIDIA",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/nvidia/simready-assets/tree/9d4556bfe80868c1d27a7a7ba1c2774e63e8cedd/wheelAssembly_tire_a01",
+      "original": "assets/simready/raw/wheelAssembly_tire_a01",
+      "conversion": "Blender 5.1 USD to GLB controlled 6k-triangle LOD for FN-60 wheel mounting and EV drive-off; assets/simready/manifest.json",
+      "bytes": 386364,
+      "sha256": "8464c046fe4da37b7c862bf1e0af530de402e503fab65965305474d2b2f7d181"
+    },
+    {
+      "id": "environment",
+      "source": "assets/environment/empty_warehouse_01_1k.hdr",
+      "target": "environment/warehouse.hdr",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/empty_warehouse_01",
+      "original": "assets/environment",
+      "conversion": "Original1k HDR",
+      "bytes": 1672140,
+      "sha256": "9b3d611cadc32c3a0c7e084ce5611c0650293881c4a041e7fa13748fe0dc6451"
+    }
+  ]
+}

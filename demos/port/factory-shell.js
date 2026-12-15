@@ -1,0 +1,13 @@
+import * as T from 'three';
+export function createFactoryShell(scene){const shell=new T.Group(),roof=new T.Group();scene.add(shell);shell.add(roof);const M={wall:new T.MeshStandardMaterial({color:'#c9cbcb',metalness:.35,roughness:.6}),frame:new T.MeshStandardMaterial({color:'#565c61',metalness:.5,roughness:.4}),glass:new T.MeshStandardMaterial({color:'#78838a',metalness:.6,roughness:.25}),roof:new T.MeshStandardMaterial({color:'#b0b5b8',metalness:.45,roughness:.5}),door:new T.MeshStandardMaterial({color:'#858d91',metalness:.5,roughness:.4})};const geo=new T.BoxGeometry(1,1,1);function box(w,h,d,x,y,z,m,parent=shell){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(w,h,d);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+ // Solid back and side elevations, glass bands inset in genuine openings.
+ box(54,4.6,.2,-9,2.85,56.02,M.wall);box(54,1.9,.2,-9,7.7,56.02,M.wall);box(54,1.65,.11,-9,5.98,56.02,M.glass);
+ for(const x of [-36.2,18.2]){box(.2,4.6,26,x,2.85,69,M.wall);box(.2,1.9,26,x,7.7,69,M.wall);box(.11,1.65,26,x,5.98,69,M.glass);for(let z=57;z<82;z+=2)box(.24,1.75,.07,x,5.98,z,M.frame);}
+ // Front elevation has three enclosed loading doors, each framed as a distinct bay.
+ const front=82.12;box(54,3.2,.2,-9,7.1,front,M.wall);box(54,.4,.2,-9,5.5,front,M.wall);for(const [x,w]of [[-33.5,5],[-18.5,13],[.5,13],[15.5,5]])box(w,5,.2,x,3.05,front,M.wall);for(const x of [-28,-9,10]){box(5.8,4.9,.16,x,2.93,front,M.door);for(let y=.65;y<5.3;y+=.24)box(5.75,.025,.025,x,y,82.22,M.frame);for(const dx of [-3,3])box(.18,5.1,.35,x+dx,3.08,front,M.frame);box(6.2,.2,.35,x,5.6,front,M.frame);box(.8,.1,.05,x,1.2,82.24,M.frame);}
+ for(let x=-35;x<18;x+=2)box(.07,1.75,.24,x,5.98,56.02,M.frame);
+ // Actual roof, insulated panel ribs, skylight strips and ridge flashings.
+ box(55,.23,27,-9,8.75,69,M.roof,roof);for(let x=-36;x<19;x+=.62)box(.06,.08,27,x,8.905,69,M.wall,roof);for(const z of [62,74]){box(41,.1,1.8,-9,9,z,M.frame,roof);box(40.7,.06,1.55,-9,9.09,z,M.glass,roof);for(let x=-29;x<12;x+=2.5)box(.06,.07,1.7,x,9.16,z,M.wall,roof);}for(const x of [-30,-10,10])box(2.6,.9,2.4,x,9.38,68,M.frame,roof);
+ for(const parent of [shell,roof]){const batches=new Map();for(const mesh of [...parent.children]){if(!mesh.isMesh)continue;mesh.updateMatrix();const key=mesh.material.uuid;if(!batches.has(key))batches.set(key,[]);batches.get(key).push(mesh);}for(const list of batches.values()){const inst=new T.InstancedMesh(geo,list[0].material,list.length);list.forEach((m,i)=>{inst.setMatrixAt(i,m.matrix);parent.remove(m);});inst.castShadow=true;inst.receiveShadow=true;inst.computeBoundingSphere();parent.add(inst);}}
+ return{shell,roof,setCutaway(flag){roof.visible=!flag;},setInside(){}};
+}

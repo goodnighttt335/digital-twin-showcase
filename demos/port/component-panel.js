@@ -1,0 +1,7 @@
+export function installComponentPanel(workshop){
+ const panel=document.createElement('aside');panel.className='component-panel panel';panel.innerHTML='<b>M01 · 16 电芯模组</b><p>1255 × 465 × 350 mm · 壳体概念尺寸</p><div class="component-buttons"></div><label for="componentExplode">分层距离 <output id="componentDistance">0%</output></label><input id="componentExplode" type="range" min="0" max="100" value="0" aria-label="电池部件分层距离"><small>点击部件标签可独立显示 / 隐藏</small>';document.body.appendChild(panel);
+ const names=Object.keys(workshop.display.layers);names.forEach(name=>{const b=document.createElement('button');b.textContent=name;b.className='on';b.setAttribute('aria-pressed','true');b.onclick=()=>{const g=workshop.display.layers[name];g.visible=!g.visible;b.classList.toggle('on',g.visible);b.setAttribute('aria-pressed',String(g.visible));};panel.querySelector('.component-buttons').appendChild(b);});
+ const range=panel.querySelector('input');range.oninput=()=>{workshop.display.explode(Number(range.value)/100);panel.querySelector('output').textContent=range.value+'%';sync();};
+ function sync(){panel.querySelectorAll('button').forEach((b,i)=>{const visible=workshop.display.layers[names[i]].visible;b.classList.toggle('on',visible);b.setAttribute('aria-pressed',String(visible));});}
+ return{setAmount(a){range.value=String(a*100);panel.querySelector('output').textContent=Math.round(a*100)+'%';sync();}};
+}

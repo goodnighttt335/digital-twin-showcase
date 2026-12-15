@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Digital Twin Pro · 单文件起步模板</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #d9dfe2; font-family: system-ui, -apple-system, sans-serif; }
+    #canvas-host { position: fixed; inset: 0; }
+    .hud { position: fixed; z-index: 20; color: #f1f5f9; pointer-events: none; }
+    .panel {
+      pointer-events: auto; background: rgba(24, 28, 34, 0.84); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.22);
+    }
+    .topbar { top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; }
+    .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(244,197,36,0.18); color: #f4c524; }
+    .actions { display: flex; gap: 6px; padding: 6px; }
+    button {
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
+      color: #f1f5f9; padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    button:hover { background: rgba(255,255,255,0.14); }
+    button.active { background: #f4c524; color: #181c22; border-color: #f4c524; }
+    button.danger { background: rgba(224,49,49,0.22); border-color: rgba(224,49,49,0.55); color: #fecaca; }
+    .bottombar { bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; font-size: 12px; }
+    /* 商业大屏三栏覆盖层（默认隐藏，一键切换） */
+    .dash-col { display: none; top: 72px; bottom: 76px; width: 256px; flex-direction: column; gap: 10px; }
+    .dash-left { left: 14px; }
+    .dash-right { right: 14px; }
+    body.dashboard-mode .dash-col { display: flex; }
+    .kpi-card { padding: 12px; }
+    .kpi-title { font-size: 11px; color: #94a3b8; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+    .demo-note { position: fixed; right: 14px; bottom: 10px; z-index: 20; font-size: 11px; color: #475569; background: rgba(255,255,255,0.75); padding: 2px 8px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div class="hud topbar">
+    <div class="panel brand">
+      <span class="dot" id="state-dot"></span>
+      <strong>智能产线数字孪生 · Starter</strong>
+      <span class="badge" id="state-badge">RUNNING</span>
+    </div>
+    <div class="panel actions">
+      <button id="btn-xray">原位透视</button>
+      <button id="btn-explode">爆炸拆解</button>
+      <button id="btn-alarm">故障降速</button>
+      <button id="btn-estop" class="danger">一键急停</button>
+      <button id="btn-reset">平滑复位</button>
+      <button id="btn-dash">商业大屏</button>
+    </div>
+  </div>
+
+  <div class="hud dash-col dash-left">
+    <div class="panel kpi-card"><div class="kpi-title">累计产出（仿真确定性计数）</div><div class="kpi-val mono" id="kpi-good">0</div></div>
+    <div class="panel kpi-card"><div class="kpi-title">综合设备效率 OEE</div><div class="kpi-val mono" id="kpi-oee">96.4%</div></div>
+    <div class="panel kpi-card"><div class="kpi-title">额定节拍 / 实时倍率</div><div class="kpi-val mono" id="kpi-rate">1.00x</div></div>
+  </div>
+  <div class="hud dash-col dash-right">
+    <div class="panel kpi-card"><div class="kpi-title">当前运行状态机</div><div class="kpi-val mono" id="kpi-state" style="font-size:16px;">RUNNING</div></div>
+    <div class="panel kpi-card"><div class="kpi-title">实时仿真时钟</div><div class="kpi-val mono" id="kpi-clock">00:00.0</div></div>
+  </div>
+
+  <div class="hud panel bottombar">
+    <button id="btn-play" class="active">暂停</button>
+    <button data-speed="0.5">0.5x</button>
+    <button data-speed="1" class="active">1x</button>
+    <button data-speed="2">2x</button>
+    <button data-speed="4">4x</button>
+    <span class="mono" id="clock-readout" style="margin-left:6px;min-width:64px;">t = 0.0s</span>
+  </div>
+  <div class="demo-note">演示数据 · 仅基于纯函数仿真计算</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // === 1. 工艺规格（一切几何由此推导，严禁手调魔法数字） ===
+    const SPEC = { taktSec: 3.0, stationCount: 4, stationPitch: 5.5, conveyorY: 1.0 };
+    const LINE_LEN = (SPEC.stationCount - 1) * SPEC.stationPitch + 8;
+
+    // === 2. 纯函数仿真（零 Three.js 依赖，pose = f(time)） ===
+    function evaluateSim(t, lineState, effectiveRate) {
+      const cycle = t / SPEC.taktSec;
+      const u = cycle - Math.floor(cycle);
+      const count = 8;
+      const items = [];
+      for (let i = 0; i < count; i++) {
+        const idx = Math.floor(cycle) - i;
+        if (idx < 0) continue;
+        const age = t - idx * SPEC.taktSec;
+        const x = -LINE_LEN / 2 + (age / (SPEC.taktSec * 5)) * LINE_LEN;
+        if (x > LINE_LEN / 2) continue;
+        items.push({ id: `WP-${String(idx + 1).padStart(5, '0')}`, x, y: SPEC.conveyorY + 0.16, z: 0 });
+      }
+      const pressStroke = u < 0.3 ? Math.sin((u / 0.3) * Math.PI) * 0.55 : 0;
+      const goodCount = Math.max(0, Math.floor(cycle) - 3);
+      const oee = lineState === 'ESTOP' ? 0 : +(96.4 * effectiveRate).toFixed(1);
+      return { items, pressStroke, goodCount, oee };
+    }
+
+    // === 3. 确定性双时钟与工业 4 态机 ===
+    const clockState = { simTime: 0, wallTime: 0, playing: true, speedMult: 1, lineState: 'RUNNING', effectiveRate: 1, rampElapsed: 0 };
+    function stepClock(rawDt) {
+      const dt = Math.max(0, Math.min(0.1, Number.isFinite(rawDt) ? rawDt : 0));
+      clockState.wallTime += dt;
+      if (clockState.lineState === 'RUNNING') clockState.effectiveRate = 1;
+      else if (clockState.lineState === 'ALARM_SLOW') clockState.effectiveRate = 0.6;
+      else if (clockState.lineState === 'ESTOP') clockState.effectiveRate = Math.max(0, clockState.effectiveRate - dt / 0.6);
+      else if (clockState.lineState === 'RAMP_UP') {
+        clockState.rampElapsed += dt;
+        const r = Math.min(1, clockState.rampElapsed / 2.5);
+        clockState.effectiveRate = r * r * (3 - 2 * r);
+        if (r >= 1) { clockState.lineState = 'RUNNING'; clockState.effectiveRate = 1; }
+      }
+      if (clockState.playing) clockState.simTime += dt * clockState.speedMult * clockState.effectiveRate;
+    }
+
+    // === 4. 渲染器与去塑料感 PBR 初始化 ===
+    const host = document.getElementById('canvas-host');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.85;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xd9dfe2);
+
+    // 模糊室内 PMREM 环境贴图（sigma=0.08 防闪烁）
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envSc = new THREE.Scene();
+    envSc.background = new THREE.Color(0xcfd6dc);
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(18, 2), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+    strip.position.set(0, 10, 0); strip.rotation.x = Math.PI / 2; envSc.add(strip);
+    scene.environment = pmrem.fromScene(envSc, 0.08).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.3, 220);
+    camera.position.set(16, 12, 22);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 1.5, 0);
+
+    // 三点工业布光
+    const sun = new THREE.DirectionalLight(0xfff6e8, 2.0);
+    sun.position.set(14, 22, 16);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
+    sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -18;
+    scene.add(sun);
+    scene.add(new THREE.HemisphereLight(0xeef4ff, 0x8a929a, 0.65));
+
+    // 去塑料感材质辅助（涂装 metalness=0 无 clearcoat；金属 metalness=0.95）
+    const paint = (color, roughness = 0.52) => new THREE.MeshStandardMaterial({ color, metalness: 0.0, roughness });
+    const metal = (color = 0xc8d0d8, roughness = 0.34) => new THREE.MeshStandardMaterial({ color, metalness: 0.95, roughness });
+
+    // === 5. 三层工业生态与产线搭建 ===
+    // 地坪 + 南侧翠绿人行道（严禁南侧立柱遮挡视线）
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(46, 28), paint(0xcfd5da, 0.78));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const walkway = new THREE.Mesh(new THREE.PlaneGeometry(40, 2.2), paint(0x2c9e5b, 0.65));
+    walkway.rotation.x = -Math.PI / 2; walkway.position.set(0, 0.003, 6.2); scene.add(walkway);
+
+    // 中景：主输送辊床 + 4 座深炭钢构工位（含可透视外壳与可爆炸滑块）
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(LINE_LEN, 0.24, 1.4), paint(0x252c33, 0.55));
+    bed.position.set(0, SPEC.conveyorY - 0.14, 0); bed.castShadow = true; bed.receiveShadow = true; scene.add(bed);
+
+    const shells = [];
+    const rams = [];
+    const andons = [];
+    for (let i = 0; i < SPEC.stationCount; i++) {
+      const sx = -((SPEC.stationCount - 1) * SPEC.stationPitch) / 2 + i * SPEC.stationPitch;
+      const frame = new THREE.Group();
+      frame.position.set(sx, 0, 0);
+
+      // 深炭灰重型钢构立柱（破除白盒）
+      const colGeo = new THREE.BoxGeometry(0.24, 3.8, 0.24);
+      for (const cx of [-1.2, 1.2]) for (const cz of [-1.1, 1.1]) {
+        const col = new THREE.Mesh(colGeo, paint(0x252c33, 0.55));
+        col.position.set(cx, 1.9, cz); col.castShadow = true; frame.add(col);
+      }
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.38, 2.6), paint(0xeef1f3, 0.5));
+      roof.position.y = 3.9; roof.castShadow = true; frame.add(roof);
+
+      // 外壳（支持原位透视与爆炸上移）
+      const shellMat = paint(0xeef1f3, 0.48);
+      const shell = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.1, 2.1), shellMat);
+      shell.position.y = 2.45;
+      shell.userData.baseY = 2.45;
+      frame.add(shell);
+      shells.push(shell);
+
+      // 内部执行滑块（工业橙）
+      const ram = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 1.0), paint(0xe85d1a, 0.45));
+      ram.position.y = 2.1;
+      frame.add(ram);
+      rams.push(ram);
+
+      // 顶部三色安灯
+      const lampMat = new THREE.MeshStandardMaterial({ color: 0x1f9d55, emissive: 0x1f9d55, emissiveIntensity: 1.4 });
+      const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.35, 12), lampMat);
+      lamp.position.set(1.2, 4.3, 1.1);
+      frame.add(lamp);
+      andons.push(lampMat);
+
+      scene.add(frame);
+    }
+
+    // 实例化流转工件池
+    const MAX_WP = 16;
+    const wpMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.32, 0.55), metal(0xc8d0d8, 0.32), MAX_WP);
+    wpMesh.castShadow = true;
+    scene.add(wpMesh);
+    const dummy = new THREE.Object3D();
+
+    // === 6. 交互状态与 UI 绑定 ===
+    let xrayOn = false, explodeTarget = 0, explodeCur = 0;
+    const $ = (id) => document.getElementById(id);
+    $('btn-play').onclick = () => { clockState.playing = !clockState.playing; $('btn-play').textContent = clockState.playing ? '暂停' : '播放'; };
+    $('btn-xray').onclick = () => { xrayOn = !xrayOn; $('btn-xray').classList.toggle('active', xrayOn); };
+    $('btn-explode').onclick = () => { explodeTarget = explodeTarget > 0.5 ? 0 : 1; $('btn-explode').classList.toggle('active', explodeTarget > 0.5); };
+    $('btn-alarm').onclick = () => { clockState.lineState = 'ALARM_SLOW'; };
+    $('btn-estop').onclick = () => { clockState.lineState = 'ESTOP'; };
+    $('btn-reset').onclick = () => { clockState.lineState = 'RAMP_UP'; clockState.rampElapsed = 0; clockState.playing = true; };
+    $('btn-dash').onclick = () => { document.body.classList.toggle('dashboard-mode'); $('btn-dash').classList.toggle('active'); };
+    document.querySelectorAll('[data-speed]').forEach((btn) => {
+      btn.onclick = () => {
+        clockState.speedMult = Number(btn.dataset.speed);
+        document.querySelectorAll('[data-speed]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+    });
+
+    // 标准自动化调试接口 window.__twin
+    window.__twin = {
+      play: () => { clockState.playing = true; },
+      pause: () => { clockState.playing = false; },
+      seek: (s) => { clockState.simTime = Math.max(0, s); },
+      speed: (m) => { clockState.speedMult = m; },
+      explode: (v) => { explodeTarget = Math.max(0, Math.min(1, v)); },
+      xray: (on) => { xrayOn = Boolean(on); },
+      dashboard: (on) => { document.body.classList.toggle('dashboard-mode', Boolean(on)); },
+      camera: (pos, tgt) => { camera.position.set(...pos); controls.target.set(...tgt); controls.update(); },
+      debug: () => ({ simTime: clockState.simTime, lineState: clockState.lineState, drawCalls: renderer.info.render.calls }),
+    };
+
+    // === 7. 唯一主循环 ===
+    let lastNow = performance.now(), uiTimer = 0;
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const rawDt = (now - lastNow) / 1000;
+      lastNow = now;
+      stepClock(rawDt);
+
+      const sim = evaluateSim(clockState.simTime, clockState.lineState, clockState.effectiveRate);
+
+      // 更新工件实例
+      for (let i = 0; i < MAX_WP; i++) {
+        const it = sim.items[i];
+        if (it) { dummy.position.set(it.x, it.y, it.z); dummy.scale.setScalar(1); }
+        else { dummy.position.set(0, -100, 0); dummy.scale.setScalar(0.001); }
+        dummy.updateMatrix();
+        wpMesh.setMatrixAt(i, dummy.matrix);
+      }
+      wpMesh.instanceMatrix.needsUpdate = true;
+
+      // 更新滑块、透视与爆炸缓动
+      explodeCur += (explodeTarget - explodeCur) * 0.12;
+      const blinkOn = Math.floor(clockState.wallTime * 4) % 2 === 0;
+      rams.forEach((ram) => { ram.position.y = 2.1 - sim.pressStroke; });
+      shells.forEach((sh) => {
+        sh.position.y = sh.userData.baseY + explodeCur * 2.1;
+        sh.material.transparent = xrayOn;
+        sh.material.opacity = xrayOn ? 0.18 : 1.0;
+        sh.material.depthWrite = !xrayOn;
+      });
+      andons.forEach((m) => {
+        const isFault = clockState.lineState === 'ESTOP' || clockState.lineState === 'ALARM_SLOW';
+        m.color.setHex(isFault ? 0xe03131 : 0x1f9d55);
+        m.emissive.setHex(isFault ? 0xe03131 : 0x1f9d55);
+        m.emissiveIntensity = isFault ? (blinkOn ? 2.4 : 0.1) : 1.4;
+      });
+
+      // 低频 UI 刷新（≤10Hz）
+      uiTimer += Math.max(0, Math.min(0.1, rawDt));
+      if (uiTimer >= 0.1) {
+        uiTimer = 0;
+        $('state-badge').textContent = clockState.lineState;
+        $('kpi-state').textContent = clockState.lineState;
+        $('kpi-good').textContent = String(sim.goodCount);
+        $('kpi-oee').textContent = `${sim.oee}%`;
+        $('kpi-rate').textContent = `${(clockState.speedMult * clockState.effectiveRate).toFixed(2)}x`;
+        $('kpi-clock').textContent = `${clockState.simTime.toFixed(1)}s`;
+        $('clock-readout').textContent = `t = ${clockState.simTime.toFixed(1)}s`;
+        $('state-dot').style.background = clockState.lineState === 'RUNNING' ? '#1f9d55' : '#e03131';
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

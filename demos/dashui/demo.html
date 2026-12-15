@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大水工厂 · 灌装线数字孪生</title>
+<!-- 交互演示版（横屏，按 1280×720 排版，录制时 1.5 倍像素密度 → 1920×1080）。说明：docs/交互演示/交互演示_数字孪生.md
+     交互：node scripts/twin/tools/serve.mjs → http://127.0.0.1:4180/demo.html
+     录制：node scripts/twin/tools/capture-demo.cjs（脚本 demo/script.js 发出真实的鼠标事件，页面逐帧渲染） -->
+<link rel="stylesheet" href="./demo/demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="splash"><div class="mk"></div><div class="sub">灌装线数字孪生 · 加载产线模型</div><div class="bar"><i></i></div></div>
+<div id="labels"></div>
+
+<header id="top">
+  <div class="brand"><span id="brandmark"></span><b class="fac">工厂</b><em>灌装线数字孪生</em></div>
+  <nav id="nav"></nav>
+  <div class="grow"></div>
+  <div id="state" class="state run"><i></i><span>运行中</span></div>
+  <div class="clock"><small>生产时间</small><b id="clock">08:00:00</b></div>
+</header>
+
+<aside id="kpi">
+  <div class="card oee"><small><span class="ic" data-ic="gauge"></span>OEE · 近 10 分钟</small><b id="k-oee">—</b><div class="abc"><span>可用 <b id="k-a">—</b></span><span>性能 <b id="k-p">—</b></span><span>质量 <b id="k-q">—</b></span></div></div>
+  <div class="card"><small><span class="ic" data-ic="trend"></span>实时产能</small><b id="k-bph">—</b><em>瓶/时</em></div>
+  <div class="grid">
+    <div class="mini"><small><span class="ic" data-ic="bottle"></span>当班产量</small><b id="k-made">—</b></div>
+    <div class="mini"><small><span class="ic" data-ic="pack"></span>合格出包</small><b id="k-packs">—</b></div>
+    <div class="mini"><small><span class="ic" data-ic="reject"></span>剔除</small><b id="k-rej">—</b></div>
+    <div class="mini"><small><span class="ic" data-ic="pallet"></span>出托</small><b id="k-pal">—</b></div>
+    <div class="mini"><small><span class="ic" data-ic="drop"></span>用水 m³</small><b id="k-water">—</b></div>
+    <div class="mini"><small><span class="ic" data-ic="bolt"></span>用电 kWh</small><b id="k-power">—</b></div>
+  </div>
+  <div class="card chart"><small>产能趋势 · 60 秒</small><canvas id="spark" width="460" height="120"></canvas></div>
+</aside>
+
+<aside id="detail">
+  <div class="head"><small id="d-kind">设备</small><h2 id="d-name">车间总览</h2><span id="d-status" class="pill ok">正常</span></div>
+  <p id="d-desc"></p>
+  <table id="d-params"></table>
+  <div id="d-chart-wrap"><small id="d-chart-name"></small><canvas id="d-chart" width="520" height="150"></canvas></div>
+  <ol id="d-trace"></ol>
+</aside>
+
+<div id="alarm" class="alarm"></div>
+<div id="log"></div>
+
+<div id="minimap"><canvas id="mm" width="440" height="240"></canvas><small>小地图 · 点击定位</small></div>
+
+<footer id="bar">
+  <button id="b-play" class="on" title="播放/暂停">❚❚</button>
+  <div class="seg"><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div>
+  <span class="sep"></span>
+  <button id="b-trace">追溯瓶子</button>
+  <button id="b-xray">透视</button>
+  <label class="slider">拆解<input id="b-explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+  <span class="sep"></span>
+  <button id="b-defect" class="warn">注入缺盖</button>
+  <button id="b-valve" class="warn">灌装阀故障</button>
+  <button id="b-estop" class="danger">急停</button>
+  <button id="b-reset">复位</button>
+</footer>
+
+<div id="cursor"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11.5 28 L15 26.5 L10.5 16.5 L19 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div id="ripple"></div>
+<script type="module" src="./demo/main.js"></script>
+<a id="__pavilion_back" href="../../index.html" style="position:fixed;right:14px;bottom:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(17,19,21,0.78);color:#fff;font:500 12px/1 system-ui,-apple-system,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 20px rgba(0,0,0,0.22);">← 返回良夜展馆</a>
+</body></html>

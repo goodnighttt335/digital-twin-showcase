@@ -1,0 +1,1 @@
+import{i as t}from"./index--an-UmO_.js";import{c as i}from"./react-cFDes7np.js";const a={...t,station:"pt10",wip:8,delivered:0,accepted:8,coatStage:"脱脂磷化白车身",filmReadings:[],liftHeight:1,robotCount:14,touring:!1,scenario:"normal",faultActive:!1,assetState:"轻量场景"},n=i(()=>a);export{a as paintInitial,n as usePaintStore};

@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>良夜数字孪生展馆 — 让 AI，造一座活的工厂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --bg-soft: #f2f2ee;
+      --surface: #ffffff;
+      --obsidian: #111315;
+      --ink: #121417;
+      --ink-2: #555b63;
+      --ink-3: #8c929b;
+      --hairline: rgba(18, 20, 23, 0.08);
+      --accent: #c96428;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --serif: "Noto Serif SC", "Instrument Serif", "Songti SC", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -8%, rgba(201, 100, 40, 0.045), transparent 65%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Floating Glass Pill Navigation */
+    .nav-shell {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .nav {
+      pointer-events: auto;
+      width: min(1160px, 100%);
+      padding: 10px 14px 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(18, 20, 23, 0.07);
+      box-shadow: 0 8px 32px -12px rgba(18, 20, 23, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transition: width 0.5s var(--ease), background 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      width: min(880px, 100%);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 14px 40px -14px rgba(18, 20, 23, 0.14);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--obsidian);
+      position: relative;
+    }
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(18, 20, 23, 0.2);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .pill-btn:active { transform: scale(0.98); }
+    .pill-dark {
+      background: var(--obsidian);
+      color: #ffffff;
+    }
+    .pill-dark:hover {
+      background: #23272c;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px rgba(17, 19, 21, 0.35);
+    }
+    .pill-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(18, 20, 23, 0.12);
+    }
+    .pill-ghost:hover {
+      background: rgba(18, 20, 23, 0.04);
+      border-color: rgba(18, 20, 23, 0.24);
+    }
+    .pill-soft {
+      background: rgba(18, 20, 23, 0.05);
+      color: var(--ink);
+    }
+    .pill-soft:hover { background: rgba(18, 20, 23, 0.1); }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 108px 0 64px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow .line {
+      width: 22px;
+      height: 1px;
+      background: rgba(18, 20, 23, 0.2);
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 100%;
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.6vw, 66px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero h1 .accent-word {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hero-lead {
+      margin: 0 auto 30px;
+      max-width: 660px;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+    .hero-cta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+    .hero-cta .pill-btn {
+      padding: 12px 26px;
+      font-size: 13.5px;
+    }
+
+    /* Borderless Cinema Stage */
+    .stage-wrap {
+      position: relative;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .stage {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #14171a;
+      border: 1px solid rgba(18, 20, 23, 0.08);
+      box-shadow:
+        0 38px 90px -28px rgba(18, 20, 23, 0.24),
+        0 10px 28px -10px rgba(18, 20, 23, 0.1);
+    }
+    .stage img,
+    .stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .stage-dock-outer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+    .stage-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(18, 20, 23, 0.09);
+      box-shadow: 0 10px 30px -10px rgba(18, 20, 23, 0.1);
+    }
+    .dock-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .dock-tab:hover { color: var(--ink); }
+    .dock-tab.active {
+      background: var(--obsidian);
+      color: #ffffff;
+    }
+
+    /* Proof Row */
+    .proof-row {
+      margin-top: 64px;
+      padding: 36px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: left;
+    }
+    .proof-val {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .proof-lbl {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Section */
+    .section { padding: 120px 0 0; }
+    .sec-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.1vw, 42px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      line-height: 1.8;
+      max-width: 460px;
+      justify-self: end;
+    }
+
+    /* Curatorial Works */
+    .works {
+      display: flex;
+      flex-direction: column;
+      gap: 112px;
+    }
+    .work-spread {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .work-spread.reverse {
+      grid-template-columns: 0.85fr 1.45fr;
+    }
+    .work-spread.reverse .work-media { order: 2; }
+    .work-spread.reverse .work-copy { order: 1; }
+
+    .work-media {
+      display: block;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #e9e9e5;
+      box-shadow: 0 32px 70px -28px rgba(18, 20, 23, 0.22);
+    }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease);
+    }
+    .work-media:hover img { transform: scale(1.035); }
+    .work-media::after {
+      content: "进入 3D 现场 ↗";
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s var(--ease);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+    .work-media:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .work-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .work-copy h3 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .work-copy p {
+      margin: 0 0 28px;
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+    .work-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 0;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .fact-row span:first-child { color: var(--ink-3); }
+    .fact-row span:last-child { color: var(--ink); font-weight: 500; }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Interactive Style Gallery */
+    .style-stage-box {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 28px 80px -32px rgba(18, 20, 23, 0.12);
+      border: 1px solid var(--hairline);
+    }
+    .style-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .style-pill {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .style-pill:hover { background: var(--bg-soft); color: var(--ink); }
+    .style-pill.active { background: var(--obsidian); color: #ffffff; }
+    .style-preview-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .style-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #14171a;
+    }
+    .style-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .style-detail h3 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .style-detail p {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+    .token-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    /* Dark Obsidian Finale */
+    .finale {
+      margin-top: 136px;
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201, 100, 40, 0.16), transparent 65%),
+        var(--obsidian);
+      color: #f5f5f3;
+      padding: 88px 64px;
+      text-align: center;
+      box-shadow: 0 40px 100px -30px rgba(17, 19, 21, 0.45);
+    }
+    .finale h2 {
+      margin: 0 auto 18px;
+      max-width: 680px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.2vw, 52px);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .finale p {
+      margin: 0 auto 40px;
+      max-width: 540px;
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.66);
+      line-height: 1.75;
+    }
+    .cmd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 100%;
+      padding: 10px 10px 10px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 28px;
+    }
+    .cmd-pill code {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .cmd-pill button {
+      border: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--obsidian);
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .cmd-pill button:hover { background: #f2f2ee; transform: translateY(-1px); }
+    .finale-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .finale-links a {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .finale-links a:hover { color: #ffffff; border-color: #ffffff; }
+
+    footer {
+      padding: 56px 0 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--obsidian);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+      z-index: 100;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .sec-intro,
+      .work-spread,
+      .work-spread.reverse,
+      .style-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .work-spread.reverse .work-media { order: 0; }
+      .work-spread.reverse .work-copy { order: 0; }
+      .sec-desc { justify-self: start; }
+      .proof-row { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .finale { padding: 56px 24px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero { padding-top: 104px; }
+      .stage-dock { max-width: 100%; overflow-x: auto; }
+      .style-stage-box { padding: 20px; }
+      .cmd-pill { flex-direction: column; border-radius: 20px; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <header class="nav" id="nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>良夜数字孪生展馆</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#works">实景展品</a>
+        <a href="#styles">风格画廊</a>
+        <a href="#acquire">获取同款 Skill</a>
+      </nav>
+      <div class="nav-right">
+        <button class="pill-btn pill-soft" onclick="copyText('npx skills add goodnighttt335/digital-twin-pro-skill', '已复制一键安装命令')">复制安装命令</button>
+        <a class="pill-btn pill-dark" href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank">GitHub ↗</a>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        <span>LIANGYE DIGITAL TWIN PAVILION · BROWSER-NATIVE THREE.JS</span>
+        <span class="line"></span>
+      </div>
+
+      <h1>让 AI，造一座<span class="accent-word">活的</span>工厂。</h1>
+
+      <p class="hero-lead">
+        告别蓝黑塑料方块与穿模动画。先在浏览器里亲手检视 4 座真实运转的 3D 工业数字孪生，再免费带走同源开源 Skill —— 哪怕用轻量国产模型，也能稳出建筑摄影级 PBR 工业现场。
+      </p>
+
+      <div class="hero-cta">
+        <a href="#works" class="pill-btn pill-dark">进入 4 座实时工厂</a>
+        <button class="pill-btn pill-ghost" onclick="setStage('live')">在当前页试玩 3D 起步底座</button>
+      </div>
+
+      <div class="stage-wrap reveal in">
+        <div class="stage">
+          <img id="hero-img" src="./assets/showcase/ev-assembly-demo.gif" alt="良夜数字孪生展馆实时预览" />
+          <iframe id="hero-iframe" src="" style="display:none;"></iframe>
+        </div>
+        <div class="stage-dock-outer">
+          <div class="stage-dock">
+            <button class="dock-tab active" id="tab-ev" onclick="setStage('ev')">01 · 纯电总装与 800V 拆解</button>
+            <button class="dock-tab" id="tab-ds" onclick="setStage('ds')">02 · 大水工厂 60 阀剖切</button>
+            <button class="dock-tab" id="tab-live" onclick="setStage('live')">03 · 实时 3D 交互试玩</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-row reveal">
+        <div>
+          <div class="proof-val">47 万+</div>
+          <div class="proof-lbl">单条纯代码 3D 工厂实拍播放</div>
+        </div>
+        <div>
+          <div class="proof-val">903,165</div>
+          <div class="proof-lbl">无头 Node 纯逻辑防穿模断言</div>
+        </div>
+        <div>
+          <div class="proof-val">11 套</div>
+          <div class="proof-lbl">精准锁定的工业与数字孪生风格</div>
+        </div>
+        <div>
+          <div class="proof-val">MIT</div>
+          <div class="proof-lbl">全套规范、预制件与脚本完全开源</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="sec-intro reveal">
+        <div>
+          <div class="sec-kicker">01 · Curated Exhibition</div>
+          <h2 class="sec-title">不是概念渲染图，<br/>是可互动的工业现场。</h2>
+        </div>
+        <p class="sec-desc">
+          全部展品均由原生 Three.js 与确定性纯函数时间时钟驱动。点击任意画面即可进入全屏 3D 现场，随时暂停、拖拽时间轴、原位剖开外壳与演练故障。
+        </p>
+      </div>
+
+      <div class="works">
+        <!-- 01 智慧汽车智造园区 -->
+        <article class="work-spread reveal">
+          <a class="work-media" href="./demos/automotive/index.html?shop=assembly">
+            <img src="./assets/showcase/ev_clean.jpg" alt="智慧汽车智造园区" />
+          </a>
+          <div class="work-copy">
+            <div class="work-num">EXHIBIT 01 / 04</div>
+            <h3>智慧汽车智造园区</h3>
+            <p>
+              完整打通冲压、焊装、涂装与纯电总装四大车间。采用 70/20/10 写实工业基准、三层高密度生态预制件与 800V 滑板电池包缓动爆炸拆解，彻底破除传统 3D 网页的白盒与塑料感。
+            </p>
+            <div class="work-facts">
+              <div class="fact-row"><span>视觉基准</span><span>Style A · NeutralToneMapping</span></div>
+              <div class="fact-row"><span>核心交互</span><span>单机爆炸 · 导演巡游 · 故障演练</span></div>
+              <div class="fact-row"><span>资产署名</span><span>含 NVIDIA SimReady (CC BY 4.0)</span></div>
+            </div>
+            <div class="work-actions">
+              <a class="pill-btn pill-dark" href="./demos/automotive/index.html?shop=assembly">进入纯电总装车间 ↗</a>
+              <a class="pill-btn pill-ghost" href="./demos/automotive/index.html?shop=map">园区总览地图</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 大水工厂 -->
+        <article class="work-spread reverse reveal">
+          <a class="work-media" href="./demos/dashui/demo.html">
+            <img src="./assets/showcase/dashui_clean.jpg" alt="大水工厂灌装车间" />
+          </a>
+          <div class="work-copy">
+            <div class="work-num">EXHIBIT 02 / 04</div>
+            <h3>大水工厂 · 1.5L 灌装车间</h3>
+            <p>
+              零外部模型、100% 纯代码程序化建模。所有灌装转盘与过渡星轮半径均由 0.15 秒节拍数学推导，支持 60 阀分层拆解、单瓶全程跟随与缺盖判 NG 物理剔除。
+            </p>
+            <div class="work-facts">
+              <div class="fact-row"><span>视觉基准</span><span>Style B · 深石墨工业科普</span></div>
+              <div class="fact-row"><span>防穿模验证</span><span>903,165 项断言 + 变异测试</span></div>
+              <div class="fact-row"><span>加载表现</span><span>零外部模型 · 纯代码直出</span></div>
+            </div>
+            <div class="work-actions">
+              <a class="pill-btn pill-dark" href="./demos/dashui/demo.html">进入交互演示版 ↗</a>
+              <a class="pill-btn pill-ghost" href="./demos/dashui/index.html">标准车间视图</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 VOLT 自动化港口 -->
+        <article class="work-spread reveal">
+          <a class="work-media" href="./demos/port/index.html">
+            <img src="./assets/showcase/port_clean.jpg" alt="VOLT 自动化港口" />
+          </a>
+          <div class="work-copy">
+            <div class="work-num">EXHIBIT 03 / 04</div>
+            <h3>VOLT 自动化集装箱港口</h3>
+            <p>
+              20 节点单向路网搭配 36 台无人集卡 A* 动态调度，岸桥与堆场实时装卸协同。即使在 900 秒连续封路压力测试下，任意两车仍严格保持 4.30 米安全间距。
+            </p>
+            <div class="work-facts">
+              <div class="fact-row"><span>视觉基准</span><span>Style E · 宏观全屏调度</span></div>
+              <div class="fact-row"><span>调度算法</span><span>A* 动态路径 + 路口预约防锁死</span></div>
+              <div class="fact-row"><span>引擎架构</span><span>零构建原生 ESM Three.js</span></div>
+            </div>
+            <div class="work-actions">
+              <a class="pill-btn pill-dark" href="./demos/port/index.html">进入全屏 3D 港口 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 未来循环智慧农场 -->
+        <article class="work-spread reverse reveal">
+          <a class="work-media" href="./demos/farm/index.html">
+            <img src="./assets/showcase/smart-farm.jpg" alt="未来循环智慧农场" />
+          </a>
+          <div class="work-copy">
+            <div class="work-num">EXHIBIT 04 / 04</div>
+            <h3>未来循环智慧农场沙盘</h3>
+            <p>
+              践行「专业的游戏化，游戏的专业化」。去除泛光炫光，以暖阳冷影与哑光流线重塑农业微缩沙盘，支持智能大棚室内外切换、滴灌水文湿斑扩散与循环水鱼塘联动。
+            </p>
+            <div class="work-facts">
+              <div class="fact-row"><span>视觉基准</span><span>Style C · 风格化微缩沙盘</span></div>
+              <div class="fact-row"><span>系统架构</span><span>React 19 + Zustand + 原生 Three</span></div>
+              <div class="fact-row"><span>实时接口</span><span>预留 HTTP / SSE 本地数据网关</span></div>
+            </div>
+            <div class="work-actions">
+              <a class="pill-btn pill-dark" href="./demos/farm/index.html">进入智慧农场沙盘 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="styles" class="section">
+      <div class="sec-intro reveal">
+        <div>
+          <div class="sec-kicker">02 · Visual Direction</div>
+          <h2 class="sec-title">不止一种工业灰，<br/>十一套锁定的视觉语言。</h2>
+        </div>
+        <p class="sec-desc">
+          每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。
+        </p>
+      </div>
+
+      <div class="style-stage-box reveal">
+        <div class="style-tabs" id="style-tabs">
+          <button class="style-pill active" onclick="pickStyle('pbr', this)">写实 PBR 工业</button>
+          <button class="style-pill" onclick="pickStyle('graphite', this)">深石墨科普</button>
+          <button class="style-pill" onclick="pickStyle('diorama', this)">微缩沙盘</button>
+          <button class="style-pill" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
+          <button class="style-pill" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
+          <button class="style-pill" onclick="pickStyle('isometric', this)">等距正交</button>
+          <button class="style-pill" onclick="pickStyle('lowpoly', this)">低多边形轻量</button>
+          <button class="style-pill" onclick="pickStyle('toon', this)">三渲二描边</button>
+          <button class="style-pill" onclick="pickStyle('bento', this)">Bento 看板</button>
+        </div>
+
+        <div class="style-preview-grid">
+          <div class="style-frame">
+            <img id="style-img" src="./assets/showcase/ev_clean.jpg" alt="Style Preview" />
+          </div>
+          <div class="style-detail">
+            <div class="work-num" id="style-code">STYLE A · DEFAULT PRESET</div>
+            <h3 id="style-name">高密度写实 PBR 工业风</h3>
+            <p id="style-desc">
+              以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。
+            </p>
+            <div class="token-box" id="style-tokens">
+              bg: #d9dfe2 · steel: #252c33 · safety: #f4c524<br/>
+              toneMapping: NeutralToneMapping (0.85) · clearcoat: disabled
+            </div>
+            <button class="pill-btn pill-dark" onclick="copyCurrentStyle()">复制该风格的 AI 指令</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="acquire" class="finale reveal">
+      <div class="sec-kicker" style="color:rgba(255,255,255,0.52);">03 · Open Source · MIT License</div>
+      <h2>把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。</h2>
+      <p>
+        内含 6 阶段防跑偏状态锁、去塑料感材质工厂、9 类三层生态预制件、纯函数仿真时钟与静态红线巡检脚本。支持 Claude Code、Cursor、Antigravity、Codex 以及网页版国产大模型。
+      </p>
+
+      <div class="cmd-pill">
+        <code>npx skills add goodnighttt335/digital-twin-pro-skill</code>
+        <button id="copy-main-btn" onclick="copyMainCmd()">一键复制</button>
+      </div>
+
+      <div class="finale-links">
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank">访问 GitHub 开源 Skill 仓库 ↗</a>
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill/tree/main/prompts" target="_blank">DeepSeek / 豆包网页端五项填空提示词 ↗</a>
+        <a href="#" onclick="setStage('live'); window.scrollTo({top:0,behavior:'smooth'}); return false;">回到顶部试玩 3D 起步底座 ↑</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>良夜数字孪生展馆 · Liangye Digital Twin Pavilion</div>
+      <div>Built with Native Three.js · Open Source Skill (MIT)</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const navEl = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      navEl.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
+    }
+
+    function copyMainCmd() {
+      copyText('npx skills add goodnighttt335/digital-twin-pro-skill', '已复制一键安装命令');
+      const btn = document.getElementById('copy-main-btn');
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => (btn.textContent = '一键复制'), 1800);
+    }
+
+    function setStage(mode) {
+      const img = document.getElementById('hero-img');
+      const iframe = document.getElementById('hero-iframe');
+      ['ev', 'ds', 'live'].forEach((k) => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === mode);
+      });
+
+      if (mode === 'live') {
+        if (!iframe.getAttribute('src')) {
+          iframe.src = './demos/starter/index.html';
+        }
+        img.style.display = 'none';
+        iframe.style.display = 'block';
+        return;
+      }
+
+      iframe.style.display = 'none';
+      img.style.display = 'block';
+      img.src = mode === 'ev'
+        ? './assets/showcase/ev-assembly-demo.gif'
+        : './assets/showcase/dashui-demo.gif';
+    }
+
+    const STYLES = {
+      pbr: {
+        id: 'Style A',
+        code: 'STYLE A · DEFAULT PRESET',
+        name: '高密度写实 PBR 工业风',
+        img: './assets/showcase/ev_clean.jpg',
+        desc: '以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。',
+        tokens: 'bg: #d9dfe2 · steel: #252c33 · safety: #f4c524\ntoneMapping: NeutralToneMapping (0.85) · clearcoat: disabled'
+      },
+      graphite: {
+        id: 'Style B',
+        code: 'STYLE B · TECH EXPLAINER',
+        name: '深石墨工业科普风',
+        img: './assets/showcase/dashui_clean.jpg',
+        desc: '深石墨底色衬托拉丝不锈钢与工业橙焦点，极其适合单机内部结构拆解、高速产线科普与短视频高对比成片演示。',
+        tokens: 'bg: #181c22 · accent: #e86a1f · metalness: 0.96\nenvMap: blurred PMREM (sigma 0.08) · floating HUD'
+      },
+      diorama: {
+        id: 'Style C',
+        code: 'STYLE C · MINIATURE SANDBOX',
+        name: '风格化写实 · 微缩沙盘风',
+        img: './assets/showcase/smart-farm.jpg',
+        desc: '暖阳冷影、全哑光去炫光流线造型，将交互任务直接长在场景之中，最适合智慧农业、生态循环园区与文旅规划展示。',
+        tokens: 'bg: #dce8d8 · sun: #fff2d6 · shadow: #c8dcf5\nbloom: disabled · matte architectural finish'
+      },
+      refinery: {
+        id: 'Style D',
+        code: 'STYLE D · DAY/NIGHT X-RAY',
+        name: '昼夜中控 · 原位透视风',
+        img: './assets/showcase/refinery_clean.jpg',
+        desc: '支持日间与暖橙夜航照明一键切换，厂区与内部结构共用同一场景，点击设备原位降低外壳透明度并高亮单条工艺支路。',
+        tokens: 'day: #cbd5e1 ↔ night: #0e1726 · lamp: #f59e0b\nxray: opacity 0.18 · depthWrite: false'
+      },
+      blueprint: {
+        id: 'blueprint',
+        code: 'EXTENSION · CAD BLUEPRINT',
+        name: '工程图纸 / CAD 蓝图风',
+        img: './assets/styles/blueprint.jpg',
+        desc: '深工程蓝底配精准轮廓线与半透明实体填充，把机械结构、管网走向与尺寸关系呈现得像一张活的精密工程蓝图。',
+        tokens: 'bg: #0b2545 · EdgesGeometry(18deg) · white hairlines'
+      },
+      isometric: {
+        id: 'isometric',
+        code: 'EXTENSION · ISOMETRIC DIORAMA',
+        name: '等距微缩正交风',
+        img: './assets/styles/isometric.jpg',
+        desc: '45° 无透视畸变正交镜头搭配加厚切面底板，把整座厂房或园区变成一块放在桌上的精密建筑微缩模型。',
+        tokens: 'camera: OrthographicCamera [1, 1, 1] · clean cutaway plinth'
+      },
+      lowpoly: {
+        id: 'low-poly',
+        code: 'EXTENSION · LIGHTWEIGHT 60FPS',
+        name: '低多边形轻量风',
+        img: './assets/styles/low-poly.jpg',
+        desc: '刻意保留明快棱角与纯色体块，在手机端与低配笔记本上依然稳跑 60 FPS，适合超大面积园区与轻量概念原型。',
+        tokens: 'flatShading: true · low-segment primitives · ultra-fast load'
+      },
+      toon: {
+        id: 'cel-shading',
+        code: 'EXTENSION · TECHNICAL TOON',
+        name: '三渲二工业描边风',
+        img: './assets/styles/cel-shading.jpg',
+        desc: '阶梯式三档明暗配合清晰深灰结构描边，让复杂产线在科普演示中一眼看清部件层次，长时间观看零视觉疲劳。',
+        tokens: 'MeshToonMaterial · 3-step NearestFilter gradientMap · outline'
+      },
+      bento: {
+        id: 'bento',
+        code: 'UI EXTENSION · BENTO SCADA',
+        name: 'Bento 网格数据看板',
+        img: './assets/styles/bento.jpg',
+        desc: '模块化圆角数据卡片网格与等宽数字对齐，不改仿真逻辑即可一键叠加为政企汇报级 SCADA / MES 数据驾驶舱。',
+        tokens: 'CSS Grid Bento · tabular-nums · single accent color'
+      }
+    };
+
+    let activeStyleKey = 'pbr';
+    function pickStyle(key, btn) {
+      activeStyleKey = key;
+      const st = STYLES[key];
+      document.querySelectorAll('.style-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('style-img').src = st.img;
+      document.getElementById('style-code').textContent = st.code;
+      document.getElementById('style-name').textContent = st.name;
+      document.getElementById('style-desc').textContent = st.desc;
+      document.getElementById('style-tokens').innerHTML = st.tokens.replace('\n', '<br/>');
+    }
+
+    function copyCurrentStyle() {
+      const st = STYLES[activeStyleKey];
+      copyText(
+        `使用 industrial-digital-twin skill，采用 ${st.id}（${st.name}）风格，为我构建一个可交互的 3D 工业数字孪生网页。`,
+        `已复制「${st.name}」的 AI 指令`
+      );
+    }
+  </script>
+</body>
+</html>

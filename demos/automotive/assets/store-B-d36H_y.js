@@ -1,0 +1,1 @@
+import{i as t}from"./index--an-UmO_.js";import{c as e}from"./react-cFDes7np.js";const i={...t,station:"ub10",wip:8,delivered:0,accepted:8,measurements:[],liftHeight:1,robotCount:22,assetState:"轻量场景"},r=e(()=>i);export{r as useWeldStore,i as weldInitial};

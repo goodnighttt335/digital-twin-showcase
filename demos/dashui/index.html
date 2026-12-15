@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大水工厂 · 数字孪生</title>
+<!-- 大水工厂数字孪生（docs/数字孪生_架构与流程.md）。交互：node scripts/twin/tools/serve.mjs → http://127.0.0.1:4180
+     录制：存在 capture/shot.json 时进入录制模式（code-video 页面合约：__info / __render / __ready）。 -->
+<style>
+  :root { --bg: rgba(20,23,27,.82); --line: rgba(255,255,255,.12); --fg: #eef1f3; --dim: #9aa4ad; --acc: #f08a3c; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #c5cacd; font-family: "Microsoft YaHei", sans-serif; color: var(--fg); }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; backdrop-filter: blur(8px); }
+  #top { left: 16px; right: 16px; top: 14px; height: 54px; display: flex; align-items: center; gap: 22px; padding: 0 18px; }
+  #top .brand { font-weight: 900; font-size: 18px; letter-spacing: 1px; } #top .brand b { color: var(--acc); }
+  #top .kv { font-size: 13px; color: var(--dim); } #top .kv span { color: var(--fg); font-weight: 800; font-size: 16px; margin-left: 6px; font-family: Bahnschrift, sans-serif; }
+  #top .grow { flex: 1; } #top .tag { font-size: 12px; border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; color: var(--dim); }
+  #list { left: 16px; top: 82px; width: 188px; padding: 10px 8px; }
+  #list h4, #info h4 { margin: 2px 8px 8px; font-size: 12px; color: var(--dim); font-weight: 700; letter-spacing: 2px; }
+  #list button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 10px; margin: 2px 0; background: none; border: 0; border-radius: 7px; color: var(--fg); font: 600 14px "Microsoft YaHei"; cursor: pointer; text-align: left; }
+  #list button i { width: 18px; font-style: normal; color: var(--dim); font-family: Bahnschrift; font-size: 12px; } #list button:hover { background: rgba(255,255,255,.07); }
+  #list button.on { background: rgba(240,138,60,.18); color: #fff; } #list button.on i { color: var(--acc); }
+  #info { right: 16px; top: 82px; width: 300px; padding: 12px 14px; }
+  #info .name { font-size: 20px; font-weight: 900; margin: 0 0 6px; } #info .desc { font-size: 13px; line-height: 1.6; color: #d4dadf; margin-bottom: 10px; }
+  #info table { width: 100%; border-collapse: collapse; font-size: 13px; } #info td { padding: 5px 0; border-top: 1px solid var(--line); } #info td:last-child { text-align: right; font-weight: 800; font-family: Bahnschrift, "Microsoft YaHei"; }
+  #info .live td:last-child { color: var(--acc); }
+  #bar { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; align-items: center; }
+  #bar button { background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 7px 12px; font: 700 13px "Microsoft YaHei"; cursor: pointer; }
+  #bar button.on { background: var(--acc); border-color: var(--acc); color: #111; } #bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  body.city .ui { display: none !important; }
+  body.city-on #info .desc { max-width: 280px; }
+  body.capture:not(.ui-on) .ui { display: none !important; } body.capture.ui-on .ui { display: block; } body.capture.ui-on #top, body.capture.ui-on #bar { display: flex; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="top" class="panel ui"><div class="brand">大水工厂 <b>·</b> 灌装车间数字孪生</div>
+  <div class="kv">仿真时间<span id="clock">00:00:00</span></div><div class="kv">产能<span id="bph"></span></div>
+  <div class="kv">已灌装<span id="cnt-b">0</span></div><div class="kv">成包<span id="cnt-p">0</span></div><div class="kv">出托<span id="cnt-t">0</span></div>
+  <div class="grow"></div><div class="tag">Three.js · 程序化建模 · 示意</div></div>
+<div id="list" class="panel ui"><h4>工 位</h4></div>
+<div id="info" class="panel ui"><h4>工 位 信 息</h4><div class="name"></div><div class="desc"></div><table class="params"></table><table class="live"></table></div>
+<div id="bar" class="panel ui">
+  <button id="play" class="on">暂停</button><span class="sep"></span>
+  <button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><span class="sep"></span>
+  <button id="follow">跟随瓶子</button><button id="south">外墙</button><button id="roof">屋顶</button>
+</div>
+<script>window.__info = { fps: 30, duration: 4, frames: 120 };</script>
+<script type="module" src="./boot.js"></script>
+<a id="__pavilion_back" href="../../index.html" style="position:fixed;right:14px;bottom:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(17,19,21,0.78);color:#fff;font:500 12px/1 system-ui,-apple-system,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 20px rgba(0,0,0,0.22);">← 返回良夜展馆</a>
+</body></html>

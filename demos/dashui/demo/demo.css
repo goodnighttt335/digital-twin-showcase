@@ -1,0 +1,91 @@
+/* 大水工厂 · 交互演示版。按 1280×720 排版；字号在录成 1920×1080 后放大 1.5 倍。
+   配色：暖白面板 + 深石墨字 + 水蓝主色；橙 = 警告，红 = 报警，绿 = 正常。不用颗粒、不用细于 1 px 的线。 */
+:root { --panel: rgba(251,251,249,.94); --line: rgba(20,30,40,.10); --ink: #1b2229; --dim: #6b7680; --blue: #2c6fe6; --blue2: #e8effd; --red: #ec4a35;
+  --ok: #1f9d55; --warn: #e08a00; --bad: #ec4a35; --r: 10px; --shadow: 0 6px 18px rgba(20,30,40,.12); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe3e6; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+b, .num { font-family: Bahnschrift, "DIN Alternate", "Microsoft YaHei", sans-serif; font-weight: 700; }
+button { font: 700 13px "Microsoft YaHei"; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+button:hover { border-color: var(--blue); } button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+button.warn { color: #9a5a00; background: #fff6e8; border-color: #f2d3a2; } button.danger { color: #fff; background: var(--bad); border-color: var(--bad); }
+button.warn.on { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+#top { position: absolute; left: 12px; right: 12px; top: 10px; height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); }
+.brand { font-weight: 900; font-size: 17px; display: flex; align-items: center; gap: 4px; white-space: nowrap; } #brandmark img { height: 30px; display: block; margin: 0 -2px 0 -4px; } .brand .fac { font-size: 18px; font-family: 'Microsoft YaHei'; font-weight: 900; }
+.brand em { font-style: normal; font-weight: 700; font-size: 13px; color: var(--dim); margin-left: 4px; }
+#nav { display: flex; gap: 2px; margin-left: 10px; } #nav button { border: 0; background: none; padding: 6px 10px; font-size: 13px; color: var(--dim); }
+#nav button.on { background: var(--blue2); color: var(--blue); }
+.grow { flex: 1; }
+.state { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 99px; }
+.state i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.state.run { color: var(--ok); background: #e7f6ee; } .state.slow { color: var(--warn); background: #fff3df; } .state.estop { color: #fff; background: var(--bad); }
+.clock { display: flex; flex-direction: column; line-height: 1.05; text-align: right; } .clock small { font-size: 10px; color: var(--dim); } .clock b { font-size: 17px; }
+
+#kpi { position: absolute; left: 12px; top: 66px; width: 236px; display: flex; flex-direction: column; gap: 8px; }
+.card, .mini { background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 9px 12px; }
+.card small, .mini small, #detail small { display: block; font-size: 11px; color: var(--dim); font-weight: 700; letter-spacing: .5px; }
+.card b { font-size: 26px; line-height: 1.15; } .card em { font-style: normal; font-size: 12px; color: var(--dim); margin-left: 4px; }
+.card.oee b#k-oee { font-size: 34px; color: var(--blue); }
+.abc { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-top: 2px; } .abc b { font-size: 13px; color: var(--ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mini { padding: 7px 10px; } .mini b { font-size: 17px; }
+.chart canvas { width: 100%; height: 60px; display: block; margin-top: 4px; }
+
+#detail { position: absolute; right: 12px; top: 66px; width: 268px; max-height: calc(100% - 210px); overflow: hidden; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 12px 14px; }
+#detail .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; } #detail h2 { margin: 0; font-size: 20px; font-weight: 900; flex: 1; }
+#detail .head small { width: 100%; }
+.pill { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; } .pill.ok { color: var(--ok); background: #e7f6ee; } .pill.warn { color: #9a5a00; background: #fff1d6; } .pill.bad { color: #fff; background: var(--bad); }
+#detail p { font-size: 12.5px; line-height: 1.6; color: #44505a; margin: 8px 0; }
+#detail table { width: 100%; border-collapse: collapse; font-size: 12.5px; } #detail td { padding: 5px 0; border-top: 1px solid var(--line); } #detail td:last-child { text-align: right; font-family: Bahnschrift, "Microsoft YaHei"; font-weight: 700; }
+#detail td.hot { color: var(--blue); }
+#d-chart-wrap { margin-top: 8px; } #d-chart { width: 100%; height: 75px; display: block; }
+#d-trace { list-style: none; margin: 8px 0 0; padding: 0; } #d-trace li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 4px 0; border-top: 1px solid var(--line); color: #9aa3ab; }
+#d-trace li i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #c6ccd1; flex: none; } #d-trace li b { margin-left: auto; font-size: 12.5px; }
+#d-trace li.done { color: var(--ink); } #d-trace li.done i { background: var(--blue); border-color: var(--blue); }
+#d-trace li.now { color: var(--blue); font-weight: 800; } #d-trace li.now i { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,111,209,.2); }
+
+#bar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 7px; background: var(--panel); border-radius: 12px; box-shadow: var(--shadow); white-space: nowrap; }
+#bar .seg { display: flex; gap: 2px; } #bar .seg button { padding: 7px 9px; } #bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 3px; }
+.slider { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 0 6px; } .slider input { width: 92px; accent-color: var(--blue); }
+
+#minimap { position: absolute; left: 12px; bottom: 10px; width: 236px; padding: 8px; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); }
+#minimap canvas { width: 100%; height: 118px; display: block; cursor: crosshair; } #minimap small { display: block; font-size: 10.5px; color: var(--dim); margin-top: 3px; }
+
+.alarm { position: absolute; left: 50%; top: 66px; transform: translate(-50%, -12px); opacity: 0; padding: 9px 18px; border-radius: 10px; font-weight: 800; font-size: 15px; box-shadow: var(--shadow); transition: opacity .25s, transform .25s; pointer-events: none; }
+.alarm.show { opacity: 1; transform: translate(-50%, 0); } .alarm.warn { background: #fff3df; color: #8a5200; border: 1px solid #f0c27a; } .alarm.bad { background: var(--bad); color: #fff; } .alarm.ok { background: #e7f6ee; color: var(--ok); }
+#log { position: absolute; right: 12px; bottom: 64px; width: 268px; display: flex; flex-direction: column; gap: 4px; }
+#log div { background: var(--panel); border-radius: 8px; padding: 5px 10px; font-size: 11.5px; box-shadow: var(--shadow); display: flex; gap: 8px; } #log div b { font-size: 11.5px; color: var(--dim); } #log .warn { border-left: 3px solid var(--warn); } #log .alarm { border-left: 3px solid var(--bad); } #log .ok { border-left: 3px solid var(--ok); }
+
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.tag3d { position: absolute; transform: translate(-50%, -100%); background: rgba(27,34,41,.86); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
+.tag3d::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 2px; height: 6px; background: rgba(27,34,41,.86); }
+.tag3d.sel { background: var(--blue); } .tag3d.sel::after { background: var(--blue); } .tag3d.bad { background: var(--bad); } .tag3d.bad::after { background: var(--bad); }
+
+#cursor { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; display: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+#ripple { position: absolute; z-index: 49; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid var(--blue); opacity: 0; pointer-events: none; }
+body.capture #cursor { display: block; } body.capture { cursor: none; }
+body.picking #c { cursor: crosshair; }
+
+/* brand: icons, splash (大水 wordmark on paper) */
+.ic { display: inline-flex; vertical-align: -2px; margin-right: 4px; color: var(--blue); font-size: 13px; }
+.mini .ic[data-ic="reject"] { color: var(--red); } .mini .ic[data-ic="bolt"] { color: #e08a00; }
+#splash { position: absolute; inset: 0; z-index: 40; background: #f2ede2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
+#splash .mk img { height: 150px; display: block; } #splash .sub { font-size: 16px; font-weight: 800; color: #55606a; letter-spacing: 2px; }
+#splash .bar { width: 260px; height: 6px; background: rgba(20,30,40,.1); border-radius: 3px; overflow: hidden; } #splash .bar i { display: block; height: 100%; width: 0; background: var(--blue); }
+
+/* 展示模式（demo.html?show=1，录短视频用）：参照 05 的版式，界面退到边角，3D 画面占主体。
+   左侧只留 OEE 和实时产能；右侧详情去掉说明和曲线、收窄；日志隐藏；小地图和控制条缩小。 */
+body.show #top { left: 0; right: 0; top: 0; height: 38px; border-radius: 0; box-shadow: 0 1px 0 var(--line); padding: 0 12px; }
+body.show #brandmark img { height: 24px; } body.show .brand .fac { font-size: 15px; } body.show .brand em { font-size: 11px; }
+body.show #nav button { padding: 4px 8px; font-size: 12px; } body.show .clock b { font-size: 14px; } body.show .state { font-size: 11px; padding: 3px 9px; }
+body.show #kpi { top: 50px; width: 150px; gap: 6px; }
+body.show #kpi .grid, body.show #kpi .chart, body.show #kpi .abc { display: none; }
+body.show .card { padding: 6px 10px; } body.show .card b { font-size: 20px; } body.show .card.oee b#k-oee { font-size: 24px; }
+body.show #detail { top: 50px; width: 210px; padding: 9px 11px; max-height: calc(100% - 130px); }
+body.show #detail h2 { font-size: 16px; } body.show #d-desc, body.show #d-chart-wrap { display: none; }
+body.show #detail table, body.show #d-trace li { font-size: 11.5px; } body.show #detail td { padding: 3px 0; } body.show #d-trace li { padding: 2px 0; }
+body.show #log { display: none; }
+body.show #minimap { width: 138px; padding: 5px; bottom: 8px; } body.show #minimap canvas { height: 72px; } body.show #minimap small { display: none; }
+body.show #bar { bottom: 8px; padding: 4px; gap: 3px; border-radius: 10px; }
+body.show #bar button { font-size: 11.5px; padding: 4px 8px; } body.show #bar .seg button { padding: 4px 7px; } body.show .slider { font-size: 11.5px; } body.show .slider input { width: 70px; }
+body.show .alarm { top: 50px; font-size: 14px; padding: 7px 15px; }

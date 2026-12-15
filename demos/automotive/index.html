@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head>
+<script>(function(){var o=window.fetch;window.fetch=function(u,i){if(typeof u==="string"&&(u.startsWith("/models/")||u.startsWith("/warehouse.hdr"))){u="."+u;}return o.call(this,u,i);};})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>良夜 · 汽车智造园区</title>
+<style>
+/* Loading screen, painted before any script so navigation never flashes blank. Also used by src/app/loader.ts. */
+#boot{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#e9ecee;
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#252a30;opacity:0;pointer-events:none;transition:opacity .45s}
+#boot.show{opacity:1;pointer-events:auto}
+#boot.done{opacity:0;pointer-events:none}
+#boot .boot-card{width:300px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#boot .boot-mark{width:38px;height:38px;border-radius:9px;background:#f4c928;display:flex;align-items:center;justify-content:center;
+  font:700 15px/1 Arial,sans-serif;margin-bottom:14px}
+#boot .boot-mark i{font-style:normal;margin-left:-2px;transform:translateY(3px)}
+#boot small{font-size:11px;letter-spacing:.14em;color:#68717b}
+#boot b{font-size:26px;letter-spacing:.04em}
+#boot .boot-bar{width:100%;height:3px;background:#d3d8dc;margin-top:18px;overflow:hidden}
+#boot .boot-bar i{display:block;height:100%;background:#f4c928;transform-origin:0 50%;transform:scaleX(.04);transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+#boot em{font-style:normal;font-size:12px;color:#68717b;margin-top:6px}
+</style>  <script type="module" crossorigin src="./assets/index--an-UmO_.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/react-cFDes7np.js">
+</head><body>
+<div id="boot"><div class="boot-card"><span class="boot-mark">M<i>W</i></span><small></small><b></b><div class="boot-bar"><i></i></div><em>正在准备</em></div></div>
+<script>
+(function(){var s=new URLSearchParams(location.search).get("shop")||"map",n={stamping:["冲压车间","STAMPING"],welding:["焊装车间","BODY SHOP"]}[s]||["汽车智造园区","SMART AUTO PLANT"],b=document.getElementById("boot");
+b.querySelector("b").textContent=n[0];b.querySelector("small").textContent=n[1];b.className="show";b.style.transition="none";
+requestAnimationFrame(function(){b.style.transition=""});
+b.querySelector(".boot-bar i").style.transform="scaleX(.18)";})();
+</script>
+<div id="root"></div><a id="__pavilion_back" href="../../index.html" style="position:fixed;right:14px;bottom:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(17,19,21,0.78);color:#fff;font:500 12px/1 system-ui,-apple-system,sans-serif;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 6px 20px rgba(0,0,0,0.22);">← 返回良夜展馆</a>
+</body></html>
