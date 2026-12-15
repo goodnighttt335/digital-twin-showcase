@@ -785,7 +785,7 @@
 
       <div class="hero-cta">
         <a href="#works" class="pill-btn pill-dark">进入 4 座实时工厂</a>
-        <button class="pill-btn pill-ghost" onclick="setStage('live')">在当前页试玩 3D 起步底座</button>
+        <button class="pill-btn pill-ghost" onclick="setStage('live')">在当前页直接玩 3D 港口</button>
       </div>
 
       <div class="stage-wrap reveal in">
@@ -819,7 +819,7 @@
           <div class="stage-dock">
             <button class="dock-tab active" id="tab-ev" onclick="setStage('ev')">01 · 纯电总装与 800V 拆解</button>
             <button class="dock-tab" id="tab-ds" onclick="setStage('ds')">02 · 大水工厂 60 阀剖切</button>
-            <button class="dock-tab" id="tab-live" onclick="setStage('live')">03 · 实时 3D 交互试玩</button>
+            <button class="dock-tab" id="tab-live" onclick="setStage('live')">03 · 实时 3D 港口互动</button>
           </div>
         </div>
       </div>
@@ -1129,10 +1129,9 @@
 
         if (!iframe.getAttribute('src')) {
           iframe.onload = () => {
-            // 兜底：若 postMessage 未触发，最迟 1.2 秒后也平滑显示
-            setTimeout(() => { if (!liveReady) finishLiveLoader(); }, 1200);
+            setTimeout(() => { if (!liveReady) finishLiveLoader(); }, 900);
           };
-          iframe.src = './demos/starter/index.html';
+          iframe.src = './demos/port/index.html?v=2';
         }
       } else {
         clearInterval(loadTimer);
