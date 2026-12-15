@@ -784,8 +784,8 @@
       </p>
 
       <div class="hero-cta">
-        <a href="#works" class="pill-btn pill-dark">进入 4 座实时工厂</a>
-        <button class="pill-btn pill-ghost" onclick="setStage('live')">在当前页直接玩 3D 港口</button>
+        <a href="#works" class="pill-btn pill-dark">浏览 4 座实时工厂</a>
+        <a href="./demos/dashui/demo.html" class="pill-btn pill-ghost">直接全屏试玩大水工厂 ↗</a>
       </div>
 
       <div class="stage-wrap reveal in">
@@ -793,33 +793,22 @@
           <!-- 静帧底座（秒开兜底，永远杜绝黑屏） -->
           <img class="stage-layer stage-poster active" id="poster-ev" src="./assets/showcase/ev_clean.jpg" alt="纯电总装静帧" />
           <img class="stage-layer stage-poster" id="poster-ds" src="./assets/showcase/dashui_clean.jpg" alt="大水工厂静帧" />
+          <img class="stage-layer stage-poster" id="poster-pt" src="./assets/showcase/port_clean.jpg" alt="VOLT 自动化港口" />
           <!-- 常驻双 GIF 图层（后台预加载，切换只做 opacity 淡入淡出） -->
           <img class="stage-layer stage-gif active" id="gif-ev" src="./assets/showcase/ev-assembly-demo.gif" alt="纯电总装动态演示" decoding="async" />
           <img class="stage-layer stage-gif" id="gif-ds" src="./assets/showcase/dashui-demo.gif" alt="大水工厂动态演示" decoding="async" />
-          <!-- 实时 3D 底座 -->
-          <iframe class="stage-layer stage-iframe" id="hero-iframe" src=""></iframe>
           <!-- 动图后台缓冲微提示 -->
           <div class="gif-status" id="gif-status">
             <span class="mini-spin"></span>
             <span>正在缓冲高清动态演示...</span>
-          </div>
-          <!-- 实时 3D 启动加载遮罩与进度条 -->
-          <div class="stage-loader" id="stage-loader">
-            <div class="loader-card">
-              <div class="loader-head">
-                <span class="loader-spinner"></span>
-                <span id="loader-text">正在初始化 WebGL 3D 引擎...</span>
-              </div>
-              <div class="loader-track"><div class="loader-bar" id="loader-bar"></div></div>
-              <div class="loader-sub" id="loader-sub">THREE.JS · NEUTRAL PBR</div>
-            </div>
           </div>
         </div>
         <div class="stage-dock-outer">
           <div class="stage-dock">
             <button class="dock-tab active" id="tab-ev" onclick="setStage('ev')">01 · 纯电总装与 800V 拆解</button>
             <button class="dock-tab" id="tab-ds" onclick="setStage('ds')">02 · 大水工厂 60 阀剖切</button>
-            <button class="dock-tab" id="tab-live" onclick="setStage('live')">03 · 实时 3D 港口互动</button>
+            <button class="dock-tab" id="tab-pt" onclick="setStage('pt')">03 · VOLT 自动化港口</button>
+            <a class="dock-tab" id="tab-go" href="./demos/automotive/index.html?shop=assembly" style="color:var(--accent);font-weight:600;">全屏试玩当前展品 ↗</a>
           </div>
         </div>
       </div>
@@ -1007,7 +996,7 @@
       <div class="finale-links">
         <a href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank">访问 GitHub 开源 Skill 仓库 ↗</a>
         <a href="https://github.com/goodnighttt335/digital-twin-pro-skill/tree/main/prompts" target="_blank">DeepSeek / 豆包网页端五项填空提示词 ↗</a>
-        <a href="#" onclick="setStage('live'); window.scrollTo({top:0,behavior:'smooth'}); return false;">回到顶部试玩 3D 起步底座 ↑</a>
+        <a href="#works">回到展品列表 ↑</a>
       </div>
     </section>
 
@@ -1054,27 +1043,11 @@
       setTimeout(() => (btn.textContent = '一键复制'), 1800);
     }
 
-    let liveReady = false;
-    let loadTimer = null;
-
-    function finishLiveLoader() {
-      clearInterval(loadTimer);
-      const bar = document.getElementById('loader-bar');
-      const loader = document.getElementById('stage-loader');
-      const iframe = document.getElementById('hero-iframe');
-      bar.style.width = '100%';
-      liveReady = true;
-      setTimeout(() => {
-        if (document.getElementById('tab-live').classList.contains('active')) {
-          iframe.classList.add('active');
-        }
-        loader.classList.remove('show');
-      }, 200);
-    }
-
-    window.addEventListener('message', (ev) => {
-      if (ev.data === 'starter-ready') finishLiveLoader();
-    });
+    const STAGE_ROUTES = {
+      ev: './demos/automotive/index.html?shop=assembly',
+      ds: './demos/dashui/demo.html',
+      pt: './demos/port/index.html',
+    };
 
     function checkGifBuffering(imgEl) {
       const badge = document.getElementById('gif-status');
@@ -1090,54 +1063,24 @@
     function setStage(mode) {
       const posterEv = document.getElementById('poster-ev');
       const posterDs = document.getElementById('poster-ds');
+      const posterPt = document.getElementById('poster-pt');
       const gifEv = document.getElementById('gif-ev');
       const gifDs = document.getElementById('gif-ds');
-      const iframe = document.getElementById('hero-iframe');
-      const loader = document.getElementById('stage-loader');
-      const bar = document.getElementById('loader-bar');
-      const lText = document.getElementById('loader-text');
 
-      ['ev', 'ds', 'live'].forEach((k) => {
+      ['ev', 'ds', 'pt'].forEach((k) => {
         document.getElementById('tab-' + k).classList.toggle('active', k === mode);
       });
 
-      posterEv.classList.toggle('active', mode === 'ev' || mode === 'live');
+      posterEv.classList.toggle('active', mode === 'ev');
       posterDs.classList.toggle('active', mode === 'ds');
+      posterPt.classList.toggle('active', mode === 'pt');
       gifEv.classList.toggle('active', mode === 'ev');
       gifDs.classList.toggle('active', mode === 'ds');
+      document.getElementById('tab-go').href = STAGE_ROUTES[mode];
 
       if (mode === 'ev') checkGifBuffering(gifEv);
       else if (mode === 'ds') checkGifBuffering(gifDs);
       else document.getElementById('gif-status').classList.remove('show');
-
-      if (mode === 'live') {
-        if (liveReady) {
-          iframe.classList.add('active');
-          loader.classList.remove('show');
-          return;
-        }
-        loader.classList.add('show');
-        let pct = 18;
-        bar.style.width = pct + '%';
-        lText.textContent = '正在加载本地 Three.js 引擎...';
-        clearInterval(loadTimer);
-        loadTimer = setInterval(() => {
-          pct = Math.min(88, pct + (90 - pct) * 0.16);
-          bar.style.width = pct.toFixed(0) + '%';
-          if (pct > 55) lText.textContent = '正在构建 PBR 工业场景与光照...';
-        }, 160);
-
-        if (!iframe.getAttribute('src')) {
-          iframe.onload = () => {
-            setTimeout(() => { if (!liveReady) finishLiveLoader(); }, 900);
-          };
-          iframe.src = './demos/port/index.html?v=2';
-        }
-      } else {
-        clearInterval(loadTimer);
-        loader.classList.remove('show');
-        iframe.classList.remove('active');
-      }
     }
     checkGifBuffering(document.getElementById('gif-ev'));
 
