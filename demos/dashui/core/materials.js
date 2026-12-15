@@ -70,7 +70,8 @@ export function surfaceMaps() {
 }
 export function materials() {
   const T = surfaceMaps();
-  const P = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0.0 }, o));
+  // 去塑料感 + 片元着色器提速：工业涂装漆面统一用轻量 MeshStandardMaterial（metalness=0，禁用 clearcoat）
+  const P = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.52, metalness: 0.0 }, o));
   const floorTex = canvasTex(1024, 1024, (g, w, h) => {
     g.fillStyle = '#d6d4ce'; g.fillRect(0, 0, w, h);
     const r = rng(3); for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${90 + r() * 60},${90 + r() * 60},${85 + r() * 60},0.05)`; g.fillRect(r() * w, r() * h, 2, 2); }
@@ -79,27 +80,25 @@ export function materials() {
   const rib = T.ribs.clone(); rib.needsUpdate = true; rib.wrapS = rib.wrapT = THREE.RepeatWrapping; rib.repeat.set(6, 1);
   return {
     floor: S('#ffffff', { map: floorTex, roughness: 0.85 }),
-    // painted sheet metal / machine housings: satin paint, faint clear coat, roughness variation
-    white: P('#e6e6e2', { roughness: 0.42, roughnessMap: T.paint, clearcoat: 0.25, clearcoatRoughness: 0.35 }),
-    offwhite: P('#d9d9d4', { roughness: 0.5, roughnessMap: T.paint, clearcoat: 0.15, clearcoatRoughness: 0.4 }),
-    wall: P('#cfd2d3', { roughness: 0.75, normalMap: rib, normalScale: new THREE.Vector2(0.6, 0.6) }),
-    // metals: brushed steel / stainless (streaks via the roughness map)
-    steel: P('#8f969c', { metalness: 0.85, roughness: 0.42, roughnessMap: T.brushed }),
-    stainless: P('#d4d8db', { metalness: 1.0, roughness: 0.22, roughnessMap: T.brushed, envMapIntensity: 1.2 }),
-    dark: P('#2f3337', { roughness: 0.42, metalness: 0.35, roughnessMap: T.paint, clearcoat: 0.2 }), rubber: S('#1d1f21', { roughness: 0.85 }),
-    orange: P('#e06a22', { roughness: 0.32, roughnessMap: T.paint, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
-    yellow: P('#e3ad2c', { roughness: 0.38, roughnessMap: T.paint, clearcoat: 0.4 }), red: P('#c93a28', { roughness: 0.35, clearcoat: 0.5 }),
-    blue: P('#2357b8', { roughness: 0.3, clearcoat: 0.5 }), blueGray: P('#55819f', { roughness: 0.36, metalness: 0.25, roughnessMap: T.paint, clearcoat: 0.35 }),
+    white: P('#e6e6e2', { roughness: 0.52, roughnessMap: T.paint }),
+    offwhite: P('#d9d9d4', { roughness: 0.58, roughnessMap: T.paint }),
+    wall: P('#cfd2d3', { roughness: 0.78, normalMap: rib, normalScale: new THREE.Vector2(0.5, 0.5) }),
+    steel: P('#8f969c', { metalness: 0.92, roughness: 0.42, roughnessMap: T.brushed }),
+    stainless: P('#d4d8db', { metalness: 1.0, roughness: 0.24, roughnessMap: T.brushed, envMapIntensity: 1.15 }),
+    dark: P('#252c33', { roughness: 0.55, metalness: 0.0, roughnessMap: T.paint }), rubber: S('#1d1f21', { roughness: 0.85 }),
+    orange: P('#e06a22', { roughness: 0.44, roughnessMap: T.paint }),
+    yellow: P('#e3ad2c', { roughness: 0.48 }), red: P('#c93a28', { roughness: 0.45 }),
+    blue: P('#2357b8', { roughness: 0.46 }), blueGray: P('#55819f', { roughness: 0.52, metalness: 0.0, roughnessMap: T.paint }),
     green: S('#5f7458', { roughness: 0.85 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: '#e4f1f5', roughness: 0.03, transmission: 0.95, thickness: 0.05, transparent: true, opacity: 0.3, depthWrite: false }),
+    // 禁用昂贵的 transmission（否则 Three.js 每帧重渲整座工厂两次）
+    glass: new THREE.MeshStandardMaterial({ color: '#dbe8ee', roughness: 0.12, metalness: 0.0, transparent: true, opacity: 0.18, depthWrite: false }),
     screen: S('#0e1a22', { emissive: '#3fa7c9', emissiveIntensity: 0.9, roughness: 0.15 }),
-    // clear PET + water (transparent, not transmissive: transmission would hide the water)
-    pet: new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transparent: true, opacity: 0.24, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.6, depthWrite: false }),
-    water: new THREE.MeshPhysicalMaterial({ color: '#79c3e6', roughness: 0.05, transparent: true, opacity: 0.6, clearcoat: 1, emissive: '#2a86b8', emissiveIntensity: 0.12 }),
+    pet: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.26, envMapIntensity: 1.3, depthWrite: false }),
+    water: new THREE.MeshStandardMaterial({ color: '#79c3e6', roughness: 0.1, metalness: 0.0, transparent: true, opacity: 0.62, emissive: '#2a86b8', emissiveIntensity: 0.12 }),
     waterSolid: S('#7fc3e3', { roughness: 0.15, metalness: 0.0, emissive: '#2a86b8', emissiveIntensity: 0.15 }),
-    label: P('#c93a28', { roughness: 0.38, clearcoat: 0.6 }), cardboard: S('#b98f5f', { roughness: 0.88, roughnessMap: T.paint }),
-    wrap: new THREE.MeshPhysicalMaterial({ color: '#eef4f6', roughness: 0.12, transparent: true, opacity: 0.5, clearcoat: 1, depthWrite: false }),
-    epoxy: P('#ffffff', { map: T.epoxyCol, roughnessMap: T.epoxyRough, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.25 }),
+    label: P('#c93a28', { roughness: 0.46 }), cardboard: S('#b98f5f', { roughness: 0.88, roughnessMap: T.paint }),
+    wrap: new THREE.MeshStandardMaterial({ color: '#eef4f6', roughness: 0.18, metalness: 0.0, transparent: true, opacity: 0.45, depthWrite: false }),
+    epoxy: P('#ffffff', { map: T.epoxyCol, roughnessMap: T.epoxyRough, roughness: 0.72 }),
   };
 }
 // v04: reflection environment of an industrial hall (grey walls, rows of ceiling strip lights, a bright window band)

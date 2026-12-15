@@ -16,9 +16,9 @@ if (CAPTURE) document.body.classList.add('capture');
 if (qs.has('show')) document.body.classList.add('show');   // 展示模式：面板收紧，3D 为主（录给短视频用）
 let WALL = 0; const now = () => CAPTURE ? WALL * 1000 : performance.now();
 
-// ---------------------------------------------------------------- renderer: no grain, light vignette (platform re-encoding turns grain into blur)
-const PR = Math.min(2, devicePixelRatio) * (CAPTURE ? 1.25 : 1);
-const R = createRenderer(canvas, innerWidth * PR, innerHeight * PR, { grain: 0, vig: 0.06, exposure: 1.02 });
+// ---------------------------------------------------------------- renderer: 实时交互默认轻量化 60FPS 直出，?capture=1 保留全套电影后处理
+const PR = CAPTURE ? Math.min(2, devicePixelRatio) * 1.25 : Math.min(1.25, devicePixelRatio || 1);
+const R = createRenderer(canvas, innerWidth * PR, innerHeight * PR, { capture: CAPTURE, quality: CAPTURE ? 'high' : 'balanced', grain: 0, vig: 0.06, exposure: 0.92 });
 const defects = new Map();
 const world = buildFactory({ hall: R.hall, defects }), { sim, parts, M } = world;
 world.roof().visible = false; world.south().visible = false;
@@ -67,17 +67,27 @@ const hitGroup = new THREE.Group(); world.scene.add(hitGroup);
 for (const d of DEV) if (d.box) { const [x0, y0, z0, x1, y1, z1] = d.box, mesh = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), new THREE.MeshBasicMaterial({ visible: false }));
   mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); mesh.userData.dev = d; hitGroup.add(mesh); }
 const selBox = new THREE.Box3Helper(new THREE.Box3(), new THREE.Color('#2c6fe6')); selBox.visible = false; world.scene.add(selBox);
-function pick(cx, cy) {
+function pick(cx, cy, includeBottles = true) {
   ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam);
-  const bh = ray.intersectObject(world.instanced.iBody, false)[0];
-  if (bh && bh.instanceId != null) { const b = world.bottleIndex()[bh.instanceId]; if (b) return { bottle: b, dist: bh.distance }; }
+  if (includeBottles) {
+    const bh = ray.intersectObject(world.instanced.iBody, false)[0];
+    if (bh && bh.instanceId != null) { const b = world.bottleIndex()[bh.instanceId]; if (b) return { bottle: b, dist: bh.distance }; }
+  }
   const h = ray.intersectObjects(hitGroup.children, false)[0]; return h ? { dev: h.object.userData.dev } : null;
 }
-let downAt = null, hover = null;
+let downAt = null, hover = null, lastHoverT = 0;
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
-canvas.addEventListener('pointermove', e => { if (e.buttons) return; const p = pick(e.clientX, e.clientY); hover = p && p.dev ? p.dev : null; canvas.style.cursor = p ? 'pointer' : ''; });
+canvas.addEventListener('pointermove', e => {
+  if (e.buttons) return;
+  const t = performance.now();
+  if (!CAPTURE && t - lastHoverT < 60) return; // 节流 60ms，平时仅测轻量设备盒，告别晃鼠标掉帧
+  lastHoverT = t;
+  const p = pick(e.clientX, e.clientY, traceArmed);
+  hover = p && p.dev ? p.dev : null;
+  canvas.style.cursor = p ? 'pointer' : '';
+});
 canvas.addEventListener('pointerup', e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) { downAt = null; return; } downAt = null;
-  const p = pick(e.clientX, e.clientY); if (!p) return;
+  const p = pick(e.clientX, e.clientY, true); if (!p) return;
   if (p.bottle && (traceArmed || !p.dev)) return startTrace(p.bottle.n);
   if (p.dev) select(p.dev.id, true); });
 
@@ -167,11 +177,11 @@ function renderDetail(full) {
 }
 
 // ---------------------------------------------------------------- per-frame
-let lastDom = -1, splashT0 = null;
+let lastDom = -1, lastExplode = -1, splashT0 = null;
 function tick(dt) {
   WALL += CAPTURE ? dt : 0;
   const S = line.step(dt, playing); world.update(S.tau);
-  if (explode >= 0) applyExplode(explode);
+  if (explode !== lastExplode) { lastExplode = explode; applyExplode(explode); }
   // beacon
   const B = parts.BEACON, blink = Math.floor(now() / 400) % 2; B.green.emissiveIntensity = S.mode === 'run' ? 2 : 0; B.amber.emissiveIntensity = S.mode === 'slow' ? 2.4 : 0; B.red.emissiveIntensity = S.mode === 'estop' ? (blink ? 3 : 0.3) : 0;
   // defect drill follow-up
@@ -191,9 +201,28 @@ function tick(dt) {
   const ws = now() / 1000; if (ws - lastSample >= 0.25) { lastSample = ws; const k = line.kpi(); sparkBuf.push(k.bph); if (sparkBuf.length > 240) sparkBuf.shift();
     if (sel && sel.kind === 'device' && sel.d.chart) { chartBuf.push(sel.d.chart.get(signals(S.tau, S.rate, S.valveFault != null))); if (chartBuf.length > 80) chartBuf.shift(); } }
 }
-function drawUI() {
-  const S = line.S, k = line.kpi();
+const _lblV = new THREE.Vector3(), _lblTmp = new THREE.Vector3();
+function drawUI(force = false) {
+  const S = line.S;
   { const ws = now() / 1000; if (splashT0 === null) splashT0 = ws; const e = ws - splashT0, sp = $('splash'); if (sp) { sp.querySelector('.bar i').style.width = Math.min(100, e / 0.8 * 100) + '%'; sp.style.opacity = Math.max(0, Math.min(1, (1.25 - e) / 0.35)); if (e > 1.3) sp.remove(); } }
+  // 3D 标签每帧跟紧相机（直接操样式，零 innerHTML）
+  const w = innerWidth, h = innerHeight;
+  for (const { d, el } of labels) {
+    _lblV.set(...d.anchor).project(cam);
+    const vis = _lblV.z < 1 && Math.abs(_lblV.x) < 1.05 && Math.abs(_lblV.y) < 1.05;
+    const dd = cam.position.distanceTo(_lblTmp.set(...d.anchor));
+    el.style.display = vis && dd < 38 && dd > 1.5 ? '' : 'none';
+    if (!vis) continue;
+    el.style.left = ((_lblV.x + 1) / 2 * w).toFixed(1) + 'px';
+    el.style.top = ((1 - _lblV.y) / 2 * h).toFixed(1) + 'px';
+    el.classList.toggle('sel', !!(sel && sel.d === d));
+    el.classList.toggle('bad', (d.id === 'filler' && S.valveFault != null) || (d.id === 'inspect' && pendingDefect && pendingDefect.stage >= 1));
+  }
+  // 面板数字、图表与小地图节流到 5Hz（200ms），彻底告别每帧 60 次 DOM 重建与 Canvas 重绘
+  const tNow = now();
+  if (!CAPTURE && !force && tNow - lastDom < 200) return;
+  lastDom = tNow;
+  const k = line.kpi();
   $('clock').textContent = k.clock; $('k-oee').textContent = pct(k.OEE); $('k-a').textContent = pct(k.A); $('k-p').textContent = pct(k.P); $('k-q').textContent = pct(k.Q);
   $('k-bph').textContent = num(k.bph); $('k-made').textContent = num(k.made); $('k-packs').textContent = num(k.packs); $('k-rej').textContent = num(k.rejects); $('k-pal').textContent = num(k.pallets);
   $('k-water').textContent = k.waterM3.toFixed(1); $('k-power').textContent = num(k.powerKWh);
@@ -202,13 +231,8 @@ function drawUI() {
   if (sel && sel.kind === 'device' && sel.d.chart) drawLine($('d-chart').getContext('2d'), chartBuf, sel.d.chart.lo, sel.d.chart.hi, sel.d.chart.color || '#2c6fe6', 520, 150);
   renderDetail(false);
   $('log').innerHTML = S.log.slice(0, 3).map(e => `<div class="${e.level}"><b>${fmtClock(LINE.shiftStart + e.tau)}</b>${e.text}</div>`).join('');
-  if (now() - toastT > 3200) $('alarm').classList.remove('show');
+  if (tNow - toastT > 3200) $('alarm').classList.remove('show');
   drawMinimap();
-  // 3D labels
-  const w = innerWidth, h = innerHeight, v = new THREE.Vector3();
-  for (const { d, el } of labels) { v.set(...d.anchor).project(cam); const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05, dd = cam.position.distanceTo(V(...d.anchor));
-    el.style.display = vis && dd < 38 && dd > 1.5 ? '' : 'none'; if (!vis) continue; el.style.left = ((v.x + 1) / 2 * w).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * h).toFixed(1) + 'px';
-    el.classList.toggle('sel', !!(sel && sel.d === d)); el.classList.toggle('bad', (d.id === 'filler' && S.valveFault != null) || (d.id === 'inspect' && pendingDefect && pendingDefect.stage >= 1)); }
 }
 function render() { const dist = cam.position.distanceTo(controls.target); R.render(world.scene, cam, { aoRadius: Math.min(1.6, Math.max(0.12, dist * 0.05)) }); }
 
@@ -217,9 +241,16 @@ addEventListener('resize', () => { R.resize(innerWidth * PR, innerHeight * PR); 
 cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
 
 window.__demo = { line, sim, world, select, startTrace, cam, controls, pick, state: () => ({ trace, traceArmed, follow, sel: sel && (sel.d ? sel.d.id : sel.kind) }) };
+window.__twin = {
+  play: () => { playing = true; },
+  pause: () => { playing = false; },
+  speed: (m) => { line.S.speed = m; },
+  quality: (q) => R.setQuality(q),
+  debug: () => ({ tau: line.S.tau, quality: R.getQuality(), drawCalls: R.renderer.info.render.calls, triangles: R.renderer.info.render.triangles }),
+};
 if (!CAPTURE) {
   let last = performance.now();
-  (function loop(t) { const dt = Math.min(0.1, (t - last) / 1000); last = t; tick(dt); drawUI(); render(); requestAnimationFrame(loop); })(last);
+  (function loop(t) { const dt = Math.max(0, Math.min(0.1, (t - last) / 1000)); last = t; tick(dt); drawUI(); render(); requestAnimationFrame(loop); })(last);
   window.__ready = true;
 } else {
   // recording: fixed 1/fps steps; the script drives the cursor and dispatches real DOM events at the right instants

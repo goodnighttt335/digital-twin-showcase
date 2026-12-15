@@ -19,7 +19,7 @@ export function buildFactory(ctx) {
   // In the twin every hard-surface material is smooth-uniform; detail comes from geometry, not from noise maps.
   for (const k of ['white', 'offwhite', 'steel', 'stainless', 'dark', 'orange', 'yellow', 'red', 'blue', 'blueGray', 'label', 'cardboard']) { const mm = M[k]; if (!mm) continue;
     mm.roughnessMap = null; if ('clearcoat' in mm) mm.clearcoat = Math.min(mm.clearcoat, 0.1); mm.needsUpdate = true; }
-  M.steel.roughness = 0.5; M.stainless.roughness = 0.4; M.dark.roughness = 0.6; M.dark.metalness = 0.2; M.white.roughness = 0.55; M.offwhite.roughness = 0.6;
+  M.steel.roughness = 0.45; M.stainless.roughness = 0.36; M.dark.roughness = 0.58; M.dark.metalness = 0.0; M.white.roughness = 0.55; M.offwhite.roughness = 0.6;
   const scene = new THREE.Scene(); scene.environment = ctx.hall; scene.environmentIntensity = 0.7;
   scene.background = new THREE.Color('#c5cacd'); scene.fog = new THREE.Fog('#c5cacd', 45, 140);
   M.glass = new THREE.MeshStandardMaterial({ color: '#dbe8ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.12, envMapIntensity: 0.3, depthWrite: false, side: THREE.DoubleSide });   // guard glass: plain transparent (transmission glass caused white glare)
@@ -29,7 +29,7 @@ export function buildFactory(ctx) {
 
   // ================================================================ lights
   scene.add(new THREE.HemisphereLight('#f2f6fa', '#8d908b', 0.8));
-  const key = new THREE.DirectionalLight('#fff3e2', 2.4); key.position.set(-14, 26, 14); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 4;
+  const key = new THREE.DirectionalLight('#fff3e2', 2.4); key.position.set(-14, 26, 14); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 2.5;
   key.target.position.set(15, 0, -1); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 18, bottom: -18, near: 1, far: 90 }); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.03; scene.add(key, key.target);
   const fill = new THREE.DirectionalLight('#dfe8f2', 0.7); fill.position.set(20, 10, 20); scene.add(fill);
 
@@ -103,7 +103,7 @@ export function buildFactory(ctx) {
     m.add(new THREE.BoxGeometry(3.2, 0.25, 0.02), new THREE.MeshStandardMaterial({ color: '#3a1a0a', emissive: '#ff5a1a', emissiveIntensity: 1.8 }), B.cx - 4.0, 1.25, B.cz + 3.06, root, false);
     m.box(1.6, 2.0, 1.6, M.stainless, B.cx - 6.8, 1.0, B.cz + 2.6); m.add(new THREE.ConeGeometry(0.8, 0.6, 4), M.stainless, B.cx - 6.8, 2.3, B.cz + 2.6).rotation.y = Math.PI / 4; }
   const PRE_N = 60, pre = new THREE.InstancedMesh(lathe([[0.001, 0.19], [0.008, 0.192], [0.0115, 0.2], [0.012, 0.25], [0.012, 0.272], [0.0125, 0.282], [0.0135, 0.29], [0.0135, 0.305]], 12).translate(0, -0.19, 0),
-    new THREE.MeshPhysicalMaterial({ color: '#9ec7e6', roughness: 0.1, transmission: 0.5, thickness: 0.02, transparent: true, opacity: 0.85 }), PRE_N); root.add(pre);
+    new THREE.MeshStandardMaterial({ color: '#9ec7e6', roughness: 0.14, metalness: 0.0, transparent: true, opacity: 0.72, depthWrite: false }), PRE_N); pre.castShadow = false; root.add(pre);
   const preLen = preRail.getLength(), PRE_V = 0.32;
 
   // ================================================================ air conveyor (neck-guided) along the air segment
