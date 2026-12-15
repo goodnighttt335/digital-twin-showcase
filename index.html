@@ -224,20 +224,37 @@
       border-radius: 24px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
-      background: #14171a;
+      background: #e9e9e5;
       border: 1px solid rgba(18, 20, 23, 0.08);
       box-shadow:
         0 38px 90px -28px rgba(18, 20, 23, 0.24),
         0 10px 28px -10px rgba(18, 20, 23, 0.1);
     }
-    .stage img,
-    .stage iframe {
+    .stage-layer {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       border: 0;
-      transition: opacity 0.4s var(--ease);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.36s var(--ease);
+    }
+    .stage-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .stage-poster {
+      z-index: 1;
+    }
+    .stage-gif {
+      z-index: 2;
+    }
+    .stage-iframe {
+      z-index: 3;
+      background: #d9dfe2;
     }
     .stage-dock-outer {
       margin-top: 22px;
@@ -676,8 +693,14 @@
 
       <div class="stage-wrap reveal in">
         <div class="stage">
-          <img id="hero-img" src="./assets/showcase/ev-assembly-demo.gif" alt="良夜数字孪生展馆实时预览" />
-          <iframe id="hero-iframe" src="" style="display:none;"></iframe>
+          <!-- 静帧底座（秒开兜底，永远杜绝黑屏） -->
+          <img class="stage-layer stage-poster active" id="poster-ev" src="./assets/showcase/ev_clean.jpg" alt="纯电总装静帧" />
+          <img class="stage-layer stage-poster" id="poster-ds" src="./assets/showcase/dashui_clean.jpg" alt="大水工厂静帧" />
+          <!-- 常驻双 GIF 图层（后台预加载，切换只做 opacity 淡入淡出） -->
+          <img class="stage-layer stage-gif active" id="gif-ev" src="./assets/showcase/ev-assembly-demo.gif" alt="纯电总装动态演示" decoding="async" />
+          <img class="stage-layer stage-gif" id="gif-ds" src="./assets/showcase/dashui-demo.gif" alt="大水工厂动态演示" decoding="async" />
+          <!-- 实时 3D 底座 -->
+          <iframe class="stage-layer stage-iframe" id="hero-iframe" src=""></iframe>
         </div>
         <div class="stage-dock-outer">
           <div class="stage-dock">
@@ -919,26 +942,32 @@
     }
 
     function setStage(mode) {
-      const img = document.getElementById('hero-img');
+      const posterEv = document.getElementById('poster-ev');
+      const posterDs = document.getElementById('poster-ds');
+      const gifEv = document.getElementById('gif-ev');
+      const gifDs = document.getElementById('gif-ds');
       const iframe = document.getElementById('hero-iframe');
+
       ['ev', 'ds', 'live'].forEach((k) => {
         document.getElementById('tab-' + k).classList.toggle('active', k === mode);
       });
 
+      posterEv.classList.toggle('active', mode === 'ev' || mode === 'live');
+      posterDs.classList.toggle('active', mode === 'ds');
+      gifEv.classList.toggle('active', mode === 'ev');
+      gifDs.classList.toggle('active', mode === 'ds');
+
       if (mode === 'live') {
         if (!iframe.getAttribute('src')) {
+          showToast('正在加载实时 3D 起步底座...');
+          iframe.onload = () => iframe.classList.add('active');
           iframe.src = './demos/starter/index.html';
+        } else {
+          iframe.classList.add('active');
         }
-        img.style.display = 'none';
-        iframe.style.display = 'block';
-        return;
+      } else {
+        iframe.classList.remove('active');
       }
-
-      iframe.style.display = 'none';
-      img.style.display = 'block';
-      img.src = mode === 'ev'
-        ? './assets/showcase/ev-assembly-demo.gif'
-        : './assets/showcase/dashui-demo.gif';
     }
 
     const STYLES = {
@@ -1017,6 +1046,14 @@
     };
 
     let activeStyleKey = 'pbr';
+    // 后台静默预加载全部风格图片，杜绝切换闪黑
+    window.addEventListener('load', () => {
+      Object.values(STYLES).forEach((s) => {
+        const pre = new Image();
+        pre.src = s.img;
+      });
+    });
+
     function pickStyle(key, btn) {
       activeStyleKey = key;
       const st = STYLES[key];
