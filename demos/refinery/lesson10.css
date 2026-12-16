@@ -1,0 +1,14 @@
+article{top:130px;background:linear-gradient(110deg,#082d3bcd,#001723ba);padding-bottom:12px}
+article p{height:96px;font-size:21px;line-height:1.45;margin:8px 0 0}
+#facts{position:relative;border-top:1px solid #95edf74a;padding-top:6px;margin:0 0 6px;font-size:19px;line-height:32px}
+#facts b{display:inline-block;color:#8deef6;width:75px;font-size:18px}
+#facts div:last-of-type{color:#ffe3a5}
+#facts summary{color:#9ceef7;cursor:pointer;font-size:17px}
+#facts section{position:absolute;bottom:100%;width:100%;background:#042330f7;padding:16px;border-top:1px solid #9fffff;font-size:21px}
+#lensbar{top:682px}#phase{top:763px}
+#takeaway,#dest{position:absolute;pointer-events:none;color:#fff;background:linear-gradient(100deg,#001525ed,#041c28cf);border-left:3px solid #ffc065;letter-spacing:1px;font-weight:600}
+#takeaway{left:6%;bottom:203px;font-size:32px;padding:11px 25px;white-space:nowrap}
+#dest{font-size:23px;padding:7px 14px;transform:translate(-50%,-155%);border-bottom:2px solid #ffd178}
+#dest:after{content:'';position:absolute;left:50%;top:100%;height:26px;border-left:2px solid #ffc065}
+@media(max-aspect-ratio:6/5){#takeaway{font-size:23px;max-width:52%;white-space:normal}}
+

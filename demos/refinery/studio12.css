@@ -1,0 +1,60 @@
+#hud{--mint:#79f5e3;--honey:#ffcb78;--panel:linear-gradient(118deg,rgba(12,37,48,.94),rgba(3,17,29,.84));font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;text-shadow:0 2px 6px #02141c;background:linear-gradient(#010e1de8,transparent 15%,transparent 76%,#020d19e6)}
+#glass{clip-path:polygon(0 0,13% 0,13% 10%,0 10%);filter:drop-shadow(0 0 3px #80ffef55)}
+#hud header{font-size:32px;letter-spacing:4px;top:42px}
+#hud header small{color:var(--mint);font-size:14px;letter-spacing:3px}
+#hud nav{left:50%;top:42px;bottom:auto;transform:translateX(-50%);width:350px;height:50px;background:linear-gradient(90deg,transparent,#05162390,transparent)}
+#hud nav button{display:flex;width:auto;gap:7px;padding:6px;flex-direction:row;font-size:19px;height:45px;letter-spacing:0}
+#hud nav button:before,#hud nav button:after,#hud nav :is(#s1,#s2,#s3),#hud #takeaway,#hud #steps i,#hud article:before,#hud article:after,#hud article h2:after,#hud #lensbar button:before{display:none}
+#hud nav button svg{width:25px;height:25px}
+#hud #steps{display:flex;align-items:center;justify-content:space-between;top:auto;bottom:54px;width:87%;padding:0 18px;background:linear-gradient(95deg,#061722c9,#0b2632d4,#061722cc);backdrop-filter:blur(16px);border-block:1px solid #b1f5ff54;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+#hud #steps button{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;height:82px;font-weight:600;font-size:25px;color:#d3e6ed;position:relative;letter-spacing:2px;border:0}
+#hud #steps button+ i+button:before{content:'';position:absolute;left:0;height:30px;width:1px;background:#cdfcff30}
+#hud #steps svg{width:36px;height:36px;color:#9cbac9}
+#hud #steps small{font:17px Bahnschrift;color:#adcbc9;margin:2px 0 0}
+#hud #steps .now,#hud #steps button:hover{color:white;background:linear-gradient(transparent,#35dfbf26);box-shadow:inset 0 -3px var(--mint)}
+#hud #steps :is(.now,.past) :is(svg,small){color:var(--mint)}
+#hud #steps .now svg{filter:drop-shadow(0 0 6px #6efff669)}
+#hud :is(article,#uses){width:400px;top:136px;right:4.2%;padding:24px 24px 18px;background:radial-gradient(ellipse at 0 0,#1971754f,transparent 56%),var(--panel);border:1px solid #acdce54f;border-top:2px solid #8cf5e6;clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,18px 100%,0 calc(100% - 18px));backdrop-filter:blur(19px) saturate(.64);box-shadow:inset 0 0 40px #35677d26}
+#hud article label,#hud #uses>small{display:block;padding:0;color:var(--mint);font:17px Bahnschrift;letter-spacing:3px}
+#hud article h2{font-size:23px;letter-spacing:3px;color:#d3ebf3;margin:10px 0 5px;font-weight:500}
+#lead{font-size:33px;font-weight:700;letter-spacing:0;line-height:1.42;color:white;margin-bottom:13px}
+#lead em{font-style:normal;color:var(--honey)}
+#hud article p{margin:14px 0 9px;height:auto;min-height:101px;line-height:1.56;font-size:21px;color:#edf5fa;letter-spacing:.4px}
+#hud #diagram{height:118px;background:linear-gradient(100deg,#17848620,#63e3de08);border-block:1px solid #87e5e42b}
+#hud #facts{font-size:19px;line-height:33px;margin-bottom:10px;padding-top:9px}
+#hud #facts b{font-size:17px;color:var(--mint);letter-spacing:2px}
+#hud #facts summary{font-size:17px;color:#aec4ce}
+#hud #facts section{z-index:3;background:#102632;color:white}
+#hud #chain button{font-size:19px;letter-spacing:0;background:#64efd612;border-bottom:1px solid #86ffdb77}
+#hud :is(#lensbar,#phase){width:400px;right:4.2%;border-block:1px solid #a0fdf637;background:#051622c9;backdrop-filter:blur(14px);height:55px}
+#hud #lensbar{top:752px}#hud #phase{top:815px}
+#hud :is(#lensbar,#phase) button{border:0;padding:8px 0;color:#cedee5;font-size:20px}
+#hud :is(#lensbar,#phase) button.on{color:var(--mint);background:linear-gradient(transparent,#3ce1b727);box-shadow:inset 0 -2px var(--mint);text-shadow:none}
+#hud #notes rect{fill:#041725cc}#hud #notes g{filter:none}
+#hud #notes text{stroke:none;font-size:21px;letter-spacing:.6px}
+#hud #uses h2{margin:12px 0 18px;letter-spacing:2px;font-size:33px}
+#hud #uses .prod{height:62px;font-size:22px;grid-template-columns:48px 115px 40px auto;padding-left:9px}
+#hud #uses .chosen{color:var(--honey)}
+#hud #uses h3{color:var(--mint);margin-top:18px}
+#hud #story{color:#dceaf1;line-height:1.56;margin:8px 0}
+#hud #drive{color:var(--mint)}
+#hud #dest{font-size:20px;transform:translate(-70%,-155%);border:none;border-bottom:2px solid var(--honey)}
+#intro{position:absolute;bottom:191px;left:7.7%;color:white;text-shadow:0 3px 12px #000}
+#intro small{color:var(--mint);font:18px Bahnschrift;letter-spacing:4px}
+#intro strong{display:block;font-size:44px;letter-spacing:2px}
+#hud.rolling #steps{opacity:.85}
+#hud #legend{bottom:166px}
+@media(max-aspect-ratio:5/4){#hud #steps{width:94%}#hud #steps button{gap:6px;font-size:21px}}
+
+
+#hud nav button{transform:none!important}
+#hud :is(article,#uses){background:linear-gradient(124deg,#0b5e6280,transparent 26%),linear-gradient(156deg,#021322db,#102637c4 48%,#02121cde);box-shadow:inset 0 1px #bfffee88,inset 0 0 40px #35677d26}
+#hud article label:after{content:'';position:absolute;right:60px;top:29px;width:65px;height:8px;background:repeating-linear-gradient(116deg,#80fbdfab 0 3px,transparent 3px 7px)}
+#hud article p{font-size:20px;line-height:1.5;min-height:92px;margin-top:12px}
+#hud #facts div{display:flex;align-items:center;justify-content:space-between}
+#hud #facts div b{flex:1;display:flex;align-items:center}
+#hud #facts div b:after{content:'';flex:1;border-top:1px dashed #78c6de47;margin:0 12px}
+#hud #facts{padding-top:6px;margin-bottom:5px}
+#hud #chain button{padding:8px 0}
+#hud #lensbar{top:725px}#hud #phase{top:786px}
+#hud #intro{background:none}
