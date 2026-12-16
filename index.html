@@ -504,6 +504,201 @@
       align-items: center;
     }
 
+    /* Commercial Delivery Dark Dossier Band (Palantir × Stripe Single-Stage) */
+    .dossier-band {
+      margin-top: 128px;
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 0%, rgba(201, 100, 40, 0.14), transparent 62%),
+        linear-gradient(180deg, #131518 0%, #0d0f11 100%);
+      color: #f4f4f1;
+      padding: 68px 56px 60px;
+      box-shadow: 0 42px 100px -34px rgba(17, 19, 21, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .dossier-head {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .dossier-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f0955e;
+      margin-bottom: 14px;
+    }
+    .nda-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 149, 94, 0.35);
+      background: rgba(201, 100, 40, 0.12);
+      color: #f5b389;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+    }
+    .dossier-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .dossier-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.64);
+      max-width: 440px;
+      justify-self: end;
+    }
+    .dossier-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 28px 0 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .dm-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .dm-lbl {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+    .dossier-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 32px 0 28px;
+    }
+    .dossier-tab {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.68);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .dossier-tab:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .dossier-tab.active {
+      background: #ffffff;
+      color: var(--obsidian);
+      border-color: #ffffff;
+    }
+    .dossier-stage {
+      display: grid;
+      grid-template-columns: 1.48fr 0.82fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .dossier-cinema {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #0a0b0d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.65);
+    }
+    .dossier-cinema video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .dossier-cinema video.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dossier-cinema-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(13, 15, 17, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.86);
+      letter-spacing: 0.04em;
+    }
+    .dossier-meta-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: #f0955e;
+      margin-bottom: 12px;
+    }
+    .dossier-info h3 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.3vw, 31px);
+      font-weight: 600;
+      line-height: 1.24;
+      color: #ffffff;
+    }
+    .dossier-info p {
+      margin: 0 0 24px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.66);
+    }
+    .dossier-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 0;
+      margin-bottom: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+    }
+    .ds-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ds-row span:first-child { color: rgba(255, 255, 255, 0.45); }
+    .ds-row span:last-child { color: #f4f4f1; font-weight: 500; text-align: right; }
+    .dossier-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.44);
+      line-height: 1.6;
+    }
+
     /* Interactive Style Gallery */
     .style-stage-box {
       background: var(--surface);
@@ -700,14 +895,19 @@
       .sec-intro,
       .work-spread,
       .work-spread.reverse,
-      .style-preview-grid {
+      .style-preview-grid,
+      .dossier-head,
+      .dossier-stage {
         grid-template-columns: 1fr;
         gap: 28px;
       }
       .work-spread.reverse .work-media { order: 0; }
       .work-spread.reverse .work-copy { order: 0; }
-      .sec-desc { justify-self: start; }
-      .proof-row { grid-template-columns: repeat(2, 1fr); }
+      .sec-desc,
+      .dossier-desc { justify-self: start; }
+      .proof-row,
+      .dossier-metrics { grid-template-columns: repeat(2, 1fr); }
+      .dossier-band { padding: 44px 24px; }
       .nav-links { display: none; }
       .finale { padding: 56px 24px; }
     }
@@ -730,6 +930,7 @@
       </a>
       <nav class="nav-links">
         <a href="#works" data-i18n="navWorks">实景展品</a>
+        <a href="#deployments" data-i18n="navCases">落地案例</a>
         <a href="#styles" data-i18n="navStyles">风格画廊</a>
         <a href="#acquire" data-i18n="navSkill">获取同款 Skill</a>
       </nav>
@@ -922,10 +1123,73 @@
       </div>
     </section>
 
+    <section id="deployments" class="dossier-band">
+      <div class="dossier-head">
+        <div>
+          <div class="dossier-kicker">
+            <span>02 · Commercial Delivery</span>
+            <span class="nda-chip">NDA SANITIZED</span>
+          </div>
+          <h2 class="dossier-title" id="cases-title">真实工业项目落地，<br/>从施工图纸到毫米级孪生。</h2>
+        </div>
+        <p class="dossier-desc" data-i18n="casesDesc">
+          除开源展品外，同一套工程方法论已直接交付于多座大型智能立体库商业项目。以下仅展示经严格脱敏处理的实拍视觉片段，不公开客户名称、原始 CAD 图纸及商业工程源码。
+        </p>
+      </div>
+
+      <div class="dossier-metrics">
+        <div>
+          <div class="dm-val">1:1 DXF</div>
+          <div class="dm-lbl" data-i18n="dm1">施工级 CAD 坐标直接解析建模</div>
+        </div>
+        <div>
+          <div class="dm-val">6F / 3F</div>
+          <div class="dm-lbl" data-i18n="dm2">多层镂空钢构与四向车动态轨道</div>
+        </div>
+        <div>
+          <div class="dm-val" data-i18n="dm3Val">0 穿模</div>
+          <div class="dm-lbl" data-i18n="dm3">全流程节拍与提升机防干涉验收</div>
+        </div>
+        <div>
+          <div class="dm-val">4K + Web</div>
+          <div class="dm-lbl" data-i18n="dm4">汇报成片与离线交互页双轨交付</div>
+        </div>
+      </div>
+
+      <div class="dossier-switch">
+        <button class="dossier-tab active" id="ctab-6f" onclick="pickCase('6f')" data-i18n="ctab6f">01 · 华东六层全自动密集立库</button>
+        <button class="dossier-tab" id="ctab-3f" onclick="pickCase('3f')" data-i18n="ctab3f">02 · 东南亚三层四向车立库系统</button>
+      </div>
+
+      <div class="dossier-stage">
+        <div class="dossier-cinema">
+          <video id="cvid-6f" class="active" src="./assets/cases/case_asrs_6f.mp4" poster="./assets/cases/case_asrs_6f.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <video id="cvid-3f" src="./assets/cases/case_asrs_3f.mp4" poster="./assets/cases/case_asrs_3f.jpg" muted loop playsinline preload="metadata"></video>
+          <div class="dossier-cinema-badge" id="case-badge">NDA SANITIZED · VISUAL FOOTAGE ONLY</div>
+        </div>
+        <div class="dossier-info">
+          <div class="dossier-meta-code" id="case-code">DEPLOYMENT 01 / 02 · EAST CHINA</div>
+          <h3 id="case-name">六层全自动四向车密集立库</h3>
+          <p id="case-desc">
+            基于真实厂房 CAD 图纸 1:1 逆向还原六层镂空钢货架、橙色主巷道、高速提升机与跨层四向穿梭车调度。完整呈现整托入库、智能理货调仓与提前集货出库全流程。
+          </p>
+          <div class="dossier-specs">
+            <div class="ds-row"><span data-i18n="csL1">空间体量</span><span id="case-s1">6 层密集货架 · 多巷道联动</span></div>
+            <div class="ds-row"><span data-i18n="csL2">核心设备</span><span id="case-s2">四向穿梭车 · 换层提升机 · 输送线</span></div>
+            <div class="ds-row"><span data-i18n="csL3">交付形态</span><span id="case-s3">高清汇报成片 + 工程验收仿真</span></div>
+            <div class="ds-row"><span data-i18n="csL4">脱敏状态</span><span id="case-s4">已隐去客户标识与厂房编号</span></div>
+          </div>
+          <div class="dossier-note" data-i18n="caseNote">
+            * 商业项目受保密协议约束，仅作视觉与工程能力佐证，不提供在线交互链接与源码下载。
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="styles" class="section">
       <div class="sec-intro reveal">
         <div>
-          <div class="sec-kicker">02 · Visual Direction</div>
+          <div class="sec-kicker">03 · Visual Direction</div>
           <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>十一套锁定的视觉语言。</h2>
         </div>
         <p class="sec-desc" data-i18n="sec2Desc">
@@ -967,7 +1231,7 @@
     </section>
 
     <section id="acquire" class="finale reveal">
-      <div class="sec-kicker" style="color:rgba(255,255,255,0.52);">03 · Open Source · MIT License</div>
+      <div class="sec-kicker" style="color:rgba(255,255,255,0.52);">04 · Open Source · MIT License</div>
       <h2 id="finale-h2">把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。</h2>
       <p data-i18n="finaleDesc">
         内含 6 阶段防跑偏状态锁、去塑料感材质工厂、9 类三层生态预制件、纯函数仿真时钟与静态红线巡检脚本。支持 Claude Code、Cursor、Antigravity、Codex 以及网页版国产大模型。
@@ -1012,6 +1276,9 @@
       });
     }, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    if (location.hash) {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1250,6 +1517,7 @@
         title: '良夜数字孪生展馆 — 让 AI，造一座活的工厂',
         brand: '良夜数字孪生展馆',
         navWorks: '实景展品',
+        navCases: '落地案例',
         navStyles: '风格画廊',
         navSkill: '获取同款 Skill',
         navCopy: '复制安装命令',
@@ -1304,6 +1572,20 @@
         w4F1: 'Style C · 风格化微缩沙盘',
         w4F3: '预留 HTTP / SSE 本地数据网关',
         w4Btn1: '进入智慧农场沙盘 ↗',
+        casesTitle: '真实工业项目落地，<br/>从施工图纸到毫米级孪生。',
+        casesDesc: '除开源展品外，同一套工程方法论已直接交付于多座大型智能立体库商业项目。以下仅展示经严格脱敏处理的实拍视觉片段，不公开客户名称、原始 CAD 图纸及商业工程源码。',
+        dm1: '施工级 CAD 坐标直接解析建模',
+        dm2: '多层镂空钢构与四向车动态轨道',
+        dm3Val: '0 穿模',
+        dm3: '全流程节拍与提升机防干涉验收',
+        dm4: '汇报成片与离线交互页双轨交付',
+        ctab6f: '01 · 华东六层全自动密集立库',
+        ctab3f: '02 · 东南亚三层四向车立库系统',
+        csL1: '空间体量',
+        csL2: '核心设备',
+        csL3: '交付形态',
+        csL4: '脱敏状态',
+        caseNote: '* 商业项目受保密协议约束，仅作视觉与工程能力佐证，不提供在线交互链接与源码下载。',
         sec2Title: '不止一种工业灰，<br/>十一套锁定的视觉语言。',
         sec2Desc: '每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。',
         styleCopyBtn: '复制该风格的 AI 指令',
@@ -1322,6 +1604,7 @@
         title: 'Liangye Digital Twin Pavilion — Build Living 3D Factories with AI',
         brand: 'Liangye Twin Pavilion',
         navWorks: 'Live Exhibits',
+        navCases: 'Deployments',
         navStyles: 'Style Gallery',
         navSkill: 'Get Open Skill',
         navCopy: 'Copy Install',
@@ -1376,6 +1659,20 @@
         w4F1: 'Style C · Stylized Miniature Sandbox',
         w4F3: 'Ready for HTTP / SSE Telemetry Gateway',
         w4Btn1: 'Launch Farm Sandbox ↗',
+        casesTitle: 'Commercial industrial delivery,<br/>from CAD drawings to 1:1 twins.',
+        casesDesc: 'Beyond open-source exhibits, the same engineering pipeline powers real-world automated warehouse deployments. Only strictly sanitized visual footage is shown here — client identities, CAD blueprints, and source code remain confidential.',
+        dm1: 'Direct CAD / DXF coordinate parsing',
+        dm2: 'Multi-tier hollow steel racks & shuttle rails',
+        dm3Val: '0 Clipping',
+        dm3: 'End-to-end lift & shuttle clearance audit',
+        dm4: '4K executive reels + offline WebGL delivery',
+        ctab6f: '01 · East China 6-Tier Dense AS/RS',
+        ctab3f: '02 · SEA 3-Tier 4-Way Shuttle Warehouse',
+        csL1: 'Facility Scale',
+        csL2: 'Core Systems',
+        csL3: 'Deliverables',
+        csL4: 'Confidentiality',
+        caseNote: '* Protected under client NDA. Shown strictly as sanitized visual proof of engineering capability — no live demo link or source download.',
         sec2Title: 'Beyond one industrial gray.<br/>Eleven locked visual presets.',
         sec2Desc: 'Each preset encodes exact color palettes, tone-mapping curves, lighting ratios, and PBR rules. Reference a preset name in your prompt to reproduce studio-grade materials consistently.',
         styleCopyBtn: 'Copy AI Prompt for This Style',
@@ -1393,7 +1690,79 @@
     };
 
     let activeStyleKey = 'pbr';
+    let activeCaseKey = '6f';
     let currentLang = 'zh';
+
+    const CASES = {
+      '6f': {
+        code: 'DEPLOYMENT 01 / 02 · EAST CHINA',
+        zh: {
+          name: '六层全自动四向车密集立库',
+          desc: '基于真实厂房 CAD 图纸 1:1 逆向还原六层镂空钢货架、橙色主巷道、高速提升机与跨层四向穿梭车调度。完整呈现整托入库、智能理货调仓与提前集货出库全流程。',
+          s1: '6 层密集货架 · 多巷道联动',
+          s2: '四向穿梭车 · 换层提升机 · 输送线',
+          s3: '高清汇报成片 + 工程验收仿真',
+          s4: '已隐去客户标识与厂房编号'
+        },
+        en: {
+          name: '6-Tier Automated 4-Way Shuttle AS/RS',
+          desc: 'Reconstructed 1:1 from production CAD drawings: 6-tier hollow steel racking, orange main aisles, high-speed vertical lifts, and cross-level shuttle dispatching across inbound, relocation, and staging flows.',
+          s1: '6-Tier Dense Racking · Multi-Aisle',
+          s2: '4-Way Shuttles · Vertical Lifts · Conveyors',
+          s3: 'HD Executive Reel + Acceptance Simulation',
+          s4: 'Client identity & plant IDs removed'
+        }
+      },
+      '3f': {
+        code: 'DEPLOYMENT 02 / 02 · SOUTHEAST ASIA',
+        zh: {
+          name: '海外三层自动化密集立库与叉车协同',
+          desc: '面向海外新建厂房交付的三层四向车立库系统。精准对齐货架立柱、斜撑、托盘货物与无人叉车接驳动线，用于跨国工程评审与甲方全流程竣工验收演示。',
+          s1: '3 层立体仓 · 密集货位阵列',
+          s2: '四向车 · 无人叉车 · 出入库输送线',
+          s3: '全流程验收视频 + 离线交互交付',
+          s4: '画面已裁剪并清除全部项目编号'
+        },
+        en: {
+          name: '3-Tier Overseas AS/RS & AGV Forklift Sync',
+          desc: 'Delivered for a new overseas logistics facility. Aligns multi-tier rack uprights, bracing, palletized loads, and autonomous forklift handoffs for cross-border engineering review and final client acceptance.',
+          s1: '3-Tier Warehouse · High-Density Grid',
+          s2: '4-Way Shuttles · AGV Forklifts · Conveyors',
+          s3: 'Acceptance Reel + Offline Web Delivery',
+          s4: 'Cropped & stripped of all project IDs'
+        }
+      }
+    };
+
+    function renderCase() {
+      const c = CASES[activeCaseKey];
+      const loc = c[currentLang];
+      document.getElementById('case-code').textContent = c.code;
+      document.getElementById('case-name').textContent = loc.name;
+      document.getElementById('case-desc').textContent = loc.desc;
+      document.getElementById('case-s1').textContent = loc.s1;
+      document.getElementById('case-s2').textContent = loc.s2;
+      document.getElementById('case-s3').textContent = loc.s3;
+      document.getElementById('case-s4').textContent = loc.s4;
+    }
+
+    function pickCase(key) {
+      activeCaseKey = key;
+      document.getElementById('ctab-6f').classList.toggle('active', key === '6f');
+      document.getElementById('ctab-3f').classList.toggle('active', key === '3f');
+      const v6 = document.getElementById('cvid-6f');
+      const v3 = document.getElementById('cvid-3f');
+      v6.classList.toggle('active', key === '6f');
+      v3.classList.toggle('active', key === '3f');
+      if (key === '6f') {
+        v3.pause();
+        v6.play().catch(() => {});
+      } else {
+        v6.pause();
+        v3.play().catch(() => {});
+      }
+      renderCase();
+    }
 
     function renderStyle() {
       const st = STYLES[activeStyleKey];
@@ -1437,6 +1806,7 @@
 
       document.getElementById('hero-h1').innerHTML = dict.heroH1;
       document.getElementById('sec1-title').innerHTML = dict.sec1Title;
+      document.getElementById('cases-title').innerHTML = dict.casesTitle;
       document.getElementById('sec2-title').innerHTML = dict.sec2Title;
       document.getElementById('finale-h2').innerHTML = dict.finaleH2;
       document.getElementById('style-copy-btn').textContent = dict.styleCopyBtn;
@@ -1450,6 +1820,7 @@
         const key = btn.getAttribute('data-style');
         if (STYLES[key]) btn.textContent = STYLES[key][lang].tab;
       });
+      renderCase();
       renderStyle();
       try { localStorage.setItem('liangye_pavilion_lang', lang); } catch (_) {}
     }
