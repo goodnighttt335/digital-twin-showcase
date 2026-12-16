@@ -4,6 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>良夜数字孪生展馆 — 让 AI，造一座活的工厂</title>
+  <meta name="description" content="在浏览器里亲手检视 4 座真实运转的 3D 工业数字孪生（纯电总装、大水工厂、自动化港口、智慧农场），并免费获取同源开源 Agent Skill。" />
+  <meta name="theme-color" content="#fafaf8" />
+
+  <!-- Open Graph / Social Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="良夜数字孪生展馆 · Liangye Digital Twin Pavilion" />
+  <meta property="og:url" content="https://goodnighttt335.github.io/digital-twin-showcase/" />
+  <meta property="og:title" content="良夜数字孪生展馆 — 让 AI，造一座活的工厂" />
+  <meta property="og:description" content="告别蓝黑塑料方块与穿模动画。浏览器直开 4 座工业级 3D 数字孪生，免费带走同源开源 Agent Skill。" />
+  <meta property="og:image" content="https://goodnighttt335.github.io/digital-twin-showcase/assets/showcase/ev_clean.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+
+  <!-- X / Twitter Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Liangye Digital Twin Pavilion — Build Living 3D Factories with AI" />
+  <meta name="twitter:description" content="Explore 4 browser-native Three.js industrial digital twins and grab the MIT open-source Agent Skill." />
+  <meta name="twitter:image" content="https://goodnighttt335.github.io/digital-twin-showcase/assets/showcase/ev_clean.jpg" />
+
+  <!-- Custom Minimalist Architectural Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111315'/%3E%3Cpath d='M32 14L49 23.5V42.5L32 52L15 42.5V23.5L32 14Z' fill='none' stroke='%23fafaf8' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 14V33M32 33L49 23.5M32 33L15 23.5' fill='none' stroke='%23fafaf8' stroke-width='2.4' stroke-opacity='0.55'/%3E%3Ccircle cx='32' cy='33' r='4.2' fill='%23c96428'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -62,7 +84,7 @@
       width: min(1160px, 100%);
       padding: 10px 14px 10px 22px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       border: 1px solid rgba(18, 20, 23, 0.07);
@@ -74,8 +96,8 @@
       transition: width 0.5s var(--ease), background 0.3s, box-shadow 0.3s;
     }
     .nav.scrolled {
-      width: min(880px, 100%);
-      background: rgba(255, 255, 255, 0.88);
+      width: min(920px, 100%);
+      background: rgba(255, 255, 255, 0.9);
       box-shadow: 0 14px 40px -14px rgba(18, 20, 23, 0.14);
     }
     .brand {
@@ -85,6 +107,7 @@
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
     .brand-dot {
       width: 8px;
@@ -92,6 +115,7 @@
       border-radius: 50%;
       background: var(--obsidian);
       position: relative;
+      flex-shrink: 0;
     }
     .brand-dot::after {
       content: "";
@@ -107,7 +131,7 @@
       font-size: 13px;
       color: var(--ink-2);
     }
-    .nav-links a { transition: color 0.2s; }
+    .nav-links a { transition: color 0.2s; white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); }
     .nav-right {
       display: flex;
@@ -126,6 +150,7 @@
       font-weight: 500;
       border: 1px solid transparent;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s, border-color 0.25s;
     }
     .pill-btn:active { transform: scale(0.98); }
@@ -152,6 +177,13 @@
       color: var(--ink);
     }
     .pill-soft:hover { background: rgba(18, 20, 23, 0.1); }
+    .lang-btn {
+      padding: 9px 13px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+    }
 
     .container {
       max-width: 1220px;
@@ -195,7 +227,7 @@
     }
     .hero-lead {
       margin: 0 auto 30px;
-      max-width: 660px;
+      max-width: 680px;
       font-size: 15.5px;
       line-height: 1.78;
       color: var(--ink-2);
@@ -213,7 +245,7 @@
       font-size: 13.5px;
     }
 
-    /* Borderless Cinema Stage */
+    /* Borderless Cinema Stage (Instant Poster + Lightweight H.264 MP4 Loop) */
     .stage-wrap {
       position: relative;
       max-width: 1140px;
@@ -246,86 +278,10 @@
       opacity: 1;
       pointer-events: auto;
     }
-    .stage-poster {
-      z-index: 1;
-    }
-    .stage-gif {
-      z-index: 2;
-    }
-    .stage-iframe {
-      z-index: 3;
-      background: #d9dfe2;
-    }
-    /* Elegant Museum Loading Overlay */
-    .stage-loader {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: rgba(250, 250, 248, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.32s var(--ease);
-    }
-    .stage-loader.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .loader-card {
-      padding: 18px 26px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(18, 20, 23, 0.08);
-      box-shadow: 0 20px 50px -18px rgba(18, 20, 23, 0.18);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      min-width: 248px;
-    }
-    .loader-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .loader-spinner {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 2px solid rgba(18, 20, 23, 0.12);
-      border-top-color: var(--obsidian);
-      animation: spin 0.75s linear infinite;
-    }
-    .loader-track {
-      width: 100%;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(18, 20, 23, 0.08);
-      overflow: hidden;
-    }
-    .loader-bar {
-      width: 0%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--obsidian), var(--accent));
-      transition: width 0.35s var(--ease);
-    }
-    .loader-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
-    }
-    .gif-status {
+    .stage-poster { z-index: 1; }
+    .stage-video { z-index: 2; }
+
+    .video-status {
       position: absolute;
       right: 16px;
       bottom: 16px;
@@ -343,8 +299,8 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .gif-status.show { opacity: 1; }
-    .gif-status .mini-spin {
+    .video-status.show { opacity: 1; }
+    .video-status .mini-spin {
       width: 11px;
       height: 11px;
       border-radius: 50%;
@@ -353,6 +309,7 @@
       animation: spin 0.75s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
     .stage-dock-outer {
       margin-top: 22px;
       display: flex;
@@ -481,7 +438,7 @@
     }
     .work-media:hover img { transform: scale(1.035); }
     .work-media::after {
-      content: "进入 3D 现场 ↗";
+      content: attr(data-enter);
       position: absolute;
       right: 20px;
       bottom: 20px;
@@ -538,7 +495,7 @@
       gap: 16px;
     }
     .fact-row span:first-child { color: var(--ink-3); }
-    .fact-row span:last-child { color: var(--ink); font-weight: 500; }
+    .fact-row span:last-child { color: var(--ink); font-weight: 500; text-align: right; }
 
     .work-actions {
       display: flex;
@@ -638,7 +595,7 @@
     }
     .finale p {
       margin: 0 auto 40px;
-      max-width: 540px;
+      max-width: 560px;
       font-size: 15.5px;
       color: rgba(255, 255, 255, 0.66);
       line-height: 1.75;
@@ -695,10 +652,23 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
       font-size: 13px;
       color: var(--ink-3);
+      border-top: 1px solid var(--hairline);
+      margin-top: 72px;
     }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: var(--ink-2);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
 
     .reveal {
       opacity: 0;
@@ -747,6 +717,7 @@
       .stage-dock { max-width: 100%; overflow-x: auto; }
       .style-stage-box { padding: 20px; }
       .cmd-pill { flex-direction: column; border-radius: 20px; padding: 14px; }
+      .nav-right .pill-soft { display: none; }
     }
   </style>
 </head>
@@ -755,16 +726,17 @@
     <header class="nav" id="nav">
       <a href="#" class="brand">
         <span class="brand-dot"></span>
-        <span>良夜数字孪生展馆</span>
+        <span data-i18n="brand">良夜数字孪生展馆</span>
       </a>
       <nav class="nav-links">
-        <a href="#works">实景展品</a>
-        <a href="#styles">风格画廊</a>
-        <a href="#acquire">获取同款 Skill</a>
+        <a href="#works" data-i18n="navWorks">实景展品</a>
+        <a href="#styles" data-i18n="navStyles">风格画廊</a>
+        <a href="#acquire" data-i18n="navSkill">获取同款 Skill</a>
       </nav>
       <div class="nav-right">
-        <button class="pill-btn pill-soft" onclick="copyText('npx skills add goodnighttt335/digital-twin-pro-skill', '已复制一键安装命令')">复制安装命令</button>
-        <a class="pill-btn pill-dark" href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank">GitHub ↗</a>
+        <button class="pill-btn pill-ghost lang-btn" id="lang-toggle" onclick="toggleLang()" title="Switch Language">EN</button>
+        <button class="pill-btn pill-soft" data-i18n="navCopy" onclick="copyInstallCmd()">复制安装命令</button>
+        <a class="pill-btn pill-dark" href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </header>
   </div>
@@ -777,58 +749,71 @@
         <span class="line"></span>
       </div>
 
-      <h1>让 AI，造一座<span class="accent-word">活的</span>工厂。</h1>
+      <h1 id="hero-h1">让 AI，造一座<span class="accent-word">活的</span>工厂。</h1>
 
-      <p class="hero-lead">
+      <p class="hero-lead" data-i18n="heroLead">
         告别蓝黑塑料方块与穿模动画。先在浏览器里亲手检视 4 座真实运转的 3D 工业数字孪生，再免费带走同源开源 Skill —— 哪怕用轻量国产模型，也能稳出建筑摄影级 PBR 工业现场。
       </p>
 
       <div class="hero-cta">
-        <a href="#works" class="pill-btn pill-dark">浏览 4 座实时工厂</a>
-        <a href="./demos/dashui/demo.html" class="pill-btn pill-ghost">直接全屏试玩大水工厂 ↗</a>
+        <a href="#works" class="pill-btn pill-dark" data-i18n="ctaBrowse">浏览 4 座实时工厂</a>
+        <a href="./demos/dashui/demo.html" class="pill-btn pill-ghost" data-i18n="ctaPlay">直接全屏试玩大水工厂 ↗</a>
       </div>
 
       <div class="stage-wrap reveal in">
         <div class="stage">
-          <!-- 静帧底座（秒开兜底，永远杜绝黑屏） -->
-          <img class="stage-layer stage-poster active" id="poster-ev" src="./assets/showcase/ev_clean.jpg" alt="纯电总装静帧" />
-          <img class="stage-layer stage-poster" id="poster-ds" src="./assets/showcase/dashui_clean.jpg" alt="大水工厂静帧" />
-          <img class="stage-layer stage-poster" id="poster-pt" src="./assets/showcase/port_clean.jpg" alt="VOLT 自动化港口" />
-          <!-- 常驻双 GIF 图层（后台预加载，切换只做 opacity 淡入淡出） -->
-          <img class="stage-layer stage-gif active" id="gif-ev" src="./assets/showcase/ev-assembly-demo.gif" alt="纯电总装动态演示" decoding="async" />
-          <img class="stage-layer stage-gif" id="gif-ds" src="./assets/showcase/dashui-demo.gif" alt="大水工厂动态演示" decoding="async" />
-          <!-- 动图后台缓冲微提示 -->
-          <div class="gif-status" id="gif-status">
+          <!-- 1080p 静态海报底座（秒开兜底，永远杜绝黑屏） -->
+          <img class="stage-layer stage-poster active" id="poster-ev" src="./assets/showcase/ev_clean.jpg" alt="EV Assembly Line" />
+          <img class="stage-layer stage-poster" id="poster-ds" src="./assets/showcase/dashui_clean.jpg" alt="Bottling Plant" />
+          <img class="stage-layer stage-poster" id="poster-pt" src="./assets/showcase/port_clean.jpg" alt="Automated Container Port" />
+
+          <!-- 超轻 720p H.264 MP4 自动静音循环层（比 GIF 小 75%+，全真色彩） -->
+          <video
+            class="stage-layer stage-video active"
+            id="vid-ev"
+            src="./assets/showcase/ev-assembly-demo.mp4"
+            poster="./assets/showcase/ev_clean.jpg"
+            autoplay muted loop playsinline preload="auto"
+          ></video>
+          <video
+            class="stage-layer stage-video"
+            id="vid-ds"
+            src="./assets/showcase/dashui-demo.mp4"
+            poster="./assets/showcase/dashui_clean.jpg"
+            muted loop playsinline preload="metadata"
+          ></video>
+
+          <div class="video-status" id="video-status">
             <span class="mini-spin"></span>
-            <span>正在缓冲高清动态演示...</span>
+            <span data-i18n="vidLoading">正在缓冲高清演示视频...</span>
           </div>
         </div>
         <div class="stage-dock-outer">
           <div class="stage-dock">
-            <button class="dock-tab active" id="tab-ev" onclick="setStage('ev')">01 · 纯电总装与 800V 拆解</button>
-            <button class="dock-tab" id="tab-ds" onclick="setStage('ds')">02 · 大水工厂 60 阀剖切</button>
-            <button class="dock-tab" id="tab-pt" onclick="setStage('pt')">03 · VOLT 自动化港口</button>
-            <a class="dock-tab" id="tab-go" href="./demos/automotive/index.html?shop=assembly" style="color:var(--accent);font-weight:600;">全屏试玩当前展品 ↗</a>
+            <button class="dock-tab active" id="tab-ev" onclick="setStage('ev')" data-i18n="tabEv">01 · 纯电总装与 800V 拆解</button>
+            <button class="dock-tab" id="tab-ds" onclick="setStage('ds')" data-i18n="tabDs">02 · 大水工厂 60 阀剖切</button>
+            <button class="dock-tab" id="tab-pt" onclick="setStage('pt')" data-i18n="tabPt">03 · VOLT 自动化港口</button>
+            <a class="dock-tab" id="tab-go" href="./demos/automotive/index.html?shop=assembly" style="color:var(--accent);font-weight:600;" data-i18n="tabGo">全屏试玩当前展品 ↗</a>
           </div>
         </div>
       </div>
 
       <div class="proof-row reveal">
         <div>
-          <div class="proof-val">47 万+</div>
-          <div class="proof-lbl">单条纯代码 3D 工厂实拍播放</div>
+          <div class="proof-val" data-i18n="proof1Val">47 万+</div>
+          <div class="proof-lbl" data-i18n="proof1Lbl">单条纯代码 3D 工厂实拍播放</div>
         </div>
         <div>
           <div class="proof-val">903,165</div>
-          <div class="proof-lbl">无头 Node 纯逻辑防穿模断言</div>
+          <div class="proof-lbl" data-i18n="proof2Lbl">无头 Node 纯逻辑防穿模断言</div>
         </div>
         <div>
-          <div class="proof-val">11 套</div>
-          <div class="proof-lbl">精准锁定的工业与数字孪生风格</div>
+          <div class="proof-val" data-i18n="proof3Val">11 套</div>
+          <div class="proof-lbl" data-i18n="proof3Lbl">精准锁定的工业与数字孪生风格</div>
         </div>
         <div>
           <div class="proof-val">MIT</div>
-          <div class="proof-lbl">全套规范、预制件与脚本完全开源</div>
+          <div class="proof-lbl" data-i18n="proof4Lbl">全套规范、预制件与脚本完全开源</div>
         </div>
       </div>
     </section>
@@ -837,9 +822,9 @@
       <div class="sec-intro reveal">
         <div>
           <div class="sec-kicker">01 · Curated Exhibition</div>
-          <h2 class="sec-title">不是概念渲染图，<br/>是可互动的工业现场。</h2>
+          <h2 class="sec-title" id="sec1-title">不是概念渲染图，<br/>是可互动的工业现场。</h2>
         </div>
-        <p class="sec-desc">
+        <p class="sec-desc" data-i18n="sec1Desc">
           全部展品均由原生 Three.js 与确定性纯函数时间时钟驱动。点击任意画面即可进入全屏 3D 现场，随时暂停、拖拽时间轴、原位剖开外壳与演练故障。
         </p>
       </div>
@@ -847,90 +832,90 @@
       <div class="works">
         <!-- 01 智慧汽车智造园区 -->
         <article class="work-spread reveal">
-          <a class="work-media" href="./demos/automotive/index.html?shop=assembly">
-            <img src="./assets/showcase/ev_clean.jpg" alt="智慧汽车智造园区" />
+          <a class="work-media" data-enter="进入 3D 现场 ↗" href="./demos/automotive/index.html?shop=assembly">
+            <img src="./assets/showcase/ev_clean.jpg" alt="Smart EV Manufacturing Campus" />
           </a>
           <div class="work-copy">
             <div class="work-num">EXHIBIT 01 / 04</div>
-            <h3>智慧汽车智造园区</h3>
-            <p>
+            <h3 data-i18n="w1Title">智慧汽车智造园区</h3>
+            <p data-i18n="w1Desc">
               完整打通冲压、焊装、涂装与纯电总装四大车间。采用 70/20/10 写实工业基准、三层高密度生态预制件与 800V 滑板电池包缓动爆炸拆解，彻底破除传统 3D 网页的白盒与塑料感。
             </p>
             <div class="work-facts">
-              <div class="fact-row"><span>视觉基准</span><span>Style A · NeutralToneMapping</span></div>
-              <div class="fact-row"><span>核心交互</span><span>单机爆炸 · 导演巡游 · 故障演练</span></div>
-              <div class="fact-row"><span>资产署名</span><span>含 NVIDIA SimReady (CC BY 4.0)</span></div>
+              <div class="fact-row"><span data-i18n="factVisual">视觉基准</span><span>Style A · NeutralToneMapping</span></div>
+              <div class="fact-row"><span data-i18n="factInter">核心交互</span><span data-i18n="w1F2">单机爆炸 · 导演巡游 · 故障演练</span></div>
+              <div class="fact-row"><span data-i18n="factAsset">资产署名</span><span data-i18n="w1F3">含 NVIDIA SimReady (CC BY 4.0)</span></div>
             </div>
             <div class="work-actions">
-              <a class="pill-btn pill-dark" href="./demos/automotive/index.html?shop=assembly">进入纯电总装车间 ↗</a>
-              <a class="pill-btn pill-ghost" href="./demos/automotive/index.html?shop=map">园区总览地图</a>
+              <a class="pill-btn pill-dark" href="./demos/automotive/index.html?shop=assembly" data-i18n="w1Btn1">进入纯电总装车间 ↗</a>
+              <a class="pill-btn pill-ghost" href="./demos/automotive/index.html?shop=map" data-i18n="w1Btn2">园区总览地图</a>
             </div>
           </div>
         </article>
 
         <!-- 02 大水工厂 -->
         <article class="work-spread reverse reveal">
-          <a class="work-media" href="./demos/dashui/demo.html">
-            <img src="./assets/showcase/dashui_clean.jpg" alt="大水工厂灌装车间" />
+          <a class="work-media" data-enter="进入 3D 现场 ↗" href="./demos/dashui/demo.html">
+            <img src="./assets/showcase/dashui_clean.jpg" alt="1.5L High-Speed Bottling Plant" />
           </a>
           <div class="work-copy">
             <div class="work-num">EXHIBIT 02 / 04</div>
-            <h3>大水工厂 · 1.5L 灌装车间</h3>
-            <p>
+            <h3 data-i18n="w2Title">大水工厂 · 1.5L 灌装车间</h3>
+            <p data-i18n="w2Desc">
               零外部模型、100% 纯代码程序化建模。所有灌装转盘与过渡星轮半径均由 0.15 秒节拍数学推导，支持 60 阀分层拆解、单瓶全程跟随与缺盖判 NG 物理剔除。
             </p>
             <div class="work-facts">
-              <div class="fact-row"><span>视觉基准</span><span>Style B · 深石墨工业科普</span></div>
-              <div class="fact-row"><span>防穿模验证</span><span>903,165 项断言 + 变异测试</span></div>
-              <div class="fact-row"><span>加载表现</span><span>零外部模型 · 纯代码直出</span></div>
+              <div class="fact-row"><span data-i18n="factVisual">视觉基准</span><span data-i18n="w2F1">Style B · 深石墨工业科普</span></div>
+              <div class="fact-row"><span data-i18n="factVerify">防穿模验证</span><span data-i18n="w2F2">903,165 项断言 + 变异测试</span></div>
+              <div class="fact-row"><span data-i18n="factLoad">加载表现</span><span data-i18n="w2F3">零外部模型 · 纯代码直出</span></div>
             </div>
             <div class="work-actions">
-              <a class="pill-btn pill-dark" href="./demos/dashui/demo.html">进入交互演示版 ↗</a>
-              <a class="pill-btn pill-ghost" href="./demos/dashui/index.html">标准车间视图</a>
+              <a class="pill-btn pill-dark" href="./demos/dashui/demo.html" data-i18n="w2Btn1">进入交互演示版 ↗</a>
+              <a class="pill-btn pill-ghost" href="./demos/dashui/index.html" data-i18n="w2Btn2">标准车间视图</a>
             </div>
           </div>
         </article>
 
         <!-- 03 VOLT 自动化港口 -->
         <article class="work-spread reveal">
-          <a class="work-media" href="./demos/port/index.html">
-            <img src="./assets/showcase/port_clean.jpg" alt="VOLT 自动化港口" />
+          <a class="work-media" data-enter="进入 3D 现场 ↗" href="./demos/port/index.html">
+            <img src="./assets/showcase/port_clean.jpg" alt="VOLT Automated Container Port" />
           </a>
           <div class="work-copy">
             <div class="work-num">EXHIBIT 03 / 04</div>
-            <h3>VOLT 自动化集装箱港口</h3>
-            <p>
+            <h3 data-i18n="w3Title">VOLT 自动化集装箱港口</h3>
+            <p data-i18n="w3Desc">
               20 节点单向路网搭配 36 台无人集卡 A* 动态调度，岸桥与堆场实时装卸协同。即使在 900 秒连续封路压力测试下，任意两车仍严格保持 4.30 米安全间距。
             </p>
             <div class="work-facts">
-              <div class="fact-row"><span>视觉基准</span><span>Style E · 宏观全屏调度</span></div>
-              <div class="fact-row"><span>调度算法</span><span>A* 动态路径 + 路口预约防锁死</span></div>
-              <div class="fact-row"><span>引擎架构</span><span>零构建原生 ESM Three.js</span></div>
+              <div class="fact-row"><span data-i18n="factVisual">视觉基准</span><span data-i18n="w3F1">Style E · 宏观全屏调度</span></div>
+              <div class="fact-row"><span data-i18n="factAlgo">调度算法</span><span data-i18n="w3F2">A* 动态路径 + 路口预约防锁死</span></div>
+              <div class="fact-row"><span data-i18n="factArch">引擎架构</span><span data-i18n="w3F3">零构建原生 ESM Three.js</span></div>
             </div>
             <div class="work-actions">
-              <a class="pill-btn pill-dark" href="./demos/port/index.html">进入全屏 3D 港口 ↗</a>
+              <a class="pill-btn pill-dark" href="./demos/port/index.html" data-i18n="w3Btn1">进入全屏 3D 港口 ↗</a>
             </div>
           </div>
         </article>
 
         <!-- 04 未来循环智慧农场 -->
         <article class="work-spread reverse reveal">
-          <a class="work-media" href="./demos/farm/index.html">
-            <img src="./assets/showcase/smart-farm.jpg" alt="未来循环智慧农场" />
+          <a class="work-media" data-enter="进入 3D 现场 ↗" href="./demos/farm/index.html">
+            <img src="./assets/showcase/smart-farm.jpg" alt="Smart Circular Farm Diorama" />
           </a>
           <div class="work-copy">
             <div class="work-num">EXHIBIT 04 / 04</div>
-            <h3>未来循环智慧农场沙盘</h3>
-            <p>
+            <h3 data-i18n="w4Title">未来循环智慧农场沙盘</h3>
+            <p data-i18n="w4Desc">
               践行「专业的游戏化，游戏的专业化」。去除泛光炫光，以暖阳冷影与哑光流线重塑农业微缩沙盘，支持智能大棚室内外切换、滴灌水文湿斑扩散与循环水鱼塘联动。
             </p>
             <div class="work-facts">
-              <div class="fact-row"><span>视觉基准</span><span>Style C · 风格化微缩沙盘</span></div>
-              <div class="fact-row"><span>系统架构</span><span>React 19 + Zustand + 原生 Three</span></div>
-              <div class="fact-row"><span>实时接口</span><span>预留 HTTP / SSE 本地数据网关</span></div>
+              <div class="fact-row"><span data-i18n="factVisual">视觉基准</span><span data-i18n="w4F1">Style C · 风格化微缩沙盘</span></div>
+              <div class="fact-row"><span data-i18n="factSys">系统架构</span><span>React 19 + Zustand + Three.js</span></div>
+              <div class="fact-row"><span data-i18n="factApi">实时接口</span><span data-i18n="w4F3">预留 HTTP / SSE 本地数据网关</span></div>
             </div>
             <div class="work-actions">
-              <a class="pill-btn pill-dark" href="./demos/farm/index.html">进入智慧农场沙盘 ↗</a>
+              <a class="pill-btn pill-dark" href="./demos/farm/index.html" data-i18n="w4Btn1">进入智慧农场沙盘 ↗</a>
             </div>
           </div>
         </article>
@@ -941,24 +926,24 @@
       <div class="sec-intro reveal">
         <div>
           <div class="sec-kicker">02 · Visual Direction</div>
-          <h2 class="sec-title">不止一种工业灰，<br/>十一套锁定的视觉语言。</h2>
+          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>十一套锁定的视觉语言。</h2>
         </div>
-        <p class="sec-desc">
+        <p class="sec-desc" data-i18n="sec2Desc">
           每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。
         </p>
       </div>
 
       <div class="style-stage-box reveal">
         <div class="style-tabs" id="style-tabs">
-          <button class="style-pill active" onclick="pickStyle('pbr', this)">写实 PBR 工业</button>
-          <button class="style-pill" onclick="pickStyle('graphite', this)">深石墨科普</button>
-          <button class="style-pill" onclick="pickStyle('diorama', this)">微缩沙盘</button>
-          <button class="style-pill" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
-          <button class="style-pill" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
-          <button class="style-pill" onclick="pickStyle('isometric', this)">等距正交</button>
-          <button class="style-pill" onclick="pickStyle('lowpoly', this)">低多边形轻量</button>
-          <button class="style-pill" onclick="pickStyle('toon', this)">三渲二描边</button>
-          <button class="style-pill" onclick="pickStyle('bento', this)">Bento 看板</button>
+          <button class="style-pill active" data-style="pbr" onclick="pickStyle('pbr', this)">写实 PBR 工业</button>
+          <button class="style-pill" data-style="graphite" onclick="pickStyle('graphite', this)">深石墨科普</button>
+          <button class="style-pill" data-style="diorama" onclick="pickStyle('diorama', this)">微缩沙盘</button>
+          <button class="style-pill" data-style="refinery" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
+          <button class="style-pill" data-style="blueprint" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
+          <button class="style-pill" data-style="isometric" onclick="pickStyle('isometric', this)">等距正交</button>
+          <button class="style-pill" data-style="lowpoly" onclick="pickStyle('lowpoly', this)">低多边形轻量</button>
+          <button class="style-pill" data-style="toon" onclick="pickStyle('toon', this)">三渲二描边</button>
+          <button class="style-pill" data-style="bento" onclick="pickStyle('bento', this)">Bento 看板</button>
         </div>
 
         <div class="style-preview-grid">
@@ -975,7 +960,7 @@
               bg: #d9dfe2 · steel: #252c33 · safety: #f4c524<br/>
               toneMapping: NeutralToneMapping (0.85) · clearcoat: disabled
             </div>
-            <button class="pill-btn pill-dark" onclick="copyCurrentStyle()">复制该风格的 AI 指令</button>
+            <button class="pill-btn pill-dark" id="style-copy-btn" onclick="copyCurrentStyle()">复制该风格的 AI 指令</button>
           </div>
         </div>
       </div>
@@ -983,8 +968,8 @@
 
     <section id="acquire" class="finale reveal">
       <div class="sec-kicker" style="color:rgba(255,255,255,0.52);">03 · Open Source · MIT License</div>
-      <h2>把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。</h2>
-      <p>
+      <h2 id="finale-h2">把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。</h2>
+      <p data-i18n="finaleDesc">
         内含 6 阶段防跑偏状态锁、去塑料感材质工厂、9 类三层生态预制件、纯函数仿真时钟与静态红线巡检脚本。支持 Claude Code、Cursor、Antigravity、Codex 以及网页版国产大模型。
       </p>
 
@@ -994,15 +979,19 @@
       </div>
 
       <div class="finale-links">
-        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank">访问 GitHub 开源 Skill 仓库 ↗</a>
-        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill/tree/main/prompts" target="_blank">DeepSeek / 豆包网页端五项填空提示词 ↗</a>
-        <a href="#works">回到展品列表 ↑</a>
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank" rel="noopener" data-i18n="finLink1">访问 GitHub 开源 Skill 仓库 ↗</a>
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill/tree/main/prompts" target="_blank" rel="noopener" data-i18n="finLink2">DeepSeek / 豆包网页端五项填空提示词 ↗</a>
+        <a href="#works" data-i18n="finLink3">回到展品列表 ↑</a>
       </div>
     </section>
 
     <footer>
-      <div>良夜数字孪生展馆 · Liangye Digital Twin Pavilion</div>
-      <div>Built with Native Three.js · Open Source Skill (MIT)</div>
+      <div data-i18n="footerLeft">良夜数字孪生展馆 · Liangye Digital Twin Pavilion</div>
+      <div class="footer-links">
+        <a href="https://github.com/goodnighttt335" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill" target="_blank" rel="noopener" data-i18n="footSkill">开源 Skill (MIT)</a>
+        <a href="https://github.com/goodnighttt335/digital-twin-pro-skill/issues" target="_blank" rel="noopener" data-i18n="footContact">交流与定制合作 ↗</a>
+      </div>
     </footer>
   </main>
 
@@ -1036,36 +1025,48 @@
       navigator.clipboard?.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
     }
 
-    function copyMainCmd() {
-      copyText('npx skills add goodnighttt335/digital-twin-pro-skill', '已复制一键安装命令');
-      const btn = document.getElementById('copy-main-btn');
-      btn.textContent = '已复制 ✓';
-      setTimeout(() => (btn.textContent = '一键复制'), 1800);
+    function copyInstallCmd() {
+      copyText(
+        'npx skills add goodnighttt335/digital-twin-pro-skill',
+        currentLang === 'en' ? 'Install command copied' : '已复制一键安装命令'
+      );
     }
 
+    function copyMainCmd() {
+      copyInstallCmd();
+      const btn = document.getElementById('copy-main-btn');
+      btn.textContent = currentLang === 'en' ? 'Copied ✓' : '已复制 ✓';
+      setTimeout(() => (btn.textContent = currentLang === 'en' ? 'Copy' : '一键复制'), 1800);
+    }
+
+    /* Stage Video Controller */
     const STAGE_ROUTES = {
       ev: './demos/automotive/index.html?shop=assembly',
       ds: './demos/dashui/demo.html',
       pt: './demos/port/index.html',
     };
 
-    function checkGifBuffering(imgEl) {
-      const badge = document.getElementById('gif-status');
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        badge.classList.remove('show');
-      } else {
-        badge.classList.add('show');
-        imgEl.addEventListener('load', () => badge.classList.remove('show'), { once: true });
-        imgEl.addEventListener('error', () => badge.classList.remove('show'), { once: true });
-      }
+    const vidEv = document.getElementById('vid-ev');
+    const vidDs = document.getElementById('vid-ds');
+    const videoStatus = document.getElementById('video-status');
+
+    function bindVideoStatus(videoEl, isActiveFn) {
+      const hide = () => { if (isActiveFn()) videoStatus.classList.remove('show'); };
+      const show = () => { if (isActiveFn()) videoStatus.classList.add('show'); };
+      videoEl.addEventListener('playing', hide);
+      videoEl.addEventListener('canplay', hide);
+      videoEl.addEventListener('waiting', show);
     }
 
+    let currentStage = 'ev';
+    bindVideoStatus(vidEv, () => currentStage === 'ev');
+    bindVideoStatus(vidDs, () => currentStage === 'ds');
+
     function setStage(mode) {
+      currentStage = mode;
       const posterEv = document.getElementById('poster-ev');
       const posterDs = document.getElementById('poster-ds');
       const posterPt = document.getElementById('poster-pt');
-      const gifEv = document.getElementById('gif-ev');
-      const gifDs = document.getElementById('gif-ds');
 
       ['ev', 'ds', 'pt'].forEach((k) => {
         document.getElementById('tab-' + k).classList.toggle('active', k === mode);
@@ -1074,93 +1075,390 @@
       posterEv.classList.toggle('active', mode === 'ev');
       posterDs.classList.toggle('active', mode === 'ds');
       posterPt.classList.toggle('active', mode === 'pt');
-      gifEv.classList.toggle('active', mode === 'ev');
-      gifDs.classList.toggle('active', mode === 'ds');
+      vidEv.classList.toggle('active', mode === 'ev');
+      vidDs.classList.toggle('active', mode === 'ds');
       document.getElementById('tab-go').href = STAGE_ROUTES[mode];
 
-      if (mode === 'ev') checkGifBuffering(gifEv);
-      else if (mode === 'ds') checkGifBuffering(gifDs);
-      else document.getElementById('gif-status').classList.remove('show');
+      if (mode === 'ev') {
+        vidDs.pause();
+        if (vidEv.readyState < 3) videoStatus.classList.add('show');
+        else videoStatus.classList.remove('show');
+        vidEv.play().catch(() => {});
+      } else if (mode === 'ds') {
+        vidEv.pause();
+        if (vidDs.readyState < 3) videoStatus.classList.add('show');
+        else videoStatus.classList.remove('show');
+        vidDs.play().catch(() => {});
+      } else {
+        vidEv.pause();
+        vidDs.pause();
+        videoStatus.classList.remove('show');
+      }
     }
-    checkGifBuffering(document.getElementById('gif-ev'));
+    if (vidEv.readyState < 3) videoStatus.classList.add('show');
 
+    /* Style Gallery Data (Bilingual) */
     const STYLES = {
       pbr: {
         id: 'Style A',
         code: 'STYLE A · DEFAULT PRESET',
-        name: '高密度写实 PBR 工业风',
         img: './assets/showcase/ev_clean.jpg',
-        desc: '以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。',
-        tokens: 'bg: #d9dfe2 · steel: #252c33 · safety: #f4c524\ntoneMapping: NeutralToneMapping (0.85) · clearcoat: disabled'
+        tokens: 'bg: #d9dfe2 · steel: #252c33 · safety: #f4c524\ntoneMapping: NeutralToneMapping (0.85) · clearcoat: disabled',
+        zh: {
+          tab: '写实 PBR 工业',
+          name: '高密度写实 PBR 工业风',
+          desc: '以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。'
+        },
+        en: {
+          tab: 'Industrial PBR',
+          name: 'High-Density Industrial PBR',
+          desc: '70% neutral light concrete & charcoal steel, 20% functional green walkways & brand accents, 10% safety yellow. Locked to NeutralToneMapping (0.85) with zero plastic clearcoat.'
+        }
       },
       graphite: {
         id: 'Style B',
         code: 'STYLE B · TECH EXPLAINER',
-        name: '深石墨工业科普风',
         img: './assets/showcase/dashui_clean.jpg',
-        desc: '深石墨底色衬托拉丝不锈钢与工业橙焦点，极其适合单机内部结构拆解、高速产线科普与短视频高对比成片演示。',
-        tokens: 'bg: #181c22 · accent: #e86a1f · metalness: 0.96\nenvMap: blurred PMREM (sigma 0.08) · floating HUD'
+        tokens: 'bg: #181c22 · accent: #e86a1f · metalness: 0.96\nenvMap: blurred PMREM (sigma 0.08) · floating HUD',
+        zh: {
+          tab: '深石墨科普',
+          name: '深石墨工业科普风',
+          desc: '深石墨底色衬托拉丝不锈钢与工业橙焦点，极其适合单机内部结构拆解、高速产线科普与短视频高对比成片演示。'
+        },
+        en: {
+          tab: 'Graphite Explainer',
+          name: 'Dark Graphite Engineering Explainer',
+          desc: 'Deep graphite studio backdrop highlighting brushed stainless steel and signal orange accents — ideal for single-machine cutaways and high-contrast explainer clips.'
+        }
       },
       diorama: {
         id: 'Style C',
         code: 'STYLE C · MINIATURE SANDBOX',
-        name: '风格化写实 · 微缩沙盘风',
         img: './assets/showcase/smart-farm.jpg',
-        desc: '暖阳冷影、全哑光去炫光流线造型，将交互任务直接长在场景之中，最适合智慧农业、生态循环园区与文旅规划展示。',
-        tokens: 'bg: #dce8d8 · sun: #fff2d6 · shadow: #c8dcf5\nbloom: disabled · matte architectural finish'
+        tokens: 'bg: #dce8d8 · sun: #fff2d6 · shadow: #c8dcf5\nbloom: disabled · matte architectural finish',
+        zh: {
+          tab: '微缩沙盘',
+          name: '风格化写实 · 微缩沙盘风',
+          desc: '暖阳冷影、全哑光去炫光流线造型，将交互任务直接长在场景之中，最适合智慧农业、生态循环园区与文旅规划展示。'
+        },
+        en: {
+          tab: 'Miniature Diorama',
+          name: 'Stylized Miniature Sandbox',
+          desc: 'Warm sunlight, cool ambient shadows, and matte architectural finishes without harsh bloom — tailored for smart agriculture, eco-parks, and campus masterplans.'
+        }
       },
       refinery: {
         id: 'Style D',
         code: 'STYLE D · DAY/NIGHT X-RAY',
-        name: '昼夜中控 · 原位透视风',
         img: './assets/showcase/refinery_clean.jpg',
-        desc: '支持日间与暖橙夜航照明一键切换，厂区与内部结构共用同一场景，点击设备原位降低外壳透明度并高亮单条工艺支路。',
-        tokens: 'day: #cbd5e1 ↔ night: #0e1726 · lamp: #f59e0b\nxray: opacity 0.18 · depthWrite: false'
+        tokens: 'day: #cbd5e1 ↔ night: #0e1726 · lamp: #f59e0b\nxray: opacity 0.18 · depthWrite: false',
+        zh: {
+          tab: '昼夜原位透视',
+          name: '昼夜中控 · 原位透视风',
+          desc: '支持日间与暖橙夜航照明一键切换，厂区与内部结构共用同一场景，点击设备原位降低外壳透明度并高亮单条工艺支路。'
+        },
+        en: {
+          tab: 'Day/Night X-Ray',
+          name: 'Day/Night Control · In-Place X-Ray',
+          desc: 'One-click transition between daylight and amber night ops. Clicking any vessel turns its shell translucent in-place to trace internal process pipelines.'
+        }
       },
       blueprint: {
         id: 'blueprint',
         code: 'EXTENSION · CAD BLUEPRINT',
-        name: '工程图纸 / CAD 蓝图风',
         img: './assets/styles/blueprint.jpg',
-        desc: '深工程蓝底配精准轮廓线与半透明实体填充，把机械结构、管网走向与尺寸关系呈现得像一张活的精密工程蓝图。',
-        tokens: 'bg: #0b2545 · EdgesGeometry(18deg) · white hairlines'
+        tokens: 'bg: #0b2545 · EdgesGeometry(18deg) · white hairlines',
+        zh: {
+          tab: 'CAD 工程蓝图',
+          name: '工程图纸 / CAD 蓝图风',
+          desc: '深工程蓝底配精准轮廓线与半透明实体填充，把机械结构、管网走向与尺寸关系呈现得像一张活的精密工程蓝图。'
+        },
+        en: {
+          tab: 'CAD Blueprint',
+          name: 'Technical CAD Blueprint',
+          desc: 'Deep blueprint indigo with crisp EdgesGeometry silhouettes and translucent solids, turning mechanical assemblies into living engineering schematics.'
+        }
       },
       isometric: {
         id: 'isometric',
         code: 'EXTENSION · ISOMETRIC DIORAMA',
-        name: '等距微缩正交风',
         img: './assets/styles/isometric.jpg',
-        desc: '45° 无透视畸变正交镜头搭配加厚切面底板，把整座厂房或园区变成一块放在桌上的精密建筑微缩模型。',
-        tokens: 'camera: OrthographicCamera [1, 1, 1] · clean cutaway plinth'
+        tokens: 'camera: OrthographicCamera [1, 1, 1] · clean cutaway plinth',
+        zh: {
+          tab: '等距正交',
+          name: '等距微缩正交风',
+          desc: '45° 无透视畸变正交镜头搭配加厚切面底板，把整座厂房或园区变成一块放在桌上的精密建筑微缩模型。'
+        },
+        en: {
+          tab: 'Isometric Ortho',
+          name: 'Orthographic Isometric Plinth',
+          desc: 'Distortion-free 45° orthographic projection mounted on a clean cutaway architectural plinth, presenting an entire plant like a tabletop precision scale model.'
+        }
       },
       lowpoly: {
         id: 'low-poly',
         code: 'EXTENSION · LIGHTWEIGHT 60FPS',
-        name: '低多边形轻量风',
         img: './assets/styles/low-poly.jpg',
-        desc: '刻意保留明快棱角与纯色体块，在手机端与低配笔记本上依然稳跑 60 FPS，适合超大面积园区与轻量概念原型。',
-        tokens: 'flatShading: true · low-segment primitives · ultra-fast load'
+        tokens: 'flatShading: true · low-segment primitives · ultra-fast load',
+        zh: {
+          tab: '低多边形轻量',
+          name: '低多边形轻量风',
+          desc: '刻意保留明快棱角与纯色体块，在手机端与低配笔记本上依然稳跑 60 FPS，适合超大面积园区与轻量概念原型。'
+        },
+        en: {
+          tab: 'Low-Poly 60FPS',
+          name: 'Lightweight Low-Poly Faceted',
+          desc: 'Clean faceted geometry and crisp flat shading delivering rock-solid 60 FPS on mobile and ultrabooks — ideal for large campuses and rapid concept twins.'
+        }
       },
       toon: {
         id: 'cel-shading',
         code: 'EXTENSION · TECHNICAL TOON',
-        name: '三渲二工业描边风',
         img: './assets/styles/cel-shading.jpg',
-        desc: '阶梯式三档明暗配合清晰深灰结构描边，让复杂产线在科普演示中一眼看清部件层次，长时间观看零视觉疲劳。',
-        tokens: 'MeshToonMaterial · 3-step NearestFilter gradientMap · outline'
+        tokens: 'MeshToonMaterial · 3-step NearestFilter gradientMap · outline',
+        zh: {
+          tab: '三渲二描边',
+          name: '三渲二工业描边风',
+          desc: '阶梯式三档明暗配合清晰深灰结构描边，让复杂产线在科普演示中一眼看清部件层次，长时间观看零视觉疲劳。'
+        },
+        en: {
+          tab: 'Technical Toon',
+          name: 'Cel-Shaded Industrial Illustration',
+          desc: '3-step stepped shading paired with crisp charcoal outlines so complex mechanical assemblies stay readable at a glance with zero visual fatigue.'
+        }
       },
       bento: {
         id: 'bento',
         code: 'UI EXTENSION · BENTO SCADA',
-        name: 'Bento 网格数据看板',
         img: './assets/styles/bento.jpg',
-        desc: '模块化圆角数据卡片网格与等宽数字对齐，不改仿真逻辑即可一键叠加为政企汇报级 SCADA / MES 数据驾驶舱。',
-        tokens: 'CSS Grid Bento · tabular-nums · single accent color'
+        tokens: 'CSS Grid Bento · tabular-nums · single accent color',
+        zh: {
+          tab: 'Bento 看板',
+          name: 'Bento 网格数据看板',
+          desc: '模块化圆角数据卡片网格与等宽数字对齐，不改仿真逻辑即可一键叠加为政企汇报级 SCADA / MES 数据驾驶舱。'
+        },
+        en: {
+          tab: 'Bento SCADA',
+          name: 'Bento Grid SCADA Cockpit',
+          desc: 'Modular rounded telemetry cards with tabular numerals — overlay an executive-ready SCADA / MES dashboard without touching the underlying simulation.'
+        }
+      }
+    };
+
+    const I18N = {
+      zh: {
+        title: '良夜数字孪生展馆 — 让 AI，造一座活的工厂',
+        brand: '良夜数字孪生展馆',
+        navWorks: '实景展品',
+        navStyles: '风格画廊',
+        navSkill: '获取同款 Skill',
+        navCopy: '复制安装命令',
+        heroH1: '让 AI，造一座<span class="accent-word">活的</span>工厂。',
+        heroLead: '告别蓝黑塑料方块与穿模动画。先在浏览器里亲手检视 4 座真实运转的 3D 工业数字孪生，再免费带走同源开源 Skill —— 哪怕用轻量国产模型，也能稳出建筑摄影级 PBR 工业现场。',
+        ctaBrowse: '浏览 4 座实时工厂',
+        ctaPlay: '直接全屏试玩大水工厂 ↗',
+        vidLoading: '正在缓冲高清演示视频...',
+        tabEv: '01 · 纯电总装与 800V 拆解',
+        tabDs: '02 · 大水工厂 60 阀剖切',
+        tabPt: '03 · VOLT 自动化港口',
+        tabGo: '全屏试玩当前展品 ↗',
+        proof1Val: '47 万+',
+        proof1Lbl: '单条纯代码 3D 工厂实拍播放',
+        proof2Lbl: '无头 Node 纯逻辑防穿模断言',
+        proof3Val: '11 套',
+        proof3Lbl: '精准锁定的工业与数字孪生风格',
+        proof4Lbl: '全套规范、预制件与脚本完全开源',
+        sec1Title: '不是概念渲染图，<br/>是可互动的工业现场。',
+        sec1Desc: '全部展品均由原生 Three.js 与确定性纯函数时间时钟驱动。点击任意画面即可进入全屏 3D 现场，随时暂停、拖拽时间轴、原位剖开外壳与演练故障。',
+        enter3d: '进入 3D 现场 ↗',
+        factVisual: '视觉基准',
+        factInter: '核心交互',
+        factAsset: '资产署名',
+        factVerify: '防穿模验证',
+        factLoad: '加载表现',
+        factAlgo: '调度算法',
+        factArch: '引擎架构',
+        factSys: '系统架构',
+        factApi: '实时接口',
+        w1Title: '智慧汽车智造园区',
+        w1Desc: '完整打通冲压、焊装、涂装与纯电总装四大车间。采用 70/20/10 写实工业基准、三层高密度生态预制件与 800V 滑板电池包缓动爆炸拆解，彻底破除传统 3D 网页的白盒与塑料感。',
+        w1F2: '单机爆炸 · 导演巡游 · 故障演练',
+        w1F3: '含 NVIDIA SimReady (CC BY 4.0)',
+        w1Btn1: '进入纯电总装车间 ↗',
+        w1Btn2: '园区总览地图',
+        w2Title: '大水工厂 · 1.5L 灌装车间',
+        w2Desc: '零外部模型、100% 纯代码程序化建模。所有灌装转盘与过渡星轮半径均由 0.15 秒节拍数学推导，支持 60 阀分层拆解、单瓶全程跟随与缺盖判 NG 物理剔除。',
+        w2F1: 'Style B · 深石墨工业科普',
+        w2F2: '903,165 项断言 + 变异测试',
+        w2F3: '零外部模型 · 纯代码直出',
+        w2Btn1: '进入交互演示版 ↗',
+        w2Btn2: '标准车间视图',
+        w3Title: 'VOLT 自动化集装箱港口',
+        w3Desc: '20 节点单向路网搭配 36 台无人集卡 A* 动态调度，岸桥与堆场实时装卸协同。即使在 900 秒连续封路压力测试下，任意两车仍严格保持 4.30 米安全间距。',
+        w3F1: 'Style E · 宏观全屏调度',
+        w3F2: 'A* 动态路径 + 路口预约防锁死',
+        w3F3: '零构建原生 ESM Three.js',
+        w3Btn1: '进入全屏 3D 港口 ↗',
+        w4Title: '未来循环智慧农场沙盘',
+        w4Desc: '践行「专业的游戏化，游戏的专业化」。去除泛光炫光，以暖阳冷影与哑光流线重塑农业微缩沙盘，支持智能大棚室内外切换、滴灌水文湿斑扩散与循环水鱼塘联动。',
+        w4F1: 'Style C · 风格化微缩沙盘',
+        w4F3: '预留 HTTP / SSE 本地数据网关',
+        w4Btn1: '进入智慧农场沙盘 ↗',
+        sec2Title: '不止一种工业灰，<br/>十一套锁定的视觉语言。',
+        sec2Desc: '每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。',
+        styleCopyBtn: '复制该风格的 AI 指令',
+        finaleH2: '把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。',
+        finaleDesc: '内含 6 阶段防跑偏状态锁、去塑料感材质工厂、9 类三层生态预制件、纯函数仿真时钟与静态红线巡检脚本。支持 Claude Code、Cursor、Antigravity、Codex 以及网页版国产大模型。',
+        copyMain: '一键复制',
+        finLink1: '访问 GitHub 开源 Skill 仓库 ↗',
+        finLink2: 'DeepSeek / 豆包网页端五项填空提示词 ↗',
+        finLink3: '回到展品列表 ↑',
+        footerLeft: '良夜数字孪生展馆 · Liangye Digital Twin Pavilion',
+        footSkill: '开源 Skill (MIT)',
+        footContact: '交流与定制合作 ↗',
+        langBtn: 'EN'
+      },
+      en: {
+        title: 'Liangye Digital Twin Pavilion — Build Living 3D Factories with AI',
+        brand: 'Liangye Twin Pavilion',
+        navWorks: 'Live Exhibits',
+        navStyles: 'Style Gallery',
+        navSkill: 'Get Open Skill',
+        navCopy: 'Copy Install',
+        heroH1: 'Let AI build a <span class="accent-word">living</span> factory.',
+        heroLead: 'No more neon-blue plastic cubes or clipping animations. Inspect 4 browser-native Three.js industrial digital twins live, then install the open-source Agent Skill — engineered so even lightweight LLMs output architectural-grade PBR scenes.',
+        ctaBrowse: 'Explore 4 Live Factories',
+        ctaPlay: 'Launch Bottling Plant ↗',
+        vidLoading: 'Buffering HD preview...',
+        tabEv: '01 · EV Assembly & 800V Pack',
+        tabDs: '02 · 60-Valve Bottling Cutaway',
+        tabPt: '03 · VOLT Automated Port',
+        tabGo: 'Launch Fullscreen ↗',
+        proof1Val: '470K+',
+        proof1Lbl: 'Views on pure-code 3D factory showcase',
+        proof2Lbl: 'Headless Node anti-clipping assertions',
+        proof3Val: '11 Presets',
+        proof3Lbl: 'Locked industrial & digital twin styles',
+        proof4Lbl: 'Full specs, prefabs & audit scripts',
+        sec1Title: 'Not concept renders.<br/>Live interactive plants.',
+        sec1Desc: 'Every exhibit runs on native Three.js with a deterministic pure-function simulation clock. Click any frame to enter fullscreen — scrub time, explode shells in-place, and trigger fault drills.',
+        enter3d: 'Enter 3D Scene ↗',
+        factVisual: 'Visual Preset',
+        factInter: 'Interactions',
+        factAsset: 'Attribution',
+        factVerify: 'Verification',
+        factLoad: 'Architecture',
+        factAlgo: 'Dispatching',
+        factArch: 'Runtime',
+        factSys: 'Stack',
+        factApi: 'Live Telemetry',
+        w1Title: 'Smart EV Manufacturing Campus',
+        w1Desc: 'Connects Stamping, Welding, Painting, and EV Final Assembly. Built with the 70/20/10 industrial PBR baseline, 3-layer dense prefabs, and eased 800V battery-pack exploded views.',
+        w1F2: 'Exploded View · Director Tour · Fault Drill',
+        w1F3: 'Includes NVIDIA SimReady (CC BY 4.0)',
+        w1Btn1: 'Launch EV Assembly ↗',
+        w1Btn2: 'Campus Overview',
+        w2Title: 'DaShui · 1.5L High-Speed Bottling',
+        w2Desc: 'Zero external 3D models — 100% procedural code. Rotary filler and star-wheel radii are mathematically derived from a 0.15s takt time, featuring 60-valve disassembly, bottle tracking, and NG rejection.',
+        w2F1: 'Style B · Dark Graphite Explainer',
+        w2F2: '903,165 Assertions + Mutation Tests',
+        w2F3: 'Zero GLB/GLTF · Instant Pure Code',
+        w2Btn1: 'Launch Interactive Demo ↗',
+        w2Btn2: 'Standard View',
+        w3Title: 'VOLT Automated Container Port',
+        w3Desc: '20-node directed road graph coordinating 36 autonomous trucks via dynamic A* routing with quay cranes and yard blocks — maintaining ≥ 4.30m headway under 900s road-closure stress tests.',
+        w3F1: 'Style E · Macro Fleet Dispatch',
+        w3F2: 'Dynamic A* + Junction Reservation',
+        w3F3: 'Zero-Build Native ESM Three.js',
+        w3Btn1: 'Launch 3D Port ↗',
+        w4Title: 'Smart Circular Farm Diorama',
+        w4Desc: 'Professional gamification without harsh bloom. Warm sunlit shadows and matte finishes frame an interactive greenhouse, drip-irrigation soil moisture diffusion, and aquaponic pond loop.',
+        w4F1: 'Style C · Stylized Miniature Sandbox',
+        w4F3: 'Ready for HTTP / SSE Telemetry Gateway',
+        w4Btn1: 'Launch Farm Sandbox ↗',
+        sec2Title: 'Beyond one industrial gray.<br/>Eleven locked visual presets.',
+        sec2Desc: 'Each preset encodes exact color palettes, tone-mapping curves, lighting ratios, and PBR rules. Reference a preset name in your prompt to reproduce studio-grade materials consistently.',
+        styleCopyBtn: 'Copy AI Prompt for This Style',
+        finaleH2: 'Install this digital twin workflow<br/>into your AI coding agent.',
+        finaleDesc: 'Ships with a 6-phase state-locked workflow, anti-plastic PBR material factory, 9 dense industrial prefabs, pure-function simulation clock, and static redline auditor. Works with Claude Code, Cursor, Antigravity, Codex, and web LLMs.',
+        copyMain: 'Copy',
+        finLink1: 'Visit Open-Source Skill on GitHub ↗',
+        finLink2: 'Zero-Code Web LLM Prompt Pack ↗',
+        finLink3: 'Back to Exhibits ↑',
+        footerLeft: 'Liangye Digital Twin Pavilion · Browser-Native Three.js',
+        footSkill: 'Open-Source Skill (MIT)',
+        footContact: 'Collaboration & Custom Twin ↗',
+        langBtn: '中'
       }
     };
 
     let activeStyleKey = 'pbr';
-    // 后台静默预加载全部风格图片，杜绝切换闪黑
+    let currentLang = 'zh';
+
+    function renderStyle() {
+      const st = STYLES[activeStyleKey];
+      const loc = st[currentLang];
+      document.getElementById('style-img').src = st.img;
+      document.getElementById('style-code').textContent = st.code;
+      document.getElementById('style-name').textContent = loc.name;
+      document.getElementById('style-desc').textContent = loc.desc;
+      document.getElementById('style-tokens').innerHTML = st.tokens.replace('\n', '<br/>');
+    }
+
+    function pickStyle(key, btn) {
+      activeStyleKey = key;
+      document.querySelectorAll('.style-pill').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStyle();
+    }
+
+    function copyCurrentStyle() {
+      const st = STYLES[activeStyleKey];
+      const loc = st[currentLang];
+      const prompt = currentLang === 'en'
+        ? `Use the industrial-digital-twin skill with preset ${st.id} (${loc.name}) to build an interactive browser-native Three.js 3D industrial digital twin.`
+        : `使用 industrial-digital-twin skill，采用 ${st.id}（${loc.name}）风格，为我构建一个可交互的 3D 工业数字孪生网页。`;
+      const toastMsg = currentLang === 'en'
+        ? `Copied AI prompt for "${loc.name}"`
+        : `已复制「${loc.name}」的 AI 指令`;
+      copyText(prompt, toastMsg);
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.title = dict.title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.getElementById('hero-h1').innerHTML = dict.heroH1;
+      document.getElementById('sec1-title').innerHTML = dict.sec1Title;
+      document.getElementById('sec2-title').innerHTML = dict.sec2Title;
+      document.getElementById('finale-h2').innerHTML = dict.finaleH2;
+      document.getElementById('style-copy-btn').textContent = dict.styleCopyBtn;
+      document.getElementById('copy-main-btn').textContent = dict.copyMain;
+      document.getElementById('lang-toggle').textContent = dict.langBtn;
+
+      document.querySelectorAll('.work-media').forEach((el) => {
+        el.setAttribute('data-enter', dict.enter3d);
+      });
+      document.querySelectorAll('.style-pill').forEach((btn) => {
+        const key = btn.getAttribute('data-style');
+        if (STYLES[key]) btn.textContent = STYLES[key][lang].tab;
+      });
+      renderStyle();
+      try { localStorage.setItem('liangye_pavilion_lang', lang); } catch (_) {}
+    }
+
+    function toggleLang() {
+      applyLang(currentLang === 'zh' ? 'en' : 'zh');
+    }
+
+    // 静默预加载全部风格图片，杜绝切换闪黑
     window.addEventListener('load', () => {
       Object.values(STYLES).forEach((s) => {
         const pre = new Image();
@@ -1168,24 +1466,15 @@
       });
     });
 
-    function pickStyle(key, btn) {
-      activeStyleKey = key;
-      const st = STYLES[key];
-      document.querySelectorAll('.style-pill').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('style-img').src = st.img;
-      document.getElementById('style-code').textContent = st.code;
-      document.getElementById('style-name').textContent = st.name;
-      document.getElementById('style-desc').textContent = st.desc;
-      document.getElementById('style-tokens').innerHTML = st.tokens.replace('\n', '<br/>');
-    }
-
-    function copyCurrentStyle() {
-      const st = STYLES[activeStyleKey];
-      copyText(
-        `使用 industrial-digital-twin skill，采用 ${st.id}（${st.name}）风格，为我构建一个可交互的 3D 工业数字孪生网页。`,
-        `已复制「${st.name}」的 AI 指令`
-      );
+    // 支持 ?lang=en 直达英文版（发 X / Reddit / HN 非常实用）
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    if (urlLang === 'en' || urlLang === 'zh') {
+      applyLang(urlLang);
+    } else {
+      try {
+        const saved = localStorage.getItem('liangye_pavilion_lang');
+        if (saved === 'en') applyLang('en');
+      } catch (_) {}
     }
   </script>
 </body>
