@@ -918,7 +918,7 @@
           <div class="proof-lbl" data-i18n="proof2Lbl">无头 Node 纯逻辑防穿模断言</div>
         </div>
         <div>
-          <div class="proof-val" data-i18n="proof3Val">11 套</div>
+          <div class="proof-val" data-i18n="proof3Val">12 套</div>
           <div class="proof-lbl" data-i18n="proof3Lbl">精准锁定的工业与数字孪生风格</div>
         </div>
         <div>
@@ -1100,7 +1100,7 @@
       <div class="sec-intro reveal">
         <div>
           <div class="sec-kicker">03 · Visual Direction</div>
-          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>十一套锁定的视觉语言。</h2>
+          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>十二套锁定的视觉语言。</h2>
         </div>
         <p class="sec-desc" data-i18n="sec2Desc">
           每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。
@@ -1113,6 +1113,7 @@
           <button class="style-pill" data-style="graphite" onclick="pickStyle('graphite', this)">深石墨科普</button>
           <button class="style-pill" data-style="diorama" onclick="pickStyle('diorama', this)">微缩沙盘</button>
           <button class="style-pill" data-style="refinery" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
+          <button class="style-pill" data-style="ghost" onclick="pickStyle('ghost', this)">重工 PBR × 蓝图幽灵</button>
           <button class="style-pill" data-style="blueprint" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
           <button class="style-pill" data-style="isometric" onclick="pickStyle('isometric', this)">等距正交</button>
           <button class="style-pill" data-style="lowpoly" onclick="pickStyle('lowpoly', this)">低多边形轻量</button>
@@ -1340,6 +1341,22 @@
           desc: 'One-click transition between daylight and amber night ops. Clicking any vessel turns its shell translucent in-place to trace internal process pipelines.'
         }
       },
+      ghost: {
+        id: 'Style F',
+        code: 'STYLE F · PBR × BLUEPRINT GHOST',
+        img: './assets/styles/blueprint-ghost.jpg',
+        tokens: 'blueprint: #092a47 · 10m/2.5m grid · radial wipe 0.42s\nPBR: 512px brushed steel cladding · N8AO · ACESFilmic',
+        zh: {
+          tab: '重工 PBR × 蓝图幽灵',
+          name: '重工 PBR 写实 × 普鲁士蓝原位幽灵',
+          desc: '实景态采用 512px 程序化拉丝不锈钢护皮与 N8AO 写实光影；点击拆解以 0.42s 径向工程波纹切入沉稳普鲁士蓝坐标底板与冰蓝半透明周边轮廓，中心设备原地升壳/抽芯，零刺眼蓝光。'
+        },
+        en: {
+          tab: 'PBR × Blueprint Ghost',
+          name: 'Industrial PBR × Prussian-Blue Ghost',
+          desc: 'Pairs procedural brushed stainless PBR & N8AO in daylight with a 0.42s radial wipe into a calm Prussian-blue engineering grid and translucent surrounding silhouettes for in-place disassembly.'
+        }
+      },
       blueprint: {
         id: 'blueprint',
         code: 'EXTENSION · CAD BLUEPRINT',
@@ -1443,7 +1460,7 @@
         proof1Val: '47 万+',
         proof1Lbl: '单条纯代码 3D 工厂实拍播放',
         proof2Lbl: '无头 Node 纯逻辑防穿模断言',
-        proof3Val: '11 套',
+        proof3Val: '12 套',
         proof3Lbl: '精准锁定的工业与数字孪生风格',
         proof4Lbl: '全套规范、预制件与脚本完全开源',
         sec1Title: '不是概念渲染图，<br/>是可互动的工业现场。',
@@ -1500,7 +1517,7 @@
         c2S2: '四向车 · 无人叉车 · 出入库输送线',
         c2S3: '全流程验收视频 + 离线交互交付',
         caseNote: '* 商业项目受保密协议约束，仅作视觉与工程能力佐证，已隐去全部客户标识与厂房编号，不提供在线交互链接与源码下载。',
-        sec2Title: '不止一种工业灰，<br/>十一套锁定的视觉语言。',
+        sec2Title: '不止一种工业灰，<br/>十二套锁定的视觉语言。',
         sec2Desc: '每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。',
         styleCopyBtn: '复制该风格的 AI 指令',
         finaleH2: '把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。',
@@ -1534,7 +1551,7 @@
         proof1Val: '470K+',
         proof1Lbl: 'Views on pure-code 3D factory showcase',
         proof2Lbl: 'Headless Node anti-clipping assertions',
-        proof3Val: '11 Presets',
+        proof3Val: '12 Presets',
         proof3Lbl: 'Locked industrial & digital twin styles',
         proof4Lbl: 'Full specs, prefabs & audit scripts',
         sec1Title: 'Not concept renders.<br/>Live interactive plants.',
@@ -1591,7 +1608,7 @@
         c2S2: '4-Way Shuttles · AGV Forklifts · Conveyors',
         c2S3: 'Acceptance Reel + Offline Web Delivery',
         caseNote: '* Protected under client NDA. Shown strictly as sanitized visual proof — client identities & plant IDs removed; no live demo link or source download.',
-        sec2Title: 'Beyond one industrial gray.<br/>Eleven locked visual presets.',
+        sec2Title: 'Beyond one industrial gray.<br/>Twelve locked visual presets.',
         sec2Desc: 'Each preset encodes exact color palettes, tone-mapping curves, lighting ratios, and PBR rules. Reference a preset name in your prompt to reproduce studio-grade materials consistently.',
         styleCopyBtn: 'Copy AI Prompt for This Style',
         finaleH2: 'Install this digital twin workflow<br/>into your AI coding agent.',
