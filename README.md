@@ -13,3 +13,7 @@
 ```bash
 npx skills add goodnighttt335/digital-twin-pro-skill
 ```
+
+## 风格画廊
+
+在 #styles 分别选 U1–U6 和 M1–M8。八张 M 系列图是同一组三维示范设备的同机位渲染，数字为示例。界面用 HTML 叠加，复制指令保留两项选择。图像由项目自建几何和 Three.js RoomEnvironment 制作，未使用外部图库。

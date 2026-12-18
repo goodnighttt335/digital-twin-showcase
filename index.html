@@ -829,7 +829,7 @@
       .nav-right .pill-soft { display: none; }
     }
   </style>
-</head>
+<style>#mix13{display:grid;grid-template-columns:1.57fr 1fr;align-items:center;gap:3vw}#mix13 h3{font-size:clamp(20px,2vw,32px);margin:9px 0}#mix13 p{font-size:14px;color:#55616b}#mix13 h4{margin:18px 0 6px}#mix13 aside>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}#mix13 button[data-kind]{text-align:left;color:#354257;background:#edf1f4;border:1px solid transparent;border-radius:7px;padding:9px;font-size:13px;cursor:pointer}#mix13 button[aria-pressed=true]{background:#112236;color:white}#mix13 button:hover{border-color:#1eafa6}#style-copy-btn{margin-top:18px}.mix-img{aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden;border-radius:14px;background:#223}.mix-img img{width:100%;display:block}.mix-img div{position:absolute;background:color-mix(in srgb,var(--p) 94%,transparent);border:1px solid color-mix(in srgb,var(--a) 38%,transparent);border-radius:var(--r);color:var(--f);font:600 1.44cqw/1.7 monospace;padding:1.4cqw;box-shadow:0 1cqw 3cqw #00132725;backdrop-filter:blur(10px)}.mix-top{top:4%;left:2.5%;letter-spacing:.12em}.mix-gauge{left:2.5%;top:31%;width:19%}.mix-img strong,.mix-img svg{display:block;color:var(--a);font-size:4cqw}.mix-img small{font-size:1.24cqw}.mix-side{right:2.5%;bottom:6%;border-left:3px solid var(--a)!important}.mix-img[data-ui="1"] strong{margin:1cqw auto;border-radius:50%;width:13cqw;line-height:12cqw;text-align:center;border:.45cqw solid;border-bottom-color:transparent}.mix-img:is([data-ui="1"],[data-ui="4"]) svg{display:none}.mix-img[data-ui="3"] div{clip-path:polygon(0 0,91% 0,100% 12%,100% 100%,9% 100%,0 88%);border-top:2px solid var(--a)}.mix-img[data-ui="4"] strong{border-bottom:1.2cqw dashed var(--a)}.mix-img[data-ui="5"] div{border:1px solid var(--s);box-shadow:4px 4px var(--a)}@media(max-width:980px){#mix13{grid-template-columns:1fr;gap:16px}}</style></head>
 <body>
   <div class="nav-shell">
     <header class="nav" id="nav">
@@ -918,8 +918,8 @@
           <div class="proof-lbl" data-i18n="proof2Lbl">无头 Node 纯逻辑防穿模断言</div>
         </div>
         <div>
-          <div class="proof-val" data-i18n="proof3Val">7 套</div>
-          <div class="proof-lbl" data-i18n="proof3Lbl">精准锁定的工业数字孪生风格</div>
+          <div class="proof-val" data-i18n="proof3Val">6 × 8</div>
+          <div class="proof-lbl" data-i18n="proof3Lbl">界面与模型自由组合</div>
         </div>
         <div>
           <div class="proof-val">MIT</div>
@@ -1100,42 +1100,13 @@
       <div class="sec-intro reveal">
         <div>
           <div class="sec-kicker">03 · Visual Direction</div>
-          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>七套纯正工业孪生视觉语言。</h2>
+          <h2 class="sec-title" id="sec2-title">同一座装置，<br/>两组独立选择。</h2>
         </div>
-        <p class="sec-desc" data-i18n="sec2Desc">
-          每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。
-        </p>
+        <p class="sec-desc" data-i18n="sec2Desc">先挑界面，再换材质与光照。固定机位预览 48 种组合，复制两组参数。读数为示例。</p>
       </div>
 
-      <div class="style-stage-box reveal">
-        <div class="style-tabs" id="style-tabs">
-          <button class="style-pill active" data-style="pbr" onclick="pickStyle('pbr', this)">写实 PBR 工业</button>
-          <button class="style-pill" data-style="graphite" onclick="pickStyle('graphite', this)">深石墨科普</button>
-          <button class="style-pill" data-style="diorama" onclick="pickStyle('diorama', this)">微缩沙盘</button>
-          <button class="style-pill" data-style="refinery" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
-          <button class="style-pill" data-style="ghost" onclick="pickStyle('ghost', this)">重工 PBR × 蓝图幽灵</button>
-          <button class="style-pill" data-style="blueprint" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
-        </div>
-
-        <div class="style-preview-grid">
-          <div class="style-frame">
-            <img id="style-img" src="./assets/showcase/ev_clean.jpg" alt="Style Preview" />
-          </div>
-          <div class="style-detail">
-            <div class="work-num" id="style-code">STYLE A · DEFAULT PRESET</div>
-            <h3 id="style-name">高密度写实 PBR 工业风</h3>
-            <p id="style-desc">
-              以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。
-            </p>
-            <div class="token-box" id="style-tokens">
-              bg: #d9dfe2 · steel: #252c33 · safety: #f4c524<br/>
-              toneMapping: NeutralToneMapping (0.85) · clearcoat: disabled
-            </div>
-            <button class="pill-btn pill-dark" id="style-copy-btn" onclick="copyCurrentStyle()">复制该风格的 AI 指令</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div id="mix13"></div>
+</section>
 
     <section id="acquire" class="finale reveal">
       <div class="sec-kicker" style="color:rgba(255,255,255,0.52);">04 · Open Source · MIT License</div>
@@ -1272,105 +1243,6 @@
     if (vidEv.readyState < 3) videoStatus.classList.add('show');
 
     /* Style Gallery Data (Bilingual) */
-    const STYLES = {
-      pbr: {
-        id: 'Style A',
-        code: 'STYLE A · DEFAULT PRESET',
-        img: './assets/showcase/ev_clean.jpg',
-        tokens: 'bg: #d9dfe2 · steel: #252c33 · safety: #f4c524\ntoneMapping: NeutralToneMapping (0.85) · clearcoat: disabled',
-        zh: {
-          tab: '写实 PBR 工业',
-          name: '高密度写实 PBR 工业风',
-          desc: '以 70% 中性冷白与深炭钢构压住设备体量，20% 翠绿通道与品牌色区分功能，10% 安全亮黄点睛。锁定 NeutralToneMapping 曝光 0.85，彻底告别塑料感与廉价赛博蓝。'
-        },
-        en: {
-          tab: 'Industrial PBR',
-          name: 'High-Density Industrial PBR',
-          desc: '70% neutral light concrete & charcoal steel, 20% functional green walkways & brand accents, 10% safety yellow. Locked to NeutralToneMapping (0.85) with zero plastic clearcoat.'
-        }
-      },
-      graphite: {
-        id: 'Style B',
-        code: 'STYLE B · TECH EXPLAINER',
-        img: './assets/showcase/dashui_clean.jpg',
-        tokens: 'bg: #181c22 · accent: #e86a1f · metalness: 0.96\nenvMap: blurred PMREM (sigma 0.08) · floating HUD',
-        zh: {
-          tab: '深石墨科普',
-          name: '深石墨工业科普风',
-          desc: '深石墨底色衬托拉丝不锈钢与工业橙焦点，极其适合单机内部结构拆解、高速产线科普与短视频高对比成片演示。'
-        },
-        en: {
-          tab: 'Graphite Explainer',
-          name: 'Dark Graphite Engineering Explainer',
-          desc: 'Deep graphite studio backdrop highlighting brushed stainless steel and signal orange accents — ideal for single-machine cutaways and high-contrast explainer clips.'
-        }
-      },
-      diorama: {
-        id: 'Style C',
-        code: 'STYLE C · MINIATURE SANDBOX',
-        img: './assets/showcase/smart-farm.jpg',
-        tokens: 'bg: #dce8d8 · sun: #fff2d6 · shadow: #c8dcf5\nbloom: disabled · matte architectural finish',
-        zh: {
-          tab: '微缩沙盘',
-          name: '风格化写实 · 微缩沙盘风',
-          desc: '暖阳冷影、全哑光去炫光流线造型，将交互任务直接长在场景之中，最适合智慧农业、生态循环园区与文旅规划展示。'
-        },
-        en: {
-          tab: 'Miniature Diorama',
-          name: 'Stylized Miniature Sandbox',
-          desc: 'Warm sunlight, cool ambient shadows, and matte architectural finishes without harsh bloom — tailored for smart agriculture, eco-parks, and campus masterplans.'
-        }
-      },
-      refinery: {
-        id: 'Style D',
-        code: 'STYLE D · DAY/NIGHT X-RAY',
-        img: './assets/showcase/refinery_clean.jpg',
-        tokens: 'day: #cbd5e1 ↔ night: #0e1726 · lamp: #f59e0b\nxray: opacity 0.18 · depthWrite: false',
-        zh: {
-          tab: '昼夜原位透视',
-          name: '昼夜中控 · 原位透视风',
-          desc: '支持日间与暖橙夜航照明一键切换，厂区与内部结构共用同一场景，点击设备原位降低外壳透明度并高亮单条工艺支路。'
-        },
-        en: {
-          tab: 'Day/Night X-Ray',
-          name: 'Day/Night Control · In-Place X-Ray',
-          desc: 'One-click transition between daylight and amber night ops. Clicking any vessel turns its shell translucent in-place to trace internal process pipelines.'
-        }
-      },
-      ghost: {
-        id: 'Style F',
-        code: 'STYLE F · PBR × BLUEPRINT GHOST',
-        img: './assets/styles/blueprint-ghost.jpg',
-        tokens: 'blueprint: #092a47 · 10m/2.5m grid · radial wipe 0.42s\nPBR: 512px brushed steel cladding · N8AO · ACESFilmic',
-        zh: {
-          tab: '重工 PBR × 蓝图幽灵',
-          name: '重工 PBR 写实 × 普鲁士蓝原位幽灵',
-          desc: '实景态采用 512px 程序化拉丝不锈钢护皮与 N8AO 写实光影；点击拆解以 0.42s 径向工程波纹切入沉稳普鲁士蓝坐标底板与冰蓝半透明周边轮廓，中心设备原地升壳/抽芯，零刺眼蓝光。'
-        },
-        en: {
-          tab: 'PBR × Blueprint Ghost',
-          name: 'Industrial PBR × Prussian-Blue Ghost',
-          desc: 'Pairs procedural brushed stainless PBR & N8AO in daylight with a 0.42s radial wipe into a calm Prussian-blue engineering grid and translucent surrounding silhouettes for in-place disassembly.'
-        }
-      },
-      blueprint: {
-        id: 'blueprint',
-        code: 'EXTENSION · CAD BLUEPRINT',
-        img: './assets/styles/blueprint.jpg',
-        tokens: 'bg: #0b2545 · EdgesGeometry(18deg) · white hairlines',
-        zh: {
-          tab: 'CAD 工程蓝图',
-          name: '工程图纸 / CAD 蓝图风',
-          desc: '深工程蓝底配精准轮廓线与半透明实体填充，把机械结构、管网走向与尺寸关系呈现得像一张活的精密工程蓝图。'
-        },
-        en: {
-          tab: 'CAD Blueprint',
-          name: 'Technical CAD Blueprint',
-          desc: 'Deep blueprint indigo with crisp EdgesGeometry silhouettes and translucent solids, turning mechanical assemblies into living engineering schematics.'
-        }
-      }
-    };
-
     const I18N = {
       zh: {
         title: '良夜数字孪生展馆 — 让 AI，造一座活的工厂',
@@ -1392,8 +1264,8 @@
         proof1Val: '47 万+',
         proof1Lbl: '单条纯代码 3D 工厂实拍播放',
         proof2Lbl: '无头 Node 纯逻辑防穿模断言',
-        proof3Val: '7 套',
-        proof3Lbl: '精准锁定的工业数字孪生风格',
+        proof3Val: '6 × 8',
+        proof3Lbl: '界面与模型自由组合',
         proof4Lbl: '全套规范、预制件与脚本完全开源',
         sec1Title: '不是概念渲染图，<br/>是可互动的工业现场。',
         sec1Desc: '全部展品均由原生 Three.js 与确定性纯函数时间时钟驱动。点击任意画面即可进入全屏 3D 现场，随时暂停、拖拽时间轴、原位剖开外壳与演练故障。',
@@ -1449,8 +1321,8 @@
         c2S2: '四向车 · 无人叉车 · 出入库输送线',
         c2S3: '全流程验收视频 + 离线交互交付',
         caseNote: '* 商业项目受保密协议约束，仅作视觉与工程能力佐证，已隐去全部客户标识与厂房编号，不提供在线交互链接与源码下载。',
-        sec2Title: '不止一种工业灰，<br/>七套纯正工业孪生视觉语言。',
-        sec2Desc: '每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。',
+        sec2Title: '同一座装置，<br/>两组独立选择。',
+        sec2Desc: '先挑界面，再换材质与光照。固定机位预览 48 种组合，复制两组参数。读数为示例。',
         styleCopyBtn: '复制该风格的 AI 指令',
         finaleH2: '把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。',
         finaleDesc: '内含 6 阶段防跑偏状态锁、去塑料感材质工厂、9 类三层生态预制件、纯函数仿真时钟与静态红线巡检脚本。支持 Claude Code、Cursor、Antigravity、Codex 以及网页版国产大模型。',
@@ -1483,8 +1355,8 @@
         proof1Val: '470K+',
         proof1Lbl: 'Views on pure-code 3D factory showcase',
         proof2Lbl: 'Headless Node anti-clipping assertions',
-        proof3Val: '7 Presets',
-        proof3Lbl: 'Pure industrial digital twin styles',
+        proof3Val: '6 × 8',
+        proof3Lbl: 'Interface × model',
         proof4Lbl: 'Full specs, prefabs & audit scripts',
         sec1Title: 'Not concept renders.<br/>Live interactive plants.',
         sec1Desc: 'Every exhibit runs on native Three.js with a deterministic pure-function simulation clock. Click any frame to enter fullscreen — scrub time, explode shells in-place, and trigger fault drills.',
@@ -1540,8 +1412,8 @@
         c2S2: '4-Way Shuttles · AGV Forklifts · Conveyors',
         c2S3: 'Acceptance Reel + Offline Web Delivery',
         caseNote: '* Protected under client NDA. Shown strictly as sanitized visual proof — client identities & plant IDs removed; no live demo link or source download.',
-        sec2Title: 'Beyond one industrial gray.<br/>Seven pure industrial twin presets.',
-        sec2Desc: 'Each preset encodes exact color palettes, tone-mapping curves, lighting ratios, and PBR rules. Reference a preset name in your prompt to reproduce studio-grade materials consistently.',
+        sec2Title: 'One rig.<br/>Two independent choices.',
+        sec2Desc: 'Compare 48 combinations on the same rig, then copy both settings. Example readings.',
         styleCopyBtn: 'Copy AI Prompt for This Style',
         finaleH2: 'Install this digital twin workflow<br/>into your AI coding agent.',
         finaleDesc: 'Ships with a 6-phase state-locked workflow, anti-plastic PBR material factory, 9 dense industrial prefabs, pure-function simulation clock, and static redline auditor. Works with Claude Code, Cursor, Antigravity, Codex, and web LLMs.',
@@ -1556,38 +1428,37 @@
       }
     };
 
-    let activeStyleKey = 'pbr';
-    let currentLang = 'zh';
-
-    function renderStyle() {
-      const st = STYLES[activeStyleKey];
-      const loc = st[currentLang];
-      document.getElementById('style-img').src = st.img;
-      document.getElementById('style-code').textContent = st.code;
-      document.getElementById('style-name').textContent = loc.name;
-      document.getElementById('style-desc').textContent = loc.desc;
-      document.getElementById('style-tokens').innerHTML = st.tokens.replace('\n', '<br/>');
-    }
-
-    function pickStyle(key, btn) {
-      activeStyleKey = key;
-      document.querySelectorAll('.style-pill').forEach((b) => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderStyle();
-    }
-
-    function copyCurrentStyle() {
-      const st = STYLES[activeStyleKey];
-      const loc = st[currentLang];
-      const prompt = currentLang === 'en'
-        ? `Use the industrial-digital-twin skill with preset ${st.id} (${loc.name}) to build an interactive browser-native Three.js 3D industrial digital twin.`
-        : `使用 industrial-digital-twin skill，采用 ${st.id}（${loc.name}）风格，为我构建一个可交互的 3D 工业数字孪生网页。`;
-      const toastMsg = currentLang === 'en'
-        ? `Copied AI prompt for "${loc.name}"`
-        : `已复制「${loc.name}」的 AI 指令`;
-      copyText(prompt, toastMsg);
-    }
-
+    let currentLang='zh';
+const faces=[
+['深海双翼','Ocean telemetry','#081e31','#61f1de','#edf9ff','#a5c4d5','半透明双翼 · 细线趋势','Glass rails · line plots',8],
+['曜石仪表','Obsidian gauges','#17191e','#ffbd63','#fff9ed','#cdc6b9','圆弧仪表 · 琥珀刻度','Arc gauges · amber ticks',18],
+['白瓷精控','Porcelain lab','#f7fafc','#0064ae','#122337','#536779','白底窄栏 · 蓝色游标','Thin white cards · blue cursor',12],
+['极光战术','Aurora HUD','#0b1235','#8adaff','#ecf6ff','#adbfe9','折角瞄框 · 冰蓝扫描','Cut corners · ice scanner',0],
+['松墨调度','Jade dispatch','#092924','#9deb92','#e7fff3','#a2cbbd','紧凑表格 · 荧绿色阶','Dense tables · lime scales',3],
+['钛银图纸','Titanium plan','#eeeae1','#903915','#2c2724','#655a53','细线分格 · 工程编号','Ruled grid · indexed labels',0]]
+const models=[
+['studio','拉丝不锈钢','Brushed steel','暖白天光 · 银灰护皮 · 青漆管','White skylight · satin steel · teal enamel',.82,.32],
+['graphite','枪灰机加工','Gunmetal','暖边光 · 喷砂铝 · 橙色涂装','Warm rim · blasted alloy · orange enamel',.77,.43],
+['garden','象牙微缩','Ivory miniature','漫射日光 · 奶白烤漆 · 草绿管','Diffuse noon · ivory lacquer · grass green',.12,.49],
+['night','夜航锌钢','Dock at night','冷环境 · 深锌钢 · 发光管线','Cool fill · galvanized steel · luminous pipes',.7,.29],
+['clay','砂岩素模','Sandstone clay','柔光 · 石膏漫反射 · 陶土流线','Softbox · plaster · terracotta runs',.02,.88],
+['blueprint','工程线框','Blueprint','蓝底 · 壳体线框 · 实体管路','Blue ground · wire shells · solid lines',.15,.55],
+['holo','翡翠透视','Jade cutaway','青玻璃壳 · 内部结构 · 透明叠层','Tinted shells · visible internals · alpha layers',.25,.17],
+['archive','铜褐纪实','Aged copper','暖灰侧光 · 氧化铜 · 暗铜管','Warm grey fill · patina · dark copper',.73,.46]]
+let ui=0,model=1
+function renderStyle(){
+ const en=currentLang==='en', f=faces[ui],m=models[model],id='U'+(ui+1)+' × M'+(model+1),stage=document.querySelector('#mix13')
+ const name=f[+en]+' × '+m[1+ +en]
+ const spec=f[6+ +en]+' / '+m[3+ +en]
+ const markup=(list,k,n)=>list.map((row,i)=>'<button type="button" data-kind="'+k+'" data-index="'+i+'" aria-pressed="'+(i===n)+'">'+k+(i+1)+'　'+row[(k==='M'?1:0)+ +en]+'</button>').join('')
+ stage.innerHTML='<div class="mix-img" data-ui="'+ui+'" style="--p:'+f[2]+';--a:'+f[3]+';--f:'+f[4]+';--s:'+f[5]+';--r:'+f[8]+'px"><img src="./assets/styles/M'+(model+1)+'.jpg" alt="'+name+'"><div class="mix-top">◈　'+(en?'COLUMN FIELD':'精制装置')+'　 /　SIM</div><div class="mix-gauge"><small>T-03　/　'+(en?'LOAD':'负荷')+'</small><strong>76.4<small> %</small></strong><svg viewBox="0 0 120 38"><path d="M0 32L9 28 15 31 22 21 33 22 38 14 46 18 58 8 70 16 79 12 92 20 98 13 108 15 120 4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><small>−30 s　　　NOW</small></div><div class="mix-side">●　T-03<br>PT　0.12 MPa<br>TT　78.2 °C</div></div><aside><b>'+id+'</b><h3>'+name+'</h3><p>'+spec+'</p><h4>'+(en?'Interface':'界面风格')+'</h4><div>'+markup(faces,'U',ui)+'</div><h4>'+(en?'Model & light':'模型与光照')+'</h4><div>'+markup(models,'M',model)+'</div><button class="pill-btn pill-dark" id="style-copy-btn" onclick="copyCurrentStyle()">'+(en?'Copy both settings':'复制组合指令')+'</button></aside>'
+ stage.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(b.dataset.kind==='M')model=+b.dataset.index;else ui=+b.dataset.index;renderStyle();stage.querySelector('[data-kind="'+b.dataset.kind+'"][data-index="'+b.dataset.index+'"]').focus({preventScroll:true})})
+}
+function copyCurrentStyle(){
+ const en=currentLang==='en', f=faces[ui],m=models[model]
+ const a='U'+(ui+1)+' '+f[+en]+' ('+f[6+ +en]+', '+f[2]+' / '+f[3]+')',b='M'+(model+1)+' '+m[1+ +en]+' ('+m[0]+', '+m[3+ +en]+', metalness '+m[5]+', roughness '+m[6]+')'
+ copyText('industrial-digital-twin · UI '+a+' · 3D '+b+(en?'. Keep interface tokens separate from materials and lights. Preview the same view and preserve safety colors.':'。按这两项独立实现界面与三维场景。保持设备安全色，悬停有反馈，固定机位出对照图。'),en?'Settings copied':'已复制界面与模型两组参数')
+}
     function applyLang(lang) {
       currentLang = lang;
       const dict = I18N[lang];
@@ -1604,16 +1475,11 @@
       document.getElementById('cases-title').innerHTML = dict.casesTitle;
       document.getElementById('sec2-title').innerHTML = dict.sec2Title;
       document.getElementById('finale-h2').innerHTML = dict.finaleH2;
-      document.getElementById('style-copy-btn').textContent = dict.styleCopyBtn;
       document.getElementById('copy-main-btn').textContent = dict.copyMain;
       document.getElementById('lang-toggle').textContent = dict.langBtn;
 
       document.querySelectorAll('.work-media').forEach((el) => {
         el.setAttribute('data-enter', dict.enter3d);
-      });
-      document.querySelectorAll('.style-pill').forEach((btn) => {
-        const key = btn.getAttribute('data-style');
-        if (STYLES[key]) btn.textContent = STYLES[key][lang].tab;
       });
       renderStyle();
       try { localStorage.setItem('liangye_pavilion_lang', lang); } catch (_) {}
@@ -1623,15 +1489,8 @@
       applyLang(currentLang === 'zh' ? 'en' : 'zh');
     }
 
-    // 静默预加载全部风格图片，杜绝切换闪黑
-    window.addEventListener('load', () => {
-      Object.values(STYLES).forEach((s) => {
-        const pre = new Image();
-        pre.src = s.img;
-      });
-    });
-
     // 支持 ?lang=en 直达英文版（发 X / Reddit / HN 非常实用）
+    renderStyle();
     const urlLang = new URLSearchParams(location.search).get('lang');
     if (urlLang === 'en' || urlLang === 'zh') {
       applyLang(urlLang);
