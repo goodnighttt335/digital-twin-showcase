@@ -918,8 +918,8 @@
           <div class="proof-lbl" data-i18n="proof2Lbl">无头 Node 纯逻辑防穿模断言</div>
         </div>
         <div>
-          <div class="proof-val" data-i18n="proof3Val">12 套</div>
-          <div class="proof-lbl" data-i18n="proof3Lbl">精准锁定的工业与数字孪生风格</div>
+          <div class="proof-val" data-i18n="proof3Val">7 套</div>
+          <div class="proof-lbl" data-i18n="proof3Lbl">精准锁定的工业数字孪生风格</div>
         </div>
         <div>
           <div class="proof-val">MIT</div>
@@ -1100,7 +1100,7 @@
       <div class="sec-intro reveal">
         <div>
           <div class="sec-kicker">03 · Visual Direction</div>
-          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>十二套锁定的视觉语言。</h2>
+          <h2 class="sec-title" id="sec2-title">不止一种工业灰，<br/>七套纯正工业孪生视觉语言。</h2>
         </div>
         <p class="sec-desc" data-i18n="sec2Desc">
           每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。
@@ -1115,10 +1115,6 @@
           <button class="style-pill" data-style="refinery" onclick="pickStyle('refinery', this)">昼夜原位透视</button>
           <button class="style-pill" data-style="ghost" onclick="pickStyle('ghost', this)">重工 PBR × 蓝图幽灵</button>
           <button class="style-pill" data-style="blueprint" onclick="pickStyle('blueprint', this)">CAD 工程蓝图</button>
-          <button class="style-pill" data-style="isometric" onclick="pickStyle('isometric', this)">等距正交</button>
-          <button class="style-pill" data-style="lowpoly" onclick="pickStyle('lowpoly', this)">低多边形轻量</button>
-          <button class="style-pill" data-style="toon" onclick="pickStyle('toon', this)">三渲二描边</button>
-          <button class="style-pill" data-style="bento" onclick="pickStyle('bento', this)">Bento 看板</button>
         </div>
 
         <div class="style-preview-grid">
@@ -1372,70 +1368,6 @@
           name: 'Technical CAD Blueprint',
           desc: 'Deep blueprint indigo with crisp EdgesGeometry silhouettes and translucent solids, turning mechanical assemblies into living engineering schematics.'
         }
-      },
-      isometric: {
-        id: 'isometric',
-        code: 'EXTENSION · ISOMETRIC DIORAMA',
-        img: './assets/styles/isometric.jpg',
-        tokens: 'camera: OrthographicCamera [1, 1, 1] · clean cutaway plinth',
-        zh: {
-          tab: '等距正交',
-          name: '等距微缩正交风',
-          desc: '45° 无透视畸变正交镜头搭配加厚切面底板，把整座厂房或园区变成一块放在桌上的精密建筑微缩模型。'
-        },
-        en: {
-          tab: 'Isometric Ortho',
-          name: 'Orthographic Isometric Plinth',
-          desc: 'Distortion-free 45° orthographic projection mounted on a clean cutaway architectural plinth, presenting an entire plant like a tabletop precision scale model.'
-        }
-      },
-      lowpoly: {
-        id: 'low-poly',
-        code: 'EXTENSION · LIGHTWEIGHT 60FPS',
-        img: './assets/styles/low-poly.jpg',
-        tokens: 'flatShading: true · low-segment primitives · ultra-fast load',
-        zh: {
-          tab: '低多边形轻量',
-          name: '低多边形轻量风',
-          desc: '刻意保留明快棱角与纯色体块，在手机端与低配笔记本上依然稳跑 60 FPS，适合超大面积园区与轻量概念原型。'
-        },
-        en: {
-          tab: 'Low-Poly 60FPS',
-          name: 'Lightweight Low-Poly Faceted',
-          desc: 'Clean faceted geometry and crisp flat shading delivering rock-solid 60 FPS on mobile and ultrabooks — ideal for large campuses and rapid concept twins.'
-        }
-      },
-      toon: {
-        id: 'cel-shading',
-        code: 'EXTENSION · TECHNICAL TOON',
-        img: './assets/styles/cel-shading.jpg',
-        tokens: 'MeshToonMaterial · 3-step NearestFilter gradientMap · outline',
-        zh: {
-          tab: '三渲二描边',
-          name: '三渲二工业描边风',
-          desc: '阶梯式三档明暗配合清晰深灰结构描边，让复杂产线在科普演示中一眼看清部件层次，长时间观看零视觉疲劳。'
-        },
-        en: {
-          tab: 'Technical Toon',
-          name: 'Cel-Shaded Industrial Illustration',
-          desc: '3-step stepped shading paired with crisp charcoal outlines so complex mechanical assemblies stay readable at a glance with zero visual fatigue.'
-        }
-      },
-      bento: {
-        id: 'bento',
-        code: 'UI EXTENSION · BENTO SCADA',
-        img: './assets/styles/bento.jpg',
-        tokens: 'CSS Grid Bento · tabular-nums · single accent color',
-        zh: {
-          tab: 'Bento 看板',
-          name: 'Bento 网格数据看板',
-          desc: '模块化圆角数据卡片网格与等宽数字对齐，不改仿真逻辑即可一键叠加为政企汇报级 SCADA / MES 数据驾驶舱。'
-        },
-        en: {
-          tab: 'Bento SCADA',
-          name: 'Bento Grid SCADA Cockpit',
-          desc: 'Modular rounded telemetry cards with tabular numerals — overlay an executive-ready SCADA / MES dashboard without touching the underlying simulation.'
-        }
       }
     };
 
@@ -1460,8 +1392,8 @@
         proof1Val: '47 万+',
         proof1Lbl: '单条纯代码 3D 工厂实拍播放',
         proof2Lbl: '无头 Node 纯逻辑防穿模断言',
-        proof3Val: '12 套',
-        proof3Lbl: '精准锁定的工业与数字孪生风格',
+        proof3Val: '7 套',
+        proof3Lbl: '精准锁定的工业数字孪生风格',
         proof4Lbl: '全套规范、预制件与脚本完全开源',
         sec1Title: '不是概念渲染图，<br/>是可互动的工业现场。',
         sec1Desc: '全部展品均由原生 Three.js 与确定性纯函数时间时钟驱动。点击任意画面即可进入全屏 3D 现场，随时暂停、拖拽时间轴、原位剖开外壳与演练故障。',
@@ -1517,7 +1449,7 @@
         c2S2: '四向车 · 无人叉车 · 出入库输送线',
         c2S3: '全流程验收视频 + 离线交互交付',
         caseNote: '* 商业项目受保密协议约束，仅作视觉与工程能力佐证，已隐去全部客户标识与厂房编号，不提供在线交互链接与源码下载。',
-        sec2Title: '不止一种工业灰，<br/>十二套锁定的视觉语言。',
+        sec2Title: '不止一种工业灰，<br/>七套纯正工业孪生视觉语言。',
         sec2Desc: '每套风格均已沉淀为精确的色板、色调映射、打光与材质参数表。在提示词中报出风格名称，连轻量模型也能稳定复刻对应质感。',
         styleCopyBtn: '复制该风格的 AI 指令',
         finaleH2: '把这套工业数字孪生工作流，<br/>装进你的 AI 编程助手。',
@@ -1551,8 +1483,8 @@
         proof1Val: '470K+',
         proof1Lbl: 'Views on pure-code 3D factory showcase',
         proof2Lbl: 'Headless Node anti-clipping assertions',
-        proof3Val: '12 Presets',
-        proof3Lbl: 'Locked industrial & digital twin styles',
+        proof3Val: '7 Presets',
+        proof3Lbl: 'Pure industrial digital twin styles',
         proof4Lbl: 'Full specs, prefabs & audit scripts',
         sec1Title: 'Not concept renders.<br/>Live interactive plants.',
         sec1Desc: 'Every exhibit runs on native Three.js with a deterministic pure-function simulation clock. Click any frame to enter fullscreen — scrub time, explode shells in-place, and trigger fault drills.',
@@ -1608,7 +1540,7 @@
         c2S2: '4-Way Shuttles · AGV Forklifts · Conveyors',
         c2S3: 'Acceptance Reel + Offline Web Delivery',
         caseNote: '* Protected under client NDA. Shown strictly as sanitized visual proof — client identities & plant IDs removed; no live demo link or source download.',
-        sec2Title: 'Beyond one industrial gray.<br/>Twelve locked visual presets.',
+        sec2Title: 'Beyond one industrial gray.<br/>Seven pure industrial twin presets.',
         sec2Desc: 'Each preset encodes exact color palettes, tone-mapping curves, lighting ratios, and PBR rules. Reference a preset name in your prompt to reproduce studio-grade materials consistently.',
         styleCopyBtn: 'Copy AI Prompt for This Style',
         finaleH2: 'Install this digital twin workflow<br/>into your AI coding agent.',
