@@ -716,7 +716,7 @@ function art(n) {
 }
 const grid = $("#grid"),
   dlg = $("dialog"),
-  nav = $("nav");
+  nav = $("#filter-nav") || $("nav");
 const observe = new ResizeObserver((es) =>
   es.forEach(
     (e) =>
@@ -733,23 +733,42 @@ function layout() {
       "center/contain no-repeat url(" + image + ")";
   });
 }
-const select = () =>
-  '<select aria-label="模型材质">' +
-  models
-    .map(
-      ([, s], i) =>
-        '<option value="' +
-        i +
-        '" ' +
-        (i === model ? "selected" : "") +
-        ">模型 M" +
-        (i + 1) +
-        "　" +
-        s +
-        "</option>",
-    )
-    .join("") +
-  "</select>";
+const select = () => {
+  const cur = models[model];
+  return (
+    '<div class="mat-dd" data-dd><button type="button" class="mat-dd-trigger" data-dd-toggle aria-haspopup="listbox" aria-expanded="false">' +
+    '<span class="mat-thumb" style="background-image:url(' +
+    model +
+    '10.webp)"></span>' +
+    '<span class="mat-code">M' +
+    (model + 1) +
+    "</span><span>" +
+    cur[1] +
+    '</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    '<div class="mat-dd-menu" role="listbox">' +
+    models
+      .map(
+        (m, i) =>
+          '<button type="button" class="mat-dd-item' +
+          (i === model ? " selected" : "") +
+          '" role="option" aria-selected="' +
+          (i === model) +
+          '" data-model="' +
+          i +
+          '"><span class="mat-thumb" style="background-image:url(' +
+          i +
+          '10.webp)"></span><span class="mat-info"><strong><code>M' +
+          (i + 1) +
+          "</code>" +
+          m[1] +
+          "</strong><small>" +
+          m[3] +
+          '</small></span><span class="mat-check">✓</span></button>',
+      )
+      .join("") +
+    "</div></div>"
+  );
+};
 const fav = (n) =>
   '<button data-f="' +
   n +
@@ -766,20 +785,79 @@ const ids = () =>
     : plans
         .map((_, i) => i + 1)
         .filter((n) => !filter || Math.ceil(n / 5) === filter);
+function toast(msg) {
+  const z = $("#notice");
+  z.textContent = msg;
+  z.hidden = false;
+  clearTimeout(window.__styleToast);
+  window.__styleToast = setTimeout(() => (z.hidden = true), 2200);
+}
+function promptFor(n) {
+  const [title, origin, pal] = plans[n - 1];
+  const [bg, ink, a] = pal.split(" ");
+  const m = models[model];
+  return (
+    "industrial-digital-twin · Layout L" +
+    pad(n) +
+    " " +
+    title +
+    " (" +
+    origin +
+    ", bg #" +
+    bg +
+    ", ink #" +
+    ink +
+    ", accent #" +
+    a +
+    ") · 3D M" +
+    (model + 1) +
+    " " +
+    m[1] +
+    " (" +
+    m[0] +
+    ", " +
+    m[3] +
+    ", metalness " +
+    m[5] +
+    ", roughness " +
+    m[6] +
+    ")。保持界面与材质解耦，保留设备安全色，支持原位拆解与部件讲解。"
+  );
+}
+function copyPrompt(n) {
+  const text = promptFor(n);
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => toast("已复制 L" + pad(n) + " × M" + (model + 1) + " AI 指令"))
+      .catch(() => toast("指令已生成，请手动复制"));
+  } else toast("指令已生成，请手动复制");
+}
+function syncHeaderButtons() {
+  const cmp = $("#compare");
+  const sav = $("#save");
+  const cnt = $("#stat-starred");
+  if (cmp) cmp.textContent = stars.length >= 2 ? "并排对比 (" + Math.min(stars.length, 2) + ")" : "并排对比";
+  if (sav) sav.textContent = stars.length ? "导出入选 (" + stars.length + ") ↓" : "导出入选清单 ↓";
+  if (cnt) cnt.textContent = String(stars.length);
+}
 function paint() {
+  const groups = [
+    "全部 20",
+    "往期演化",
+    "科幻探索",
+    "数据监控",
+    "图鉴叙事",
+    "★ 已收藏 " + stars.length,
+  ];
   nav.innerHTML =
-    [
-      "全部 20",
-      "往期演化",
-      "科幻探索",
-      "数据监控",
-      "图鉴叙事",
-      "★ 入选 " + stars.length,
-    ]
+    '<div class="filter-group">' +
+    groups
       .map(
         (s, i) =>
-          '<button class="' +
+          '<button type="button" class="' +
           (i === filter ? "on" : "") +
+          (i === 5 ? " fav-tab" : "") +
           '" data-g="' +
           i +
           '">' +
@@ -787,27 +865,53 @@ function paint() {
           "</button>",
       )
       .join("") +
-    '<span class="push">固定对比材质　</span>' +
-    select();
+    '</div><div class="control-group">' +
+    '<button type="button" class="ctrl-pill' +
+    (split ? " active" : "") +
+    '" data-q>' +
+    (split ? "拆解态" : "复装态") +
+    "</button>" +
+    '<button type="button" class="ctrl-pill' +
+    (angle ? " active" : "") +
+    '" data-angle>' +
+    (angle ? "侧透视角" : "正视视角") +
+    "</button>" +
+    select() +
+    "</div>";
+  const list = ids();
   grid.innerHTML =
-    ids()
-      .map(
-        (n) =>
-          '<article class="tile"><div class="port" role="button" tabindex="0" data-n="' +
+    list
+      .map((n) => {
+        const [title, origin, pal] = plans[n - 1];
+        const [bg, ink, a] = pal.split(" ");
+        const isFav = stars.includes(n);
+        return (
+          '<article class="tile' +
+          (isFav ? " starred" : "") +
+          '"><div class="port" role="button" tabindex="0" data-n="' +
           n +
           '">' +
           art(n) +
-          '</div><div class="row"><small>' +
-          "L" + pad(n) +
-          "</small><b>" +
-          plans[n - 1][0] +
+          '</div><div class="row"><span class="code-badge">L' +
+          pad(n) +
+          "</span><b>" +
+          title +
           '</b><span class="push"></span>' +
           fav(n) +
-          "</div><p>" +
-          plans[n - 1][1] +
-          "</p></article>",
-      )
-      .join("") || "<p>点任意方案右下角的 ☆ 加入清单。</p>";
+          '</div><div class="tile-meta"><p>' +
+          origin +
+          '</p><span class="palette-dots" title="主题色板"><span style="background:#' +
+          bg +
+          '"></span><span style="background:#' +
+          a +
+          '"></span><span style="background:#' +
+          ink +
+          '"></span></span></div></article>'
+        );
+      })
+      .join("") ||
+    '<div class="empty-state"><h3>还没有收藏任何方案</h3><p>点击任意卡片右上角的 ☆ 加入对比清单，即可一键并排对比或导出。</p></div>';
+  syncHeaderButtons();
   layout();
 }
 function show(n, compare = false) {
@@ -815,27 +919,59 @@ function show(n, compare = false) {
   pair = compare;
   const ns = pair ? stars.slice(0, 2) : [n];
   dlg.innerHTML =
-    '<div class="tools"><button data-close>← 总览</button>' +
-    ns
-      .map((i) => "<b>" + "L" + pad(i) + "　" + plans[i - 1][0] + "</b>" + fav(i))
-      .join("") +
+    '<div class="tools"><button type="button" data-close>← 返回总览</button>' +
+    (pair
+      ? '<span class="dlg-title"><code>对比模式</code> 并排审阅 · M' + (model + 1) + " " + models[model][1] + "</span>"
+      : '<span class="dlg-title"><code>L' + pad(n) + "</code>" + plans[n - 1][0] + "</span>" + fav(n)) +
     '<span class="push"></span>' +
     select() +
-    "<button data-q>" +
-    (split ? "复装" : "拆解") +
-    "</button><button data-angle>切换视角</button>" +
+    '<button type="button" data-q>' +
+    (split ? "切换复装" : "切换拆解") +
+    '</button><button type="button" data-angle>' +
+    (angle ? "切回正视" : "切换侧透") +
+    "</button>" +
     (pair
       ? ""
-      : "<button data-prev>← 上一套</button><button data-next>下一套 →</button>") +
-    "</div>" +
-    (pair ? '<div id="pair">' : "") +
-    ns.map((i) => '<div class="port">' + art(i) + "</div>").join("") +
-    (pair ? "</div>" : "") +
-    "<footer>点击部件切换讲解　 /　 " +
-    names[part] +
-    "　·　" +
+      : '<button type="button" class="primary" data-copy="' +
+        n +
+        '">复制 AI 指令</button><button type="button" data-prev>←</button><button type="button" data-next>→</button>') +
+    '</div><div class="stage-area">' +
+    (pair
+      ? '<div id="pair">' +
+        ns
+          .map(
+            (i) =>
+              '<div class="pair-card"><div class="pair-label"><span><code>L' +
+              pad(i) +
+              "</code>" +
+              plans[i - 1][0] +
+              " · " +
+              plans[i - 1][1] +
+              "</span>" +
+              fav(i) +
+              '</div><div class="port">' +
+              art(i) +
+              "</div></div>",
+          )
+          .join("") +
+        "</div>"
+      : '<div class="port">' + art(n) + "</div>") +
+    '</div><footer class="dlg-foot"><div class="part-pills">' +
+    names
+      .map(
+        (nm, idx) =>
+          '<button type="button" class="' +
+          (idx === part ? "active" : "") +
+          '" data-p="' +
+          idx +
+          '">' +
+          nm +
+          "</button>",
+      )
+      .join("") +
+    "</div><div>" +
     notes[part] +
-    '<span class="push">教学模拟　　Esc 返回</span></footer>';
+    ' · <span style="opacity:.55">Esc 返回</span></div></footer>';
   if (!dlg.open) dlg.showModal();
   layout();
 }
@@ -855,17 +991,44 @@ document.onchange = (e) => {
     refresh();
   }
 };
+function closeAllMenus() {
+  document.querySelectorAll(".mat-dd.open").forEach((el) => {
+    el.classList.remove("open");
+    const t = el.querySelector("[data-dd-toggle]");
+    if (t) t.setAttribute("aria-expanded", "false");
+  });
+}
 document.onclick = (e) => {
-  const b = e.target.closest("button,[data-p],[data-n]");
+  const toggle = e.target.closest("[data-dd-toggle]");
+  if (toggle) {
+    const wrap = toggle.closest(".mat-dd");
+    const wasOpen = wrap.classList.contains("open");
+    closeAllMenus();
+    if (!wasOpen) {
+      wrap.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    return;
+  }
+  if (!e.target.closest(".mat-dd-menu")) closeAllMenus();
+  const b = e.target.closest("button,[data-p],[data-n],[data-model]");
   if (!b) return;
   const d = b.dataset;
-  if ("f" in d) {
+  if ("model" in d) {
+    closeAllMenus();
+    model = +d.model;
+    shot();
+    refresh();
+    toast("已切换模型材质：M" + (model + 1) + " " + models[model][1]);
+  } else if ("copy" in d) {
+    copyPrompt(+d.copy);
+  } else if ("f" in d) {
     const n = +d.f;
     stars = stars.includes(n) ? stars.filter((i) => i !== n) : stars.concat(n);
     try {
       localStorage.goodnight20 = JSON.stringify(stars);
     } catch {}
-    if (pair && dlg.open) dlg.close();
+    if (pair && dlg.open && stars.length < 2) dlg.close();
     refresh();
   } else if ("g" in d) {
     filter = +d.g;
@@ -873,7 +1036,7 @@ document.onclick = (e) => {
   } else if ("n" in d) show(+d.n);
   else if ("p" in d) {
     part = +d.p;
-    show(current, pair);
+    if (dlg.open) show(current, pair);
   } else if ("prev" in d) move(-1);
   else if ("next" in d) move(1);
   else if ("q" in d || "angle" in d) {
@@ -884,11 +1047,7 @@ document.onclick = (e) => {
   } else if ("close" in d) dlg.close();
   else if (b.id === "compare" || b.id === "save") {
     if (stars.length < (b.id === "save" ? 1 : 2)) {
-      let z = $("#notice");
-      z.textContent =
-        "先点 ☆ 选出" + (b.id === "save" ? "至少一" : "至少两") + "套界面";
-      z.hidden = false;
-      setTimeout(() => (z.hidden = true), 2200);
+      toast("先点卡片上的 ☆ 选出" + (b.id === "save" ? "至少一" : "至少两") + "套界面");
       return;
     }
     if (b.id === "compare") show(stars[0], true);
@@ -903,7 +1062,7 @@ document.onclick = (e) => {
               models[model][1] +
               "\n" +
               stars
-                .map((i) => pad(i) + " " + plans[i - 1].slice(0, 2).join("　"))
+                .map((i) => "L" + pad(i) + " " + plans[i - 1].slice(0, 2).join("　"))
                 .join("\n"),
           ],
           { type: "text/plain;charset=utf-8" },
@@ -911,11 +1070,13 @@ document.onclick = (e) => {
       );
       link.download = "良夜界面入选清单.txt";
       link.click();
+      toast("已导出入选清单（" + stars.length + " 项）");
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }
   }
 };
 document.onkeydown = (e) => {
+  if (e.key === "Escape") closeAllMenus();
   if (e.target.tagName === "SELECT") return;
   if (dlg.open && !pair && ["ArrowLeft", "ArrowRight"].includes(e.key))
     move(e.key === "ArrowLeft" ? -1 : 1);
@@ -926,28 +1087,6 @@ dlg.onclose = () => {
   dlg.innerHTML = "";
   paint();
 };
-$("#refs").innerHTML = [faces, models]
-  .map(
-    (arr, j) =>
-      "<div><h3>" +
-      (j ? "模型材质与呈现" : "原版界面") +
-      "</h3>" +
-      arr
-        .map(
-          (a, i) =>
-            "<p>" +
-            (j ? "M" : "U") +
-            (i + 1) +
-            "　<b>" +
-            a[j ? 1 : 0] +
-            "</b>　" +
-            a[j ? 3 : 6] +
-            "</p>",
-        )
-        .join("") +
-      "</div>",
-  )
-  .join("");
 paint();
 
 const query=new URLSearchParams(location.search)

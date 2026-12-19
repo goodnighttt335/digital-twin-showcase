@@ -829,7 +829,163 @@
       .nav-right .pill-soft { display: none; }
     }
   </style>
-<style>#mix13{display:grid;grid-template-columns:1.57fr 1fr;align-items:center;gap:3vw}#mix13 h3{font-size:clamp(20px,2vw,32px);margin:9px 0}#mix13 p{font-size:14px;color:#55616b}#mix13 h4{margin:18px 0 6px}#mix13 aside>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}#mix13 button[data-kind]{text-align:left;color:#354257;background:#edf1f4;border:1px solid transparent;border-radius:7px;padding:9px;font-size:13px;cursor:pointer}#mix13 button[aria-pressed=true]{background:#112236;color:white}#mix13 button:hover{border-color:#1eafa6}#style-copy-btn{margin-top:18px}.mix-img{aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden;border-radius:14px;background:#223}.mix-img img{width:100%;display:block}.mix-img div{position:absolute;background:color-mix(in srgb,var(--p) 94%,transparent);border:1px solid color-mix(in srgb,var(--a) 38%,transparent);border-radius:var(--r);color:var(--f);font:600 1.44cqw/1.7 monospace;padding:1.4cqw;box-shadow:0 1cqw 3cqw #00132725;backdrop-filter:blur(10px)}.mix-top{top:4%;left:2.5%;letter-spacing:.12em}.mix-gauge{left:2.5%;top:31%;width:19%}.mix-img strong,.mix-img svg{display:block;color:var(--a);font-size:4cqw}.mix-img small{font-size:1.24cqw}.mix-side{right:2.5%;bottom:6%;border-left:3px solid var(--a)!important}.mix-img[data-ui="1"] strong{margin:1cqw auto;border-radius:50%;width:13cqw;line-height:12cqw;text-align:center;border:.45cqw solid;border-bottom-color:transparent}.mix-img:is([data-ui="1"],[data-ui="4"]) svg{display:none}.mix-img[data-ui="3"] div{clip-path:polygon(0 0,91% 0,100% 12%,100% 100%,9% 100%,0 88%);border-top:2px solid var(--a)}.mix-img[data-ui="4"] strong{border-bottom:1.2cqw dashed var(--a)}.mix-img[data-ui="5"] div{border:1px solid var(--s);box-shadow:4px 4px var(--a)}@media(max-width:980px){#mix13{grid-template-columns:1fr;gap:16px}}</style></head>
+<style>
+  #mix13 {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    align-items: center;
+    gap: 36px;
+  }
+  #mix13 aside {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .mix-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(201, 100, 40, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  #mix13 h3 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.3vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  #mix13 p {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  #mix13 h4 {
+    margin: 14px 0 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .mix-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #mix13 button[data-kind] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    color: var(--ink-2);
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+  #mix13 button[data-kind]:hover {
+    background: var(--bg-soft);
+    border-color: rgba(18, 20, 23, 0.18);
+    color: var(--ink);
+  }
+  #mix13 button[aria-pressed="true"] {
+    background: var(--obsidian);
+    border-color: var(--obsidian);
+    color: #ffffff;
+    box-shadow: 0 10px 22px -12px rgba(17, 19, 21, 0.45);
+  }
+  .mix-code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    opacity: 0.65;
+  }
+  #mix13 button[aria-pressed="true"] .mix-code { color: #f3a472; opacity: 1; }
+  .mix-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(18, 20, 23, 0.16);
+    background-size: cover;
+    background-position: center;
+  }
+  #mix13 button[aria-pressed="true"] .mix-swatch {
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .mix-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+  }
+  .mix-img {
+    aspect-ratio: 16 / 9;
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #14171a;
+    border: 1px solid var(--hairline);
+    box-shadow: 0 24px 56px -24px rgba(18, 20, 23, 0.25);
+  }
+  .mix-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mix-img div {
+    position: absolute;
+    background: color-mix(in srgb, var(--p) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--a) 38%, transparent);
+    border-radius: var(--r);
+    color: var(--f);
+    font: 600 1.44cqw/1.7 var(--mono);
+    padding: 1.4cqw;
+    box-shadow: 0 1cqw 3cqw rgba(0, 19, 39, 0.2);
+    backdrop-filter: blur(10px);
+  }
+  .mix-top { top: 4%; left: 2.5%; letter-spacing: 0.12em; }
+  .mix-gauge { left: 2.5%; top: 31%; width: 19%; }
+  .mix-img strong, .mix-img svg { display: block; color: var(--a); font-size: 4cqw; }
+  .mix-img small { font-size: 1.24cqw; }
+  .mix-side { right: 2.5%; bottom: 6%; border-left: 3px solid var(--a) !important; }
+  .mix-img[data-ui="1"] strong {
+    margin: 1cqw auto;
+    border-radius: 50%;
+    width: 13cqw;
+    line-height: 12cqw;
+    text-align: center;
+    border: 0.45cqw solid;
+    border-bottom-color: transparent;
+  }
+  .mix-img:is([data-ui="1"], [data-ui="4"]) svg { display: none; }
+  .mix-img[data-ui="3"] div {
+    clip-path: polygon(0 0, 91% 0, 100% 12%, 100% 100%, 9% 100%, 0 88%);
+    border-top: 2px solid var(--a);
+  }
+  .mix-img[data-ui="4"] strong { border-bottom: 1.2cqw dashed var(--a); }
+  .mix-img[data-ui="5"] div { border: 1px solid var(--s); box-shadow: 4px 4px var(--a); }
+  @media (max-width: 980px) {
+    #mix13 { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style></head>
 <body>
   <div class="nav-shell">
     <header class="nav" id="nav">
@@ -1105,8 +1261,9 @@
         <p class="sec-desc" data-i18n="sec2Desc">先挑界面，再换材质与光照。固定机位预览 48 种组合，复制两组参数。读数为示例。</p>
       </div>
 
-      <a href="./styles/" data-i18n="layout20" style="display:inline-flex;padding:14px 22px;margin:0 0 28px;background:#163435;color:white;border-radius:12px;text-decoration:none;font-weight:600">浏览 20 套设备布局　↗</a>
-      <div id="mix13"></div>
+      <div class="style-stage-box reveal">
+        <div id="mix13"></div>
+      </div>
 </section>
 
     <section id="acquire" class="finale reveal">
@@ -1453,8 +1610,9 @@ function renderStyle(){
  const en=currentLang==='en', f=faces[ui],m=models[model],id='U'+(ui+1)+' × M'+(model+1),stage=document.querySelector('#mix13')
  const name=f[+en]+' × '+m[1+ +en]
  const spec=f[6+ +en]+' / '+m[3+ +en]
- const markup=(list,k,n)=>list.map((row,i)=>'<button type="button" data-kind="'+k+'" data-index="'+i+'" aria-pressed="'+(i===n)+'">'+k+(i+1)+'　'+row[(k==='M'?1:0)+ +en]+'</button>').join('')
- stage.innerHTML='<div class="mix-img" data-ui="'+ui+'" style="--p:'+f[2]+';--a:'+f[3]+';--f:'+f[4]+';--s:'+f[5]+';--r:'+f[8]+'px"><img src="./assets/styles/M'+(model+1)+'.jpg" alt="'+name+'"><div class="mix-top">◈　'+(en?'COLUMN FIELD':'精制装置')+'　 /　SIM</div><div class="mix-gauge"><small>T-03　/　'+(en?'LOAD':'负荷')+'</small><strong>76.4<small> %</small></strong><svg viewBox="0 0 120 38"><path d="M0 32L9 28 15 31 22 21 33 22 38 14 46 18 58 8 70 16 79 12 92 20 98 13 108 15 120 4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><small>−30 s　　　NOW</small></div><div class="mix-side">●　T-03<br>PT　0.12 MPa<br>TT　78.2 °C</div></div><aside><b>'+id+'</b><h3>'+name+'</h3><p>'+spec+'</p><h4>'+(en?'Interface':'界面风格')+'</h4><div>'+markup(faces,'U',ui)+'</div><h4>'+(en?'Model & light':'模型与光照')+'</h4><div>'+markup(models,'M',model)+'</div><button class="pill-btn pill-dark" id="style-copy-btn" onclick="copyCurrentStyle()">'+(en?'Copy both settings':'复制组合指令')+'</button></aside>'
+ const uiBtns=faces.map((row,i)=>'<button type="button" data-kind="U" data-index="'+i+'" aria-pressed="'+(i===ui)+'"><span class="mix-swatch" style="background:linear-gradient(135deg,'+row[2]+' 50%,'+row[3]+' 50%)"></span><span class="mix-code">U'+(i+1)+'</span><span>'+row[+en]+'</span></button>').join('')
+ const modelBtns=models.map((row,i)=>'<button type="button" data-kind="M" data-index="'+i+'" aria-pressed="'+(i===model)+'"><span class="mix-swatch" style="background-image:url(./assets/styles/M'+(i+1)+'.jpg)"></span><span class="mix-code">M'+(i+1)+'</span><span>'+row[1+ +en]+'</span></button>').join('')
+ stage.innerHTML='<div class="mix-img" data-ui="'+ui+'" style="--p:'+f[2]+';--a:'+f[3]+';--f:'+f[4]+';--s:'+f[5]+';--r:'+f[8]+'px"><img src="./assets/styles/M'+(model+1)+'.jpg" alt="'+name+'"><div class="mix-top">◈　'+(en?'COLUMN FIELD':'精制装置')+'　 /　SIM</div><div class="mix-gauge"><small>T-03　/　'+(en?'LOAD':'负荷')+'</small><strong>76.4<small> %</small></strong><svg viewBox="0 0 120 38"><path d="M0 32L9 28 15 31 22 21 33 22 38 14 46 18 58 8 70 16 79 12 92 20 98 13 108 15 120 4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><small>−30 s　　　NOW</small></div><div class="mix-side">●　T-03<br>PT　0.12 MPa<br>TT　78.2 °C</div></div><aside><span class="mix-badge">'+id+'</span><h3>'+name+'</h3><p>'+spec+'</p><h4>'+(en?'Interface Theme':'界面风格')+'</h4><div class="mix-choice-grid">'+uiBtns+'</div><h4>'+(en?'Model & Lighting':'模型与光照')+'</h4><div class="mix-choice-grid">'+modelBtns+'</div><div class="mix-actions"><button class="pill-btn pill-dark" id="style-copy-btn" onclick="copyCurrentStyle()">'+(en?'Copy AI Prompt':'复制组合指令')+'</button><a class="pill-btn pill-ghost" href="./styles/?model='+(model+1)+'">'+(en?'20 Equipment Layouts ↗':'浏览 20 套设备布局 ↗')+'</a></div></aside>'
  stage.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(b.dataset.kind==='M')model=+b.dataset.index;else ui=+b.dataset.index;renderStyle();stage.querySelector('[data-kind="'+b.dataset.kind+'"][data-index="'+b.dataset.index+'"]').focus({preventScroll:true})})
 }
 function copyCurrentStyle(){
