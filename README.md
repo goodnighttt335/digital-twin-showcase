@@ -1,5 +1,8 @@
 # 🏭 良夜数字孪生展馆（Liangye Digital Twin Pavilion）
 
+[20 套设备界面选样](https://goodnighttt335.github.io/digital-twin-showcase/styles/) · 按 L01–L20 浏览布局，独立切换 8 种材质，支持部件讲解、收藏和并排比较。示例使用预渲染设备与教学数据。
+
+
 在线体验地址：**https://goodnighttt335.github.io/digital-twin-showcase/**
 
 本仓库为开源工业数字孪生 Agent Skill [digital-twin-pro-skill](https://github.com/goodnighttt335/digital-twin-pro-skill) 的配套在线 3D 实时展厅，所有展品均基于原生 Three.js 与纯函数仿真构建，点击即可在浏览器中免安装体验：
